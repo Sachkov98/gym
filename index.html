@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#0b0f17">
 <title>GymLog — Дневник тренировок</title>
 <style>
@@ -29,18 +28,12 @@ input,textarea,select{font-family:inherit}
 #app{max-width:680px;margin:0 auto;padding:14px 14px 90px}
 
 .topbar{display:flex;align-items:center;gap:10px;margin-bottom:16px}
-.topbar .icon-btn{
-  width:42px;height:42px;border-radius:13px;background:var(--surface2);
-  border:1px solid var(--border);display:flex;align-items:center;justify-content:center;
-  font-size:19px;transition:transform .1s, background .2s;flex-shrink:0;
-}
-.topbar .icon-btn:active{transform:scale(.94)}
-.topbar .title{flex:1;text-align:center;font-weight:700;font-size:16px;letter-spacing:.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar .icon-btn{width:42px;height:42px;border-radius:13px;background:var(--surface2);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:19px;flex-shrink:0}
+.topbar .title{flex:1;text-align:center;font-weight:700;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .brand{display:flex;align-items:center;gap:10px;flex:1}
 .brand-logo{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#3b82f6,#8b5cf6);display:flex;align-items:center;justify-content:center;font-size:20px;box-shadow:0 4px 16px rgba(59,130,246,.35)}
 .brand-text b{display:block;font-size:16px;line-height:1.1}
 .brand-text span{font-size:11px;color:var(--muted)}
-
 .profile-pill{display:flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;background:var(--surface2);border:1px solid var(--border);border-radius:999px;font-size:14px;font-weight:600;max-width:160px}
 .profile-pill .avatar{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#3b82f6,#8b5cf6);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex-shrink:0}
 .profile-pill .pname{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -87,9 +80,8 @@ input,textarea,select{font-family:inherit}
 .quick-btn{display:flex;align-items:center;justify-content:center;gap:6px;padding:13px 8px;border-radius:15px;background:var(--surface);border:1px solid var(--border);font-weight:600;font-size:13px;transition:transform .1s, background .2s}
 .quick-btn:active{transform:scale(.97);background:var(--surface2)}
 
-.time-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:10px 12px;margin-bottom:14px;font-size:13.5px}
-.time-bar input[type=date]{background:var(--surface2);border:1px solid var(--border);color:var(--text);border-radius:9px;padding:5px 8px;font-size:13.5px;font-family:inherit}
-.time-pill{margin-left:auto;display:flex;align-items:center;gap:5px;background:rgba(59,130,246,.15);color:#93c5fd;padding:4px 10px;border-radius:999px;font-weight:700;font-size:13px}
+.date-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:10px 12px;margin-bottom:14px;font-size:13.5px}
+.date-bar input[type=date]{background:var(--surface2);border:1px solid var(--border);color:var(--text);border-radius:9px;padding:5px 8px;font-size:13.5px;font-family:inherit}
 
 .exercise-card{background:var(--surface);border:1px solid var(--border);border-radius:17px;padding:14px;margin-bottom:12px}
 .ex-head{display:flex;align-items:flex-start;gap:10px;margin-bottom:10px}
@@ -146,7 +138,6 @@ input,textarea,select{font-family:inherit}
 .btn-outline{width:100%;padding:13px;border-radius:13px;margin-top:8px;background:var(--surface2);border:1px solid var(--border);font-weight:600;font-size:14.5px;color:var(--text)}
 .empty-box{text-align:center;color:var(--muted);padding:46px 20px;font-size:15px}
 
-/* Stats */
 .stats-summary{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px}
 .sum-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:14px}
 .sum-card .val{font-size:22px;font-weight:800;line-height:1.1}
@@ -247,7 +238,6 @@ function saveData(){
 }
 
 function todayISO(){const d=new Date(),p=n=>String(n).padStart(2,"0");return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`;}
-function nowTime(){const d=new Date(),p=n=>String(n).padStart(2,"0");return `${p(d.getHours())}:${p(d.getMinutes())}`;}
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function fmtDate(iso){if(!iso)return "";const[y,m,d]=iso.split("-");return `${d}.${m}.${y}`;}
 function fmtShort(iso){if(!iso)return "";const[y,m,d]=iso.split("-");return `${d}.${m}`;}
@@ -257,19 +247,14 @@ function int(v){const n=parseInt(String(v),10);return isFinite(n)?n:0;}
 function setVolume(s){return num(s.weight)*int(s.reps);}
 function workoutVolume(w){let sum=0;(w.exercises||[]).forEach(ex=>(ex.sets||[]).forEach(s=>sum+=setVolume(s)));return Math.round(sum);}
 function fmtVolume(kg){if(kg>=1000)return (kg/1000).toFixed(1).replace(/\.0$/,"")+" т";return kg+" кг";}
-function workoutDurationStr(w){
-  if(w.durationSec!=null){const m=Math.round(w.durationSec/60),h=Math.floor(m/60),mm=m%60;return h?`${h}ч ${mm}м`:`${m} мин`;}
-  if(w.startTime&&w.endTime){const[sh,sm]=w.startTime.split(":").map(Number),[eh,em]=w.endTime.split(":").map(Number);let m=(eh*60+em)-(sh*60+sm);if(m<0)m+=1440;const h=Math.floor(m/60),mm=m%60;return h?`${h}ч ${mm}м`:`${m} мин`;}
-  return "";
-}
+function sortByDateDesc(list){return [...list].sort((a,b)=>String(b.date||"").localeCompare(String(a.date||"")) || String(b.id||"").localeCompare(String(a.id||"")));}
 
 function newWorkout(day){
-  return{id:"w"+Date.now(),user:state.activeUser||"Без имени",date:todayISO(),day,
-    startTime:nowTime(),startedAt:Date.now(),endTime:null,durationSec:null,note:"",
+  return{id:"w"+Date.now(),user:state.activeUser||"Без имени",date:todayISO(),day,note:"",
     exercises:TEMPLATES[day].map(name=>({name,sets:Array.from({length:3},()=>({weight:"",reps:"",feel:null}))}))};
 }
 function lastPerformance(user,exName){
-  const list=state.history.filter(w=>w.user===user).sort((a,b)=>(b.date+(b.startTime||"")).localeCompare(a.date+(a.startTime||"")));
+  const list=sortByDateDesc(state.history.filter(w=>w.user===user));
   for(const w of list){const ex=(w.exercises||[]).find(e=>e.name===exName);
     if(ex&&ex.sets&&ex.sets.length){const valid=ex.sets.filter(s=>s.weight||s.reps);if(!valid.length)continue;
       return valid.reduce((a,b)=>(num(b.weight)*1000+int(b.reps))>(num(a.weight)*1000+int(a.reps))?b:a);}}
@@ -339,18 +324,17 @@ function renderProfile(){
 
 /* ============ HOME ============ */
 function renderHome(){
-  const mine=userWorkouts(state.activeUser);
+  const mine=sortByDateDesc(userWorkouts(state.activeUser));
   const last=mine[0];
   const totalVol=mine.reduce((a,w)=>a+workoutVolume(w),0);
   const initial=(state.activeUser||"?").trim().charAt(0).toUpperCase();
   let continueHtml="";
   if(state.current){
-    const elapsed=state.current.startedAt?Math.max(0,Math.round((Date.now()-state.current.startedAt)/60000)):0;
     continueHtml=`
       <div class="continue-banner">
         <div style="font-size:26px">⏳</div>
         <div class="continue-info"><b>Незавершённая: День ${state.current.day}</b>
-          <span>${fmtDate(state.current.date)} · ${state.current.startTime} · ~${elapsed} мин</span></div>
+          <span>${fmtDate(state.current.date)}</span></div>
         <button class="btn-small" data-nav="continue">Продолжить</button>
       </div>`;
   }
@@ -418,13 +402,11 @@ function renderWorkout(){
   app.innerHTML=`
     <div class="topbar">
       <button class="icon-btn" data-nav="home">←</button>
-      <div class="title">День ${w.day} · ${fmtDate(w.date)}</div>
+      <div class="title" id="wTitle">День ${w.day} · ${fmtDate(w.date)}</div>
       <button class="icon-btn" data-action="finish" style="background:rgba(16,185,129,.2);border-color:rgba(16,185,129,.4)">✓</button>
     </div>
-    <div class="time-bar">
+    <div class="date-bar">
       <span>Дата:</span><input type="date" value="${w.date}" id="wDate">
-      <span style="color:var(--muted)">Начало: ${w.startTime}</span>
-      <span class="time-pill" id="liveTimer">⏱ 0 мин</span>
     </div>
     ${exHtml}
     <div class="card" style="padding:13px">
@@ -433,23 +415,17 @@ function renderWorkout(){
     </div>
     <button class="finish-btn" data-action="finish">Завершить тренировку</button>`;
   const dateInp=document.getElementById("wDate");
-  dateInp.onchange=()=>{w.date=dateInp.value||todayISO();saveData();};
+  dateInp.onchange=()=>{
+    w.date=dateInp.value||todayISO();saveData();
+    const t=document.getElementById("wTitle");
+    if(t)t.textContent=`День ${w.day} · ${fmtDate(w.date)}`;
+  };
   const noteInp=document.getElementById("wNote");
   noteInp.oninput=()=>{w.note=noteInp.value;saveData();};
-  updateLiveTimer();
 }
-function updateLiveTimer(){
-  const el=document.getElementById("liveTimer");if(!el||!state.current)return;
-  const w=state.current;const start=w.startedAt||Date.now();
-  const mins=Math.max(0,Math.floor((Date.now()-start)/60000));
-  const h=Math.floor(mins/60),m=mins%60;el.textContent=h?`⏱ ${h}ч ${m}м`:`⏱ ${m} мин`;
-}
-setInterval(updateLiveTimer,15000);
 
 function finishWorkout(){
   const w=state.current;if(!w)return;
-  w.endTime=nowTime();w.endedAt=Date.now();
-  w.durationSec=Math.max(0,Math.round((w.endedAt-(w.startedAt||w.endedAt))/1000));
   w.exercises.forEach(ex=>{ex.sets=ex.sets.filter(s=>String(s.weight).trim()!==""||String(s.reps).trim()!=="");});
   w.exercises=w.exercises.filter(ex=>ex.sets.length>0);
   if(!w.exercises.length){
@@ -457,7 +433,7 @@ function finishWorkout(){
     return;
   }
   state.history.push(w);
-  state.history.sort((a,b)=>(b.date+(b.startTime||"")).localeCompare(a.date+(a.startTime||"")));
+  state.history=sortByDateDesc(state.history);
   state.current=null;saveData();state.view="history";render();toast("Тренировка сохранена 💪");
 }
 
@@ -465,13 +441,13 @@ function finishWorkout(){
 function renderHistory(){
   const filterMine=state.historyFilter==="mine";
   let list=filterMine?state.history.filter(w=>(w.user||"Без имени")===state.activeUser):state.history;
-  list=[...list].sort((a,b)=>(b.date+(b.startTime||"")).localeCompare(a.date+(a.startTime||"")));
+  list=sortByDateDesc(list);
   let itemsHtml="";
   if(!list.length){itemsHtml=`<div class="empty-box">Пока нет тренировок.<br>Начни первую с главного экрана 💪</div>`;}
   else{
     list.forEach(w=>{
       const totalSets=(w.exercises||[]).reduce((a,ex)=>a+(ex.sets?.length||0),0);
-      const vol=workoutVolume(w),dur=workoutDurationStr(w);
+      const vol=workoutVolume(w);
       const setsHtml=(w.exercises||[]).map(ex=>{
         const lines=(ex.sets||[]).map((s,i)=>{const em=s.feel?(FEELS.find(f=>f.v===s.feel)?.e||""):"";return `${i+1}. ${s.weight?esc(s.weight)+" кг":"—"} × ${esc(s.reps)||"—"} ${em}`;}).join("<br>");
         return `<div class="h-ex"><b>${esc(ex.name)}</b><div class="h-set-line">${lines}</div></div>`;
@@ -481,7 +457,7 @@ function renderHistory(){
           <summary><div class="h-top">
             <div class="h-day-badge ${w.day.toLowerCase()}">${w.day}</div>
             <div class="h-main"><div class="h-title">${DAY_TITLES[w.day]?.title||"Тренировка"} · ${fmtDate(w.date)}</div>
-              <div class="h-meta">${w.startTime}–${w.endTime||"?"} · ${totalSets} подх. · ${fmtVolume(vol)}${dur?" · "+dur:""}</div></div>
+              <div class="h-meta">${totalSets} подх. · ${fmtVolume(vol)}</div></div>
             ${(!filterMine)?`<span class="h-user-tag">${esc(w.user||"Без имени")}</span>`:""}
           </div></summary>
           <div class="h-body">
@@ -602,16 +578,14 @@ function renderStats(){
   const users=[...new Set([...(state.profiles||[]),...state.history.map(w=>w.user||"Без имени")])].filter(Boolean);
   if(!state.statsUser||!users.includes(state.statsUser))state.statsUser=state.activeUser||users[0]||"";
   const user=state.statsUser;
-  const list=state.history.filter(w=>(w.user||"Без имени")===user)
-    .sort((a,b)=>(a.date+(a.startTime||"")).localeCompare(b.date+(b.startTime||"")));
+  const list=[...state.history.filter(w=>(w.user||"Без имени")===user)]
+    .sort((a,b)=>String(a.date||"").localeCompare(String(b.date||"")) || String(a.id||"").localeCompare(String(b.id||"")));
 
-  const total= list.length;
+  const total=list.length;
   const totalVol=list.reduce((a,w)=>a+workoutVolume(w),0);
-  const totalDur=list.reduce((a,w)=>a+(w.durationSec||0),0);
-  const avgDur=total?Math.round(totalDur/total/60):0;
+  const avgVol=total?Math.round(totalVol/total):0;
   const streak=weekStreak(list);
 
-  // Trend: last 4 weeks vs prev 4 weeks
   const now=new Date();now.setHours(23,59,59,999);
   const d28=new Date(now);d28.setDate(d28.getDate()-28);
   const d56=new Date(now);d56.setDate(d56.getDate()-56);
@@ -631,10 +605,8 @@ function renderStats(){
         <div class="trend-sub">Последние 4 нед.: ${fmtVolume(Math.round(avgLast))} · до этого: ${fmtVolume(Math.round(avgPrev))}</div></div></div>`;
   }
 
-  // Volume chart (last 12)
   const volData=list.slice(-12).map(w=>({y:workoutVolume(w),label:fmtShort(w.date)}));
 
-  // Week activity (last 12 weeks)
   const weekData=[];
   const wkStart=weekStartDate(todayISO());
   for(let i=11;i>=0;i--){
@@ -645,7 +617,6 @@ function renderStats(){
     weekData.push({y:cnt,label:`${p(d.getDate())}.${p(d.getMonth()+1)}`});
   }
 
-  // Exercise trend
   const allEx=[...new Set(list.flatMap(w=>(w.exercises||[]).map(e=>e.name)))];
   if(!state.statsExercise||!allEx.includes(state.statsExercise))state.statsExercise=allEx[0]||"";
   const exData=state.statsExercise?exerciseTrend(list,state.statsExercise,state.statsMetric):[];
@@ -660,7 +631,6 @@ function renderStats(){
     }
   }
 
-  // Distribution A/B/C
   const cntA=list.filter(w=>w.day==="A").length;
   const cntB=list.filter(w=>w.day==="B").length;
   const cntC=list.filter(w=>w.day==="C").length;
@@ -681,8 +651,8 @@ function renderStats(){
     <div class="stats-summary">
       <div class="sum-card"><div class="val">${total}</div><div class="lbl">Тренировок</div></div>
       <div class="sum-card"><div class="val">${fmtVolume(totalVol)}</div><div class="lbl">Общий объём</div></div>
-      <div class="sum-card"><div class="val">${avgDur?avgDur+" мин":"—"}</div><div class="lbl">Средняя длительность</div></div>
-      <div class="sum-card"><div class="val">${streak} ${streak===1?"нед":"нед"}</div><div class="lbl">Streak подряд</div></div>
+      <div class="sum-card"><div class="val">${avgVol?fmtVolume(avgVol):"—"}</div><div class="lbl">Средний объём</div></div>
+      <div class="sum-card"><div class="val">${streak} нед</div><div class="lbl">Streak подряд</div></div>
     </div>
 
     ${trendHtml}
@@ -759,7 +729,7 @@ function renderExport(){
       incoming.forEach(w=>{if(w&&!ids.has(w.id)){if(!w.user)w.user=state.activeUser||"Без имени";
         state.history.push(w);ids.add(w.id);added++;
         if(w.user&&!state.profiles.includes(w.user))state.profiles.push(w.user);}});
-      state.history.sort((a,b)=>(b.date+(b.startTime||"")).localeCompare(a.date+(a.startTime||"")));
+      state.history=sortByDateDesc(state.history);
       saveData();state.view="history";render();toast(`Импортировано: ${added}`);
     }catch(err){toast("Ошибка JSON: "+err.message);}
   };
@@ -840,18 +810,25 @@ app.addEventListener("click",e=>{
 });
 
 app.addEventListener("input",e=>{
-  const editDate=e.target.closest("[data-edit-date]");
-  if(editDate){
-    const id=editDate.dataset.editDate;
-    const w=state.history.find(x=>x.id===id);
-    if(w&&editDate.value){w.date=editDate.value;saveData();
-      state.history.sort((a,b)=>(b.date+(b.startTime||"")).localeCompare(a.date+(a.startTime||"")));}
-    return;
-  }
   const inp=e.target.closest("input[data-field]");
   if(inp&&state.current){
     const ex=+inp.dataset.ex,set=+inp.dataset.set,field=inp.dataset.field;
     state.current.exercises[ex].sets[set][field]=inp.value;saveData();
+  }
+});
+
+app.addEventListener("change",e=>{
+  const editDate=e.target.closest("[data-edit-date]");
+  if(editDate){
+    const id=editDate.dataset.editDate;
+    const w=state.history.find(x=>x.id===id);
+    if(w&&editDate.value){
+      w.date=editDate.value;
+      state.history=sortByDateDesc(state.history);
+      saveData();
+      renderHistory();
+      toast("Дата изменена");
+    }
   }
 });
 
