@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#111">
+<title>Тренировки</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#111;color:#eee;font-size:16px}
+#app{max-width:720px;margin:0 auto;padding:12px;padding-bottom:24px}
+button{font-family:inherit;font-size:16px;cursor:pointer;color:inherit}
+.topbar{display:flex;align-items:center;gap:8px;padding:8px 0 12px}
+.topbar button{background:#222;border:none;width:44px;height:44px;border-radius:12px;font-size:20px}
+.topbar .title{flex:1;text-align:center;font-weight:600}
+.home-title{font-size:22px;font-weight:700;margin:12px 0 16px}
+.day-btn{display:block;width:100%;margin-bottom:12px;padding:18px;border-radius:14px;border:none;text-align:left;font-size:18px;font-weight:600;color:#fff}
+.day-btn .sub{display:block;font-weight:400;font-size:13px;opacity:.9;margin-top:4px}
+.day-btn.a{background:#a5372d}
+.day-btn.b{background:#2a6e44}
+.day-btn.c{background:#805e1c}
+.continue-btn{width:100%;padding:16px;border-radius:14px;border:none;background:#444;margin-bottom:12px;font-size:15px}
+.link-btn{background:none;border:none;color:#8ab4f8;padding:12px 0;font-size:15px;display:block;margin:8px auto}
+.exercise{background:#1a1a1a;border-radius:12px;padding:12px;margin-bottom:12px}
+.ex-name{font-weight:600;margin-bottom:8px}
+.set{display:flex;align-items:center;gap:6px;margin-bottom:6px}
+.set-num{width:20px;text-align:center;color:#666;font-size:13px}
+.set input{width:68px;padding:10px;border-radius:10px;border:1px solid #333;background:#0d0d0d;color:#eee;font-size:16px;text-align:center}
+.feels{display:flex;gap:4px;margin-left:auto}
+.feel{background:#222;border:none;border-radius:8px;width:38px;height:38px;font-size:18px;padding:0}
+.feel.active{background:#333;outline:2px solid #1f6feb}
+.add-set{background:#222;border:none;color:#8ab4f8;width:100%;padding:10px;border-radius:10px;margin-top:4px;font-size:14px}
+.finish-btn{width:100%;padding:16px;border-radius:14px;border:none;background:#2a6e44;color:#fff;font-size:17px;font-weight:600;margin-top:12px}
+.time-row{color:#888;font-size:13px;margin-bottom:12px}
+.time-row input[type=date]{background:transparent;border:none;color:inherit;font:inherit}
+.note-area{width:100%;min-height:60px;background:#0d0d0d;color:#eee;border:1px solid #333;border-radius:10px;padding:10px;font-family:inherit;font-size:15px;resize:vertical}
+.history-item{background:#1a1a1a;border-radius:12px;padding:12px;margin-bottom:8px}
+.history-item summary{cursor:pointer;list-style:none}
+.history-item summary::-webkit-details-marker{display:none}
+.hi-day{font-weight:600}
+.hi-meta{color:#888;font-size:13px;margin-top:2px}
+.hi-body{margin-top:8px;font-size:14px;color:#ccc}
+.hi-body .ex{margin-bottom:8px}
+.hi-body .ex b{color:#eee}
+.delete-btn{background:none;border:none;color:#c44;font-size:13px;padding:6px 0}
+.empty{color:#888;text-align:center;padding:40px 20px}
+textarea.export-box{width:100%;min-height:200px;margin:8px 0;background:#0d0d0d;color:#eee;border:1px solid #333;border-radius:10px;padding:10px;font-family:monospace;font-size:12px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const TEMPLATES = {
+  A: ["Подтягивания с резинкой","Жим штанги лёжа","Брусья с резинкой","Жим гантелей на наклонной","Трицепс в блоке","Разгибание на трицепс в тренажёре"],
+  B: ["Подтягивания с резинкой","Тяга горизонтального блока","Тяга верхнего блока","Подъём на бицепс","Молотки"],
+  C: ["Жим ногами","Жим гантелей сидя","Разгибание ног","Махи гантелями в стороны","Сгибание ног"]
+};
+const FEELS = [
+  {e:"😌",v:"easy",l:"легко"},
+  {e:"😐",v:"normal",l:"норма"},
+  {e:"😤",v:"hard",l:"тяжело"}
+];
+const STORAGE="gym_workouts_v2", CURRENT="gym_current_v2";
+const app=document.getElementById("app");
+
+function loadHistory(){try{return JSON.parse(localStorage.getItem(STORAGE))||[]}catch{return[]}}
+function saveHistory(){localStorage.setItem(STORAGE,JSON.stringify(state.history))}
+function loadCurrent(){try{return JSON.parse(localStorage.getItem(CURRENT))}catch{return null}}
+function saveCurrent(){if(state.current)localStorage.setItem(CURRENT,JSON.stringify(state.current));else localStorage.removeItem(CURRENT)}
+
+let state={view:"home",current:loadCurrent(),history:loadHistory()};
+
+function todayISO(){const d=new Date(),p=n=>String(n).padStart(2,"0");return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`}
+function nowTime(){const d=new Date(),p=n=>String(n).padStart(2,"0");return `${p(d.getHours())}:${p(d.getMinutes())}`}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function fmtDate(iso){const[y,m,d]=iso.split("-");return `${d}.${m}.${y}`}
+function newWorkout(day){return{id:"w"+Date.now(),date:todayISO(),day,startTime:nowTime(),endTime:null,note:"",exercises:TEMPLATES[day].map(name=>({name,sets:[{weight:"",reps:"",feel:null}]}))}}
+function durationStr(w){if(!w.startTime||!w.endTime)return"";const[sh,sm]=w.startTime.split(":").map(Number),[eh,em]=w.endTime.split(":").map(Number);let mins=(eh*60+em)-(sh*60+sm);if(mins<0)mins+=1440;const h=Math.floor(mins/60),m=mins%60;return h>0?`${h} ч ${m} мин`:`${m} мин`}
+
+function render(){if(state.view==="home")renderHome();else if(state.view==="workout")renderWorkout();else if(state.view==="history")renderHistory();else renderExport()}
+
+function renderHome(){
+  let html=`<div class="home-title">Тренировки</div>`;
+  if(state.current) html+=`<button class="continue-btn" data-action="continue">Продолжить: День ${state.current.day} (${fmtDate(state.current.date)})</button>`;
+  html+=`<button class="day-btn a" data-day="A">День A<span class="sub">Грудь + трицепс</span></button>`;
+  html+=`<button class="day-btn b" data-day="B">День B<span class="sub">Спина + бицепс</span></button>`;
+  html+=`<button class="day-btn c" data-day="C">День C<span class="sub">Ноги + плечи</span></button>`;
+  html+=`<button class="link-btn" data-action="history">История (${state.history.length})</button>`;
+  html+=`<button class="link-btn" data-action="export">Экспорт / импорт</button>`;
+  app.innerHTML=html;
+}
+
+function renderWorkout(){
+  const w=state.current;
+  let html=`<div class="topbar"><button data-action="back">←</button><div class="title">День ${w.day} · ${fmtDate(w.date)}</div><button data-action="finish">✓</button></div>`;
+  html+=`<div class="time-row">Дата: <input type="date" value="${w.date}" data-action="date"> · Начало: <b>${w.startTime}</b></div>`;
+  w.exercises.forEach((ex,ei)=>{
+    html+=`<div class="exercise"><div class="ex-name">${esc(ex.name)}</div><div class="sets">`;
+    ex.sets.forEach((s,si)=>{
+      html+=`<div class="set"><span class="set-num">${si+1}</span>
+        <input type="text" inputmode="decimal" placeholder="кг" value="${esc(s.weight)}" data-ex="${ei}" data-set="${si}" data-field="weight">
+        <input type="text" inputmode="numeric" placeholder="повт" value="${esc(s.reps)}" data-ex="${ei}" data-set="${si}" data-field="reps">
+        <div class="feels">`;
+      FEELS.forEach(f=>{html+=`<button class="feel ${s.feel===f.v?"active":""}" data-ex="${ei}" data-set="${si}" data-feel="${f.v}" title="${f.l}">${f.e}</button>`});
+      html+=`</div></div>`;
+    });
+    html+=`<button class="add-set" data-ex="${ei}">+ подход</button></div></div>`;
+  });
+  html+=`<div class="exercise"><div class="ex-name">Заметка</div><textarea class="note-area" data-action="note" placeholder="Самочувствие, сон, питание...">${esc(w.note||"")}</textarea></div>`;
+  html+=`<button class="finish-btn" data-action="finish">Завершить тренировку</button>`;
+  app.innerHTML=html;
+}
+
+function renderHistory(){
+  let html=`<div class="topbar"><button data-action="back">←</button><div class="title">История</div><button data-action="export">↗</button></div>`;
+  if(state.history.length===0){html+=`<div class="empty">Пока пусто. Сделай тренировку — она появится здесь.</div>`}
+  else{
+    state.history.forEach(w=>{
+      const totalSets=w.exercises.reduce((a,ex)=>a+ex.sets.length,0);
+      html+=`<details class="history-item"><summary><div class="hi-day">День ${w.day} · ${fmtDate(w.date)}</div>
+        <div class="hi-meta">${w.startTime}–${w.endTime||"?"} · ${totalSets} подходов · ${durationStr(w)}</div></summary>
+        <div class="hi-body">`;
+      if(w.note) html+=`<div class="ex">📝 ${esc(w.note)}</div>`;
+      w.exercises.forEach(ex=>{
+        html+=`<div class="ex"><b>${esc(ex.name)}</b><br>`;
+        ex.sets.forEach((s,i)=>{
+          const feel=s.feel?FEELS.find(f=>f.v===s.feel)?.e||"":"";
+          html+=`${i+1}. ${s.weight?esc(s.weight)+" кг":"—"} × ${esc(s.reps)||"—"} ${feel}<br>`;
+        });
+        html+=`</div>`;
+      });
+      html+=`<button class="delete-btn" data-action="delete" data-id="${w.id}">Удалить</button></div></details>`;
+    });
+  }
+  app.innerHTML=html;
+}
+
+function renderExport(){
+  let html=`<div class="topbar"><button data-action="back">←</button><div class="title">Экспорт / импорт</div><div style="width:44px"></div></div>`;
+  html+=`<p style="color:#888;font-size:14px">Скопируй JSON и пришли его ИИ, чтобы проанализировал тренировки. Или вставь JSON ниже и нажми «Импорт».</p>`;
+  html+=`<button class="link-btn" data-action="do-export">Показать JSON всех тренировок</button>`;
+  html+=`<textarea class="export-box" id="exportBox" placeholder="Вставь сюда JSON для импорта..."></textarea>`;
+  html+=`<button class="link-btn" data-action="do-import">Импорт</button>`;
+  app.innerHTML=html;
+}
+
+function finishWorkout(){
+  const w=state.current;
+  w.endTime=nowTime();
+  w.exercises.forEach(ex=>{ex.sets=ex.sets.filter(s=>s.weight||s.reps)});
+  w.exercises=w.exercises.filter(ex=>ex.sets.length>0);
+  if(w.exercises.length===0){if(!confirm("Тренировка пустая. Удалить?"))return;state.current=null;saveCurrent();state.view="home";render();return}
+  state.history.push(w);
+  state.history.sort((a,b)=>(b.date+b.startTime).localeCompare(a.date+a.startTime));
+  saveHistory();state.current=null;saveCurrent();state.view="home";render();
+}
+
+app.addEventListener("click",e=>{
+  const dayBtn=e.target.closest("[data-day]");
+  if(dayBtn){
+    if(state.current&&!confirm("Есть незавершённая тренировка. Начать новую? Текущая будет потеряна."))return;
+    state.current=newWorkout(dayBtn.dataset.day);saveCurrent();state.view="workout";render();return;
+  }
+  const feelBtn=e.target.closest("[data-feel]");
+  if(feelBtn){
+    const{ex,set,feel}=feelBtn.dataset;
+    const s=state.current.exercises[+ex].sets[+set];
+    s.feel=s.feel===feel?null:feel;saveCurrent();
+    const parent=feelBtn.parentElement;
+    parent.querySelectorAll(".feel").forEach(b=>b.classList.remove("active"));
+    if(s.feel)parent.querySelector(`[data-feel="${s.feel}"]`).classList.add("active");
+    return;
+  }
+  const addSetBtn=e.target.closest(".add-set");
+  if(addSetBtn){
+    const ex=+addSetBtn.dataset.ex;
+    const sets=state.current.exercises[ex].sets;
+    const last=sets[sets.length-1];
+    sets.push({weight:last.weight,reps:"",feel:null});saveCurrent();renderWorkout();return;
+  }
+  const actionBtn=e.target.closest("[data-action]");
+  if(!actionBtn)return;
+  const action=actionBtn.dataset.action;
+  if(action==="back"){state.view="home";render()}
+  else if(action==="continue"){state.view="workout";render()}
+  else if(action==="history"){state.view="history";render()}
+  else if(action==="export"){state.view="export";render()}
+  else if(action==="finish"){finishWorkout()}
+  else if(action==="delete"){if(confirm("Удалить тренировку?")){state.history=state.history.filter(w=>w.id!==actionBtn.dataset.id);saveHistory();render()}}
+  else if(action==="do-export"){const data=JSON.stringify(state.history,null,2);const box=document.getElementById("exportBox");if(box){box.value=data;box.select()}if(navigator.clipboard)navigator.clipboard.writeText(data).catch(()=>{})}
+  else if(action==="do-import"){
+    const box=document.getElementById("exportBox");
+    if(!box||!box.value.trim()){alert("Вставь JSON");return}
+    try{
+      const arr=JSON.parse(box.value);
+      if(!Array.isArray(arr))throw new Error("нужен массив");
+      const existing=new Set(state.history.map(w=>w.id));
+      arr.forEach(w=>{if(!existing.has(w.id))state.history.push(w)});
+      state.history.sort((a,b)=>(b.date+b.startTime).localeCompare(a.date+a.startTime));
+      saveHistory();state.view="history";render();alert("Готово");
+    }catch(err){alert("Ошибка: "+err.message)}
+  }
+});
+
+app.addEventListener("input",e=>{
+  if(e.target.dataset.action==="date"){state.current.date=e.target.value;saveCurrent();return}
+  if(e.target.dataset.action==="note"){state.current.note=e.target.value;saveCurrent();return}
+  const inp=e.target.closest("input[data-field]");
+  if(!inp)return;
+  const{ex,set,field}=inp.dataset;
+  state.current.exercises[+ex].sets[+set][field]=inp.value;
+  saveCurrent();
+});
+
+render();
+</script>
+</body>
+</html>
