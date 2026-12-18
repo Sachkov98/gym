@@ -136,7 +136,6 @@ input,textarea,select{font-family:inherit}
 .status-line{font-size:12.5px;margin-top:10px;padding:8px 10px;border-radius:10px;background:var(--surface2);color:var(--muted)}
 .status-line.ok{color:#6ee7b7;background:rgba(16,185,129,.12)}
 .status-line.err{color:#fca5a5;background:rgba(239,68,68,.12)}
-.code-box{background:#0d131f;border:1px solid var(--border);border-radius:10px;padding:10px;font-family:ui-monospace,monospace;font-size:12px;color:#93c5fd;word-break:break-all;margin:8px 0}
 #toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:#1e293b;color:#fff;padding:11px 18px;border-radius:999px;font-size:14px;font-weight:600;border:1px solid rgba(255,255,255,.15);box-shadow:0 8px 25px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:999;max-width:90vw;white-space:normal;text-align:center}
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 </style>
@@ -146,34 +145,14 @@ input,textarea,select{font-family:inherit}
 <div id="toast"></div>
 
 <script>
-window.addEventListener('error', function(e){
-  var app=document.getElementById('app');
-  if(app && !app.innerHTML.trim()){
-    var msg=(e&&e.message)?e.message:'Неизвестная ошибка';
-    app.innerHTML='<div style="padding:24px;color:#fca5a5;font-family:sans-serif;line-height:1.5">'+
-      '<b>Ошибка запуска приложения</b><br>'+
-      '<pre style="white-space:pre-wrap;font-size:12px">'+msg+'</pre>'+
-      '<p style="color:#8b9bb4;font-size:13px">Проверьте строки SUPABASE_URL и SUPABASE_ANON_KEY: кавычки должны быть обычными прямыми, а URL — вида https://xxxx.supabase.co</p></div>';
-  }
-});
-</script>
+const SUPABASE_URL = "https://phaplzprwhiiqoviukqh.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_3UBK9wYXQjETXhnk_0LYSw_NCANRoB4";
 
-<script>
-/* === ВСТАВЬТЕ СВОИ ДАННЫЕ ИЗ SUPABASE === */
-const SUPABASE_URL = "https://phaplzprwhiiqoviukqh.supabase.co/rest/v1/";
-const SUPABASE_ANON_KEY = "sb_publishable_3UBK9wYXQfETXhnk_0LYSw_NCANROb4";
-
-function cleanStr(v){return String(v||"").trim();}
-const CLEAN_URL=cleanStr(SUPABASE_URL).replace(/\/+$/,"");
-const CLEAN_KEY=cleanStr(SUPABASE_ANON_KEY);
-const URL_OK=/^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(CLEAN_URL);
-const HAS_PLACEHOLDER=CLEAN_URL.includes("ВСТАВЬТЕ")||CLEAN_KEY.includes("ВСТАВЬТЕ")||!CLEAN_URL||!CLEAN_KEY;
-const CONFIGURED=!HAS_PLACEHOLDER && URL_OK;
-let supabase=null;
-let initError="";
-if(CONFIGURED && window.supabase){
-  try{supabase=window.supabase.createClient(CLEAN_URL,CLEAN_KEY);}
-  catch(e){initError=e.message||String(e);}
+let supabase = null;
+let initError = "";
+if(window.supabase){
+  try { supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY); }
+  catch(e){ initError = e.message || String(e); }
 }
 
 const TEMPLATES={
@@ -210,7 +189,14 @@ function lastPerformance(exName){
   return null;
 }
 
-function usernameToEmail(name){return encodeURIComponent(name.trim().toLowerCase().replace(/\s+/g,"_"))+"@gym.local";}
+/* Email из имени: hex UTF-8, чтобы работали русские имена и пробелы */
+function usernameToEmail(name){
+  const norm=name.trim().toLowerCase();
+  const bytes=new TextEncoder().encode(norm);
+  let hex="";
+  for(const b of bytes) hex+=b.toString(16).padStart(2,"0");
+  return "u"+hex+"@gymlog.app";
+}
 async function loadFromCloud(uid){
   if(!supabase||!uid)return;
   state.cloudStatus="loading";state.cloudError="";
@@ -221,8 +207,6 @@ async function loadFromCloud(uid){
     state.cloudStatus="saved";
   }catch(e){state.cloudStatus="error";state.cloudError=e.message||String(e);}
 }
-let syncTimer=null;
-function scheduleCloudSave(){if(!state.user||!supabase)return;clearTimeout(syncTimer);syncTimer=setTimeout(()=>saveToCloud(),1200);}
 async function saveToCloud(immediate=false){
   if(!state.user||!supabase)return;
   if(state.syncing&&!immediate)return;
@@ -238,9 +222,7 @@ async function saveToCloud(immediate=false){
 
 function render(){
   window.scrollTo(0,0);
-  if(!window.supabase){renderSdkError();return;}
-  if(!CONFIGURED){renderNotConfigured();return;}
-  if(initError){renderInitError();return;}
+  if(initError){app.innerHTML=`<div class="welcome-wrap"><div class="welcome-logo">⚠️</div><h1 class="welcome-title">Ошибка Supabase</h1><p class="welcome-sub">${esc(initError)}</p></div>`;return;}
   if(!state.user){renderAuth();return;}
   if(state.view==="home")renderHome();
   else if(state.view==="workout")renderWorkout();
@@ -250,33 +232,7 @@ function render(){
   else if(state.view==="stats")renderStats();
   else renderHome();
 }
-function renderSdkError(){
-  app.innerHTML=`<div class="welcome-wrap"><div class="welcome-logo">📡</div>
-    <h1 class="welcome-title">Не загрузилась библиотека</h1>
-    <p class="welcome-sub">Браузер не смог скачать Supabase с CDN. Проверьте интернет, отключите блокировщик или VPN и обновите страницу.</p></div>`;
-}
-function renderNotConfigured(){
-  let reason="";
-  if(HAS_PLACEHOLDER)reason="В коде index.html остались строки «ВСТАВЬТЕ_SUPABASE_URL» / «ВСТАВЬТЕ_SUPABASE_ANON_KEY».";
-  else if(!URL_OK)reason="SUPABASE_URL имеет неверный формат. Он должен быть вида https://xxxxxxxx.supabase.co (без пробелов, с https:// в начале).";
-  app.innerHTML=`<div class="welcome-wrap"><div class="welcome-logo">⚙️</div>
-    <h1 class="welcome-title">Нужна настройка Supabase</h1>
-    <p class="welcome-sub">${esc(reason)}</p>
-    <div class="card" style="text-align:left">
-      <div style="font-weight:700;margin-bottom:6px">Что сейчас вставлено в код:</div>
-      <div class="hint">SUPABASE_URL:</div>
-      <div class="code-box">${esc(SUPABASE_URL || "(пусто)")}</div>
-      <div class="hint">SUPABASE_ANON_KEY:</div>
-      <div class="code-box">${esc((SUPABASE_ANON_KEY||"").slice(0,18) ? SUPABASE_ANON_KEY.slice(0,18)+"…" : "(пусто)")}</div>
-      <div class="hint">Исправьте две строки в начале &lt;script&gt; и сохраните файл на GitHub.</div>
-    </div></div>`;
-}
-function renderInitError(){
-  app.innerHTML=`<div class="welcome-wrap"><div class="welcome-logo">⚠️</div>
-    <h1 class="welcome-title">Ошибка Supabase</h1>
-    <p class="welcome-sub">${esc(initError)}</p>
-    <div class="card"><div class="hint">Проверьте, что SUPABASE_URL — это полный адрес https://xxxx.supabase.co, а ключ скопирован целиком.</div></div></div>`;
-}
+
 function renderAuth(){
   const isLogin=state.authMode==="login";
   app.innerHTML=`<div class="welcome-wrap">
@@ -301,6 +257,7 @@ function renderAuth(){
     const password=passEl.value;
     if(username.length<2){errEl.textContent="Имя слишком короткое";return;}
     if(password.length<6){errEl.textContent="Пароль минимум 6 символов";return;}
+    if(!supabase){errEl.textContent="Библиотека Supabase не загрузилась. Обновите страницу.";return;}
     btn.disabled=true;errEl.textContent="";
     const email=usernameToEmail(username);
     try{
@@ -318,6 +275,7 @@ function renderAuth(){
           state.user={id:data.user.id,username};
           state.view="home";
           await loadFromCloud(state.user.id);
+          await saveToCloud(true);
           render();
           toast("Аккаунт создан");
         }else{
@@ -669,12 +627,12 @@ app.addEventListener("change",async e=>{
 });
 
 async function boot(){
-  if(!CONFIGURED||!supabase){render();return;}
+  if(!supabase){render();return;}
   try{
     const res=await supabase.auth.getSession();
     const session=res&&res.data&&res.data.session;
     if(session&&session.user){
-      const metaName=session.user.user_metadata&&session.user.user_metadata.username||session.user.email?.split("@")[0]||"Пользователь";
+      const metaName=session.user.user_metadata&&session.user.user_metadata.username||"Пользователь";
       state.user={id:session.user.id,username:metaName};
       state.view="home";
       await loadFromCloud(state.user.id);
