@@ -143,10 +143,6 @@ input,textarea,select{font-family:inherit}
 (function(){
   "use strict";
 
-  /* ================== НАСТРОЙКИ SUPABASE ==================
-     Если ключ не работает (Invalid API key), его можно заменить
-     прямо в приложении: Профиль → Настройки Supabase.
-  =========================================================== */
   const DEFAULT_URL = "https://phaplzprwhiiqoviukqh.supabase.co";
   const DEFAULT_KEY = "sb_publishable_3UBK9wYXQjETXhnk_0LYSw_NCANRoB4";
 
@@ -305,6 +301,9 @@ input,textarea,select{font-family:inherit}
           if(/Invalid API key/i.test(msg)){
             msg = "Неверный API-ключ Supabase. Откройте Профиль → Настройки Supabase и вставьте актуальный ключ проекта.";
           }
+          if(/function .*delete_my_account.* does not exist/i.test(msg)){
+            msg = "Функция delete_my_account не найдена. Выполните SQL из инструкции в Supabase SQL Editor.";
+          }
         }
         const err = new Error(msg);
         err.status = res.status;
@@ -454,6 +453,20 @@ input,textarea,select{font-family:inherit}
     } else {
       state.history = sortByDateDesc(lsGet(cacheKey(user.id), []));
       state.current = lsGet(currentKey(user.id), null);
+    }
+  }
+
+  function clearUserLocalCache(user){
+    if(!user) return;
+    lsDel(cacheKey(user.id));
+    lsDel(currentKey(user.id));
+    if(user.mode === "local"){
+      const users = getLocalUsers();
+      const key = user.username.toLowerCase();
+      if(users[key]){
+        delete users[key];
+        setLocalUsers(users);
+      }
     }
   }
 
@@ -1191,8 +1204,26 @@ drop policy if exists "Users manage own data" on public.user_gym_data;
 create policy "Users manage own data"
   on public.user_gym_data
   for all
+  to authenticated
   using (auth.uid() = user_id)
-  with check (auth.uid() = user_id);</textarea>
+  with check (auth.uid() = user_id);
+
+create or replace function public.delete_my_account()
+returns void
+language plpgsql
+security definer
+set search_path = ''
+as $$
+begin
+  if auth.uid() is null then
+    raise exception 'Not authenticated';
+  end if;
+  delete from auth.users where id = auth.uid();
+end;
+$$;
+
+revoke all on function public.delete_my_account() from public;
+grant execute on function public.delete_my_account() to authenticated;</textarea>
 
           <div class="hint" style="margin-top:10px">
             Также выключите <b>Confirm email</b> в Supabase → Authentication → Providers → Email, иначе регистрация не даст сразу войти.
@@ -1202,8 +1233,11 @@ create policy "Users manage own data"
 
       <div class="section-title" style="color:#fca5a5">Опасная зона</div>
       <div class="card" style="border-color:rgba(239,68,68,.35)">
-        <div class="hint" style="margin-top:0">Удаляет все тренировки этого пользователя. Аккаунт останется.</div>
-        <button id="wipeBtn" class="btn-danger">🗑 Очистить все тренировки</button>
+        <div class="hint" style="margin-top:0">
+          Очистка тренировок удаляет только ваши записи. Удаление аккаунта удаляет вашу учётную запись и все ваши данные безвозвратно. Действия затрагивают только ваш аккаунт.
+        </div>
+        <button id="wipeBtn" class="btn-danger">🗑 Очистить мои тренировки</button>
+        <button id="deleteAccountBtn" class="btn-danger" style="background:rgba(239,68,68,.28)">❌ Удалить мой аккаунт и все данные</button>
       </div>
     `;
 
@@ -1221,14 +1255,43 @@ create policy "Users manage own data"
     }
 
     document.getElementById("wipeBtn").onclick = async function(){
-      if(!confirm("Удалить ВСЕ тренировки?")) return;
+      if(!confirm("Очистить все ВАШИ тренировки? Аккаунт останется.")) return;
       if(!confirm("Точно? Отменить нельзя.")) return;
       state.history = []; state.current = null;
       saveLocal();
       await saveCloudData(true);
-      toast("Тренировки очищены");
+      toast("Ваши тренировки очищены");
       state.view = "home";
       render();
+    };
+
+    document.getElementById("deleteAccountBtn").onclick = async function(){
+      if(!confirm("Удалить ВАШ аккаунт и ВСЕ ваши тренировки безвозвратно?")) return;
+      const word = prompt("Для подтверждения введите слово УДАЛИТЬ (заглавными):");
+      if(!word || word.trim().toUpperCase() !== "УДАЛИТЬ"){ toast("Отменено"); return; }
+
+      try {
+        if(state.user.mode === "cloud"){
+          const token = await ensureCloudToken();
+          await apiFetch("/rest/v1/rpc/delete_my_account", {
+            method: "POST",
+            headers: { "Authorization": "Bearer " + token },
+            body: "{}"
+          });
+        }
+        clearUserLocalCache(state.user);
+        lsDel(LS.session);
+        state.session = null;
+        state.user = null;
+        state.history = [];
+        state.current = null;
+        state.view = "auth";
+        state.authMode = "login";
+        toast("Аккаунт и данные удалены");
+        render();
+      } catch(e){
+        toast("Ошибка удаления: " + (e.message || e));
+      }
     };
   }
 
