@@ -6,6 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#0b0f17">
 <title>GymLog — Дневник тренировок</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root{--bg:#0b0f17;--surface:#141c2b;--surface2:#1c2638;--border:rgba(255,255,255,.08);--text:#f1f5f9;--muted:#8b9bb4;--blue:#3b82f6;--green:#10b981;--amber:#f59e0b;--red:#ef4444;--purple:#8b5cf6}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -29,17 +30,16 @@ input,textarea,select{font-family:inherit}
 .welcome-wrap{display:flex;flex-direction:column;justify-content:center;min-height:78vh;max-width:420px;margin:0 auto}
 .welcome-logo{width:72px;height:72px;border-radius:22px;margin:0 auto 18px;background:linear-gradient(135deg,#3b82f6,#8b5cf6);display:flex;align-items:center;justify-content:center;font-size:34px;box-shadow:0 10px 30px rgba(59,130,246,.35)}
 .welcome-title{text-align:center;font-size:24px;font-weight:800;margin:0 0 6px}
-.welcome-sub{text-align:center;color:var(--muted);font-size:14px;margin:0 0 24px}
-.input-main{width:100%;padding:15px 16px;border-radius:14px;background:var(--surface2);border:1.5px solid var(--border);color:var(--text);font-size:16px;outline:none;transition:border-color .2s}
+.welcome-sub{text-align:center;color:var(--muted);font-size:14px;margin:0 0 20px}
+.auth-tabs{display:flex;gap:4px;margin-bottom:14px;background:var(--surface2);padding:4px;border-radius:12px}
+.auth-tabs button{flex:1;padding:10px;border-radius:9px;font-weight:600;font-size:14px;color:var(--muted)}
+.auth-tabs button.active{background:var(--blue);color:#fff}
+.input-main{width:100%;padding:15px 16px;border-radius:14px;background:var(--surface2);border:1.5px solid var(--border);color:var(--text);font-size:16px;outline:none;margin-bottom:10px}
 .input-main:focus{border-color:var(--blue)}
 .input-sm{width:100%;padding:11px 12px;border-radius:11px;background:#0d131f;border:1px solid var(--border);color:var(--text);font-size:14px;outline:none}
-.input-sm:focus{border-color:var(--blue)}
-.btn-primary{width:100%;padding:15px;border-radius:14px;margin-top:12px;background:linear-gradient(135deg,#3b82f6,#6366f1);color:#fff;font-weight:700;font-size:16px;box-shadow:0 6px 20px rgba(59,130,246,.35);transition:transform .1s,opacity .2s}
-.btn-primary:active{transform:scale(.98)}
+.btn-primary{width:100%;padding:15px;border-radius:14px;background:linear-gradient(135deg,#3b82f6,#6366f1);color:#fff;font-weight:700;font-size:16px;box-shadow:0 6px 20px rgba(59,130,246,.35)}
 .btn-primary:disabled{opacity:.5}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;justify-content:center}
-.chip{padding:8px 14px;border-radius:999px;background:var(--surface2);border:1px solid var(--border);font-size:14px;font-weight:500;transition:transform .1s,background .2s}
-.chip:active{transform:scale(.95);background:#25324a}
+.auth-err{color:#fca5a5;font-size:13px;margin-top:10px;text-align:center;min-height:18px}
 .continue-banner{background:linear-gradient(135deg,rgba(16,185,129,.2),rgba(6,182,212,.15));border:1px solid rgba(16,185,129,.4);border-radius:18px;padding:14px 16px;margin-bottom:16px;display:flex;align-items:center;gap:12px}
 .continue-info{flex:1;min-width:0}.continue-info b{display:block;font-size:15px}.continue-info span{font-size:12px;color:#a7f3d0}
 .btn-small{padding:10px 14px;border-radius:12px;font-weight:700;font-size:14px;background:#10b981;color:#052e16;white-space:nowrap}
@@ -96,7 +96,6 @@ input,textarea,select{font-family:inherit}
 .h-main{flex:1;min-width:0}
 .h-title{font-weight:700;font-size:15px}
 .h-meta{font-size:12px;color:var(--muted);margin-top:2px}
-.h-user-tag{font-size:11px;background:var(--surface2);padding:3px 8px;border-radius:999px;color:#93c5fd;font-weight:600}
 .h-body{margin-top:12px;padding-top:10px;border-top:1px solid var(--border);font-size:13.5px}
 .h-ex{margin-bottom:9px}
 .h-ex b{color:var(--text);display:block;margin-bottom:3px}
@@ -128,15 +127,11 @@ input,textarea,select{font-family:inherit}
 .seg{display:flex;background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:3px;gap:2px}
 .seg button{padding:6px 10px;border-radius:7px;font-size:12px;font-weight:600;color:var(--muted)}
 .seg button.active{background:var(--blue);color:#fff}
-.user-switch{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
-.user-pill{padding:8px 14px;border-radius:999px;background:var(--surface);border:1px solid var(--border);font-size:13px;font-weight:600;color:var(--muted)}
-.user-pill.active{background:var(--surface2);color:var(--text);border-color:var(--blue)}
 .dist-row{display:flex;gap:10px}
 .dist-item{flex:1;text-align:center;background:var(--surface2);border-radius:12px;padding:10px 6px}
 .dist-item .num{font-size:20px;font-weight:800}
 .dist-item .day{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-top:2px}
-.field-lbl{font-size:12px;color:var(--muted);margin:10px 0 4px}
-.hint{font-size:12px;color:var(--muted);line-height:1.45;margin-top:8px}
+.hint{font-size:12.5px;color:var(--muted);line-height:1.45;margin-top:8px}
 .status-line{font-size:12.5px;margin-top:10px;padding:8px 10px;border-radius:10px;background:var(--surface2);color:var(--muted)}
 .status-line.ok{color:#6ee7b7;background:rgba(16,185,129,.12)}
 .status-line.err{color:#fca5a5;background:rgba(239,68,68,.12)}
@@ -148,6 +143,14 @@ input,textarea,select{font-family:inherit}
 <div id="app"></div>
 <div id="toast"></div>
 <script>
+/* === ВСТАВЬТЕ СВОИ ДАННЫЕ ИЗ SUPABASE: Project Settings -> API === */
+const SUPABASE_URL = "https://phaplzprwhiiqoviukqh.supabase.co/rest/v1/";
+const SUPABASE_ANON_KEY = "sb_publishable_3UBK9wYXQfETXhnk_0LYSw_NCANROb4";
+
+const CONFIGURED = !SUPABASE_URL.includes("ВСТАВЬТЕ") && !SUPABASE_ANON_KEY.includes("ВСТАВЬТЕ");
+let supabase = null;
+if(CONFIGURED && window.supabase) supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
 const TEMPLATES={
   A:["Подтягивания с резинкой (разминка)","Жим штанги лёжа","Брусья с резинкой","Жим гантелей на наклонной","Трицепс в блоке","Разгибание на трицепс в тренажёре"],
   B:["Подтягивания с резинкой","Тяга горизонтального блока","Тяга верхнего блока","Подъём на бицепс","Молотки"],
@@ -155,155 +158,80 @@ const TEMPLATES={
 };
 const DAY_TITLES={A:{title:"Грудь + трицепс",short:"Жим, брусья, трицепс"},B:{title:"Спина + бицепс",short:"Тяги, подтягивания, бицепс"},C:{title:"Ноги + плечи",short:"Жим ногами, плечи, изоляция"}};
 const FEELS=[{e:"😌",v:"easy",l:"легко"},{e:"😐",v:"normal",l:"норма"},{e:"😤",v:"hard",l:"тяжело"}];
-const KEYS={workouts:"gym_workouts_v4",current:"gym_current_v4",user:"gym_user_v4",profiles:"gym_profiles_v4",
-  ghToken:"gym_gh_token",ghRepo:"gym_gh_repo",ghPath:"gym_gh_path",ghBranch:"gym_gh_branch",ghLast:"gym_gh_lastsync",
-  oldW3:"gym_workouts_v3",oldC3:"gym_current_v3",oldU3:"gym_user_v3",oldP3:"gym_profiles_v3"};
+
 const app=document.getElementById("app");
 const toastEl=document.getElementById("toast");
 let toastTimer=null;
 function toast(msg){toastEl.textContent=msg;toastEl.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>toastEl.classList.remove("show"),2600);}
-function safeParse(k,f){try{const v=JSON.parse(localStorage.getItem(k));return v??f}catch{return f}}
-function migrate(){
-  if(!localStorage.getItem(KEYS.workouts)){const w3=safeParse(KEYS.oldW3,null);if(Array.isArray(w3)&&w3.length)localStorage.setItem(KEYS.workouts,JSON.stringify(w3));}
-  if(!localStorage.getItem(KEYS.profiles)){const p3=safeParse(KEYS.oldP3,null);if(Array.isArray(p3)&&p3.length)localStorage.setItem(KEYS.profiles,JSON.stringify(p3));}
-  if(!localStorage.getItem(KEYS.user)){const u3=localStorage.getItem(KEYS.oldU3);if(u3)localStorage.setItem(KEYS.user,u3);}
-  if(!localStorage.getItem(KEYS.current)){const c3=safeParse(KEYS.oldC3,null);if(c3)localStorage.setItem(KEYS.current,JSON.stringify(c3));}
-}
-migrate();
+
 let state={
-  view:"home",
-  activeUser:localStorage.getItem(KEYS.user)||"",
-  profiles:safeParse(KEYS.profiles,[]),
-  current:safeParse(KEYS.current,null),
-  history:safeParse(KEYS.workouts,[]),
+  view:"auth",
+  authMode:"login",
+  user:null, // {id, username}
+  history:[],
+  current:null,
   historyFilter:"mine",
-  statsUser:"",statsExercise:"",statsMetric:"weight",
-  pulledOnce:false,
-  gh:{
-    token:localStorage.getItem(KEYS.ghToken)||"",
-    repo:localStorage.getItem(KEYS.ghRepo)||"",
-    path:localStorage.getItem(KEYS.ghPath)||"gym-data.json",
-    branch:localStorage.getItem(KEYS.ghBranch)||"main",
-    lastSync:localStorage.getItem(KEYS.ghLast)||"",
-    lastError:"",
-    syncing:false
-  }
+  statsExercise:"",statsMetric:"weight",
+  cloudStatus:"",
+  cloudError:"",
+  syncing:false
 };
-if(!Array.isArray(state.profiles))state.profiles=[];
-function saveData(){
-  localStorage.setItem(KEYS.workouts,JSON.stringify(state.history));
-  localStorage.setItem(KEYS.profiles,JSON.stringify(state.profiles));
-  if(state.activeUser)localStorage.setItem(KEYS.user,state.activeUser);else localStorage.removeItem(KEYS.user);
-  if(state.current)localStorage.setItem(KEYS.current,JSON.stringify(state.current));else localStorage.removeItem(KEYS.current);
-}
-function saveGh(){
-  localStorage.setItem(KEYS.ghToken,state.gh.token||"");
-  localStorage.setItem(KEYS.ghRepo,state.gh.repo||"");
-  localStorage.setItem(KEYS.ghPath,state.gh.path||"gym-data.json");
-  localStorage.setItem(KEYS.ghBranch,state.gh.branch||"main");
-  if(state.gh.lastSync)localStorage.setItem(KEYS.ghLast,state.gh.lastSync);
-}
+
 function todayISO(){const d=new Date(),p=n=>String(n).padStart(2,"0");return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`;}
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function fmtDate(iso){if(!iso)return "";const[y,m,d]=iso.split("-");return `${d}.${m}.${y}`;}
 function fmtShort(iso){if(!iso)return "";const[y,m,d]=iso.split("-");return `${d}.${m}`;}
-function fmtDateTime(iso){if(!iso)return "—";const d=new Date(iso);const p=n=>String(n).padStart(2,"0");return `${p(d.getDate())}.${p(d.getMonth()+1)}.${d.getFullYear()} ${p(d.getHours())}:${p(d.getMinutes())}`;}
 function num(v){const n=parseFloat(String(v).replace(",","."));return isFinite(n)?n:0;}
 function int(v){const n=parseInt(String(v),10);return isFinite(n)?n:0;}
 function setVolume(s){return num(s.weight)*int(s.reps);}
 function workoutVolume(w){let s=0;(w.exercises||[]).forEach(ex=>(ex.sets||[]).forEach(x=>s+=setVolume(x)));return Math.round(s);}
 function fmtVolume(kg){if(kg>=1000)return (kg/1000).toFixed(1).replace(/\.0$/,"")+" т";return kg+" кг";}
 function sortByDateDesc(list){return [...list].sort((a,b)=>String(b.date||"").localeCompare(String(a.date||""))||String(b.id||"").localeCompare(String(a.id||"")));}
-function newWorkout(day){return{id:"w"+Date.now()+Math.floor(Math.random()*1000),user:state.activeUser||"Без имени",date:todayISO(),day,note:"",exercises:TEMPLATES[day].map(name=>({name,sets:Array.from({length:3},()=>({weight:"",reps:"",feel:null}))}))};}
-function lastPerformance(user,exName){
-  const list=sortByDateDesc(state.history.filter(w=>w.user===user));
+function newWorkout(day){return{id:"w"+Date.now()+Math.floor(Math.random()*1000),date:todayISO(),day,note:"",exercises:TEMPLATES[day].map(name=>({name,sets:Array.from({length:3},()=>({weight:"",reps:"",feel:null}))}))};}
+function lastPerformance(exName){
+  const list=sortByDateDesc(state.history);
   for(const w of list){const ex=(w.exercises||[]).find(e=>e.name===exName);
     if(ex&&ex.sets&&ex.sets.length){const v=ex.sets.filter(s=>s.weight||s.reps);if(!v.length)continue;
       return v.reduce((a,b)=>(num(b.weight)*1000+int(b.reps))>(num(a.weight)*1000+int(a.reps))?b:a);}}
   return null;
 }
-function userWorkouts(u){return state.history.filter(w=>(w.user||"Без имени")===u);}
 
-/* ============ GITHUB API ============ */
-function b64encode(str){const bytes=new TextEncoder().encode(str);let bin="";for(const b of bytes)bin+=String.fromCharCode(b);return btoa(bin);}
-function b64decode(b64){const bin=atob(String(b64).replace(/\s/g,""));const bytes=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);return new TextDecoder().decode(bytes);}
-function ghPathEnc(repo,path){const parts=String(path).split("/").map(encodeURIComponent).join("/");return `/repos/${repo}/contents/${parts}`;}
-async function ghApi(path,opts={}){
-  const url="https://api.github.com"+path;
-  const headers=Object.assign({"Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"},opts.headers||{});
-  if(state.gh.token)headers["Authorization"]="Bearer "+state.gh.token;
-  const res=await fetch(url,Object.assign({},opts,{headers}));
-  const text=await res.text();
-  let data;try{data=text?JSON.parse(text):{};}catch{data={raw:text};}
-  if(!res.ok){const err=new Error(data.message||("HTTP "+res.status));err.status=res.status;throw err;}
-  return data;
-}
-async function ghGetRemote(){
+/* ============ SUPABASE AUTH & CLOUD ============ */
+function usernameToEmail(name){return encodeURIComponent(name.trim().toLowerCase().replace(/\s+/g,"_"))+"@gym.local";}
+async function loadFromCloud(uid){
+  if(!supabase||!uid)return;
+  state.cloudStatus="loading";state.cloudError="";
   try{
-    const data=await ghApi(ghPathEnc(state.gh.repo,state.gh.path)+"?ref="+encodeURIComponent(state.gh.branch));
-    if(!data.content)return null;
-    return JSON.parse(b64decode(data.content));
-  }catch(e){if(e.status===404)return null;throw e;}
+    const {data,error}=await supabase.from("user_gym_data").select("workouts,username").eq("user_id",uid).maybeSingle();
+    if(error)throw error;
+    if(data&&Array.isArray(data.workouts)) state.history=sortByDateDesc(data.workouts);
+    state.cloudStatus="saved";
+  }catch(e){state.cloudStatus="error";state.cloudError=e.message||String(e);}
 }
-async function ghPutRemote(obj){
-  let sha=null;
-  try{const ex=await ghApi(ghPathEnc(state.gh.repo,state.gh.path)+"?ref="+encodeURIComponent(state.gh.branch));sha=ex.sha;}
-  catch(e){if(e.status!==404)throw e;}
-  const body={message:"gym sync "+new Date().toISOString(),content:b64encode(JSON.stringify(obj,null,2)),branch:state.gh.branch};
-  if(sha)body.sha=sha;
-  return ghApi(ghPathEnc(state.gh.repo,state.gh.path),{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+let syncTimer=null;
+function scheduleCloudSave(){
+  if(!state.user||!supabase)return;
+  clearTimeout(syncTimer);
+  syncTimer=setTimeout(()=>saveToCloud(),1200);
 }
-async function ghPull(){
-  const remote=await ghGetRemote();
-  if(!remote)return 0;
-  const ids=new Set(state.history.map(w=>w.id));
-  let added=0;
-  (remote.workouts||[]).forEach(w=>{if(w&&w.id&&!ids.has(w.id)){if(!w.user)w.user="Без имени";state.history.push(w);ids.add(w.id);added++;}});
-  (remote.profiles||[]).forEach(p=>{if(p&&!state.profiles.includes(p))state.profiles.push(p);});
-  state.history=sortByDateDesc(state.history);
-  if(added>0)saveData();
-  return added;
-}
-async function ghPush(){
-  await ghPutRemote({profiles:state.profiles,workouts:state.history,updatedAt:new Date().toISOString()});
-  state.gh.lastSync=new Date().toISOString();
-  saveGh();
-}
-async function ghSync(opts={}){
-  if(!state.gh.token||!state.gh.repo){if(!opts.silent)toast("Сначала настройте GitHub-синхронизацию");return{ok:false};}
-  if(state.gh.syncing)return{ok:false};
-  state.gh.syncing=true;
+async function saveToCloud(immediate=false){
+  if(!state.user||!supabase)return;
+  if(state.syncing&&!immediate)return;
+  state.syncing=true;state.cloudStatus="saving";
   try{
-    let added=0;
-    if(opts.pull!==false)added=await ghPull();
-    if(opts.push!==false)await ghPush();
-    state.gh.lastError="";
-    state.gh.syncing=false;
-    if(!opts.silent)toast("Синхронизировано"+(added?` (+${added})`:""));
-    if(added>0)render();
-    return{ok:true,added};
-  }catch(e){
-    state.gh.syncing=false;
-    state.gh.lastError=e.message||String(e);
-    if(!opts.silent)toast("Ошибка синхронизации: "+state.gh.lastError);
-    return{ok:false,msg:state.gh.lastError};
-  }
+    const payload={user_id:state.user.id,username:state.user.username,workouts:state.history,updated_at:new Date().toISOString()};
+    const {error}=await supabase.from("user_gym_data").upsert(payload,{onConflict:"user_id"});
+    if(error)throw error;
+    state.cloudStatus="saved";state.cloudError="";
+  }catch(e){state.cloudStatus="error";state.cloudError=e.message||String(e);}
+  finally{state.syncing=false;}
 }
-async function ghTest(){
-  if(!state.gh.token||!state.gh.repo){toast("Заполните токен и репозиторий");return;}
-  try{
-    const r=await ghApi(`/repos/${state.gh.repo}`);
-    toast("OK: доступ к "+r.full_name);
-    state.gh.lastError="";
-  }catch(e){state.gh.lastError=e.message;toast("Ошибка: "+e.message);}
-}
-function ghConfigured(){return !!(state.gh.token&&state.gh.repo);}
-function autoPush(){if(ghConfigured())ghSync({pull:false,push:true,silent:true});}
 
 /* ============ RENDER ============ */
 function render(){
   window.scrollTo(0,0);
-  if(!state.activeUser){renderWelcome();return;}
+  if(!CONFIGURED){renderNotConfigured();return;}
+  if(!state.user){renderAuth();return;}
   if(state.view==="home")renderHome();
   else if(state.view==="workout")renderWorkout();
   else if(state.view==="history")renderHistory();
@@ -312,122 +240,78 @@ function render(){
   else if(state.view==="stats")renderStats();
   else renderHome();
 }
-function renderWelcome(){
-  const saved=state.profiles||[];
+function renderNotConfigured(){
+  app.innerHTML=`<div class="welcome-wrap"><div class="welcome-logo">⚙️</div>
+    <h1 class="welcome-title">Нужна настройка Supabase</h1>
+    <p class="welcome-sub">Откройте index.html и вставьте Project URL и anon key из Supabase (Project Settings → API) в переменные SUPABASE_URL и SUPABASE_ANON_KEY.</p></div>`;
+}
+function renderAuth(){
+  const isLogin=state.authMode==="login";
   app.innerHTML=`<div class="welcome-wrap">
     <div class="welcome-logo">🏋️</div>
     <h1 class="welcome-title">GymLog</h1>
-    <p class="welcome-sub">Укажите имя — будем вести дневник, графики и статистику</p>
-    <input id="welcomeName" class="input-main" type="text" placeholder="Введите имя" maxlength="24" autocomplete="off">
-    <button id="welcomeStart" class="btn-primary">Начать тренировки</button>
-    ${saved.length?`<div style="text-align:center;margin-top:22px;font-size:12.5px;color:var(--muted)">Сохранённые профили:</div>
-      <div class="chips">${saved.map(n=>`<button class="chip" data-pick-user="${esc(n)}">👤 ${esc(n)}</button>`).join("")}</div>`:""}
+    <p class="welcome-sub">Войдите под своим именем — история будет доступна на любом устройстве</p>
+    <div class="auth-tabs">
+      <button class="${isLogin?'active':''}" data-auth-mode="login">Вход</button>
+      <button class="${!isLogin?'active':''}" data-auth-mode="signup">Регистрация</button>
+    </div>
+    <input id="authName" class="input-main" type="text" placeholder="Имя (например, Алексей)" maxlength="24" autocomplete="username">
+    <input id="authPass" class="input-main" type="password" placeholder="Пароль (минимум 4 символа)" autocomplete="${isLogin?'current-password':'new-password'}">
+    <button id="authSubmit" class="btn-primary">${isLogin?'Войти':'Создать аккаунт'}</button>
+    <div id="authErr" class="auth-err"></div>
   </div>`;
-  const inp=document.getElementById("welcomeName");
-  const submit=()=>{const n=inp.value.trim();if(!n){inp.focus();toast("Введите имя");return;}selectUser(n);};
-  document.getElementById("welcomeStart").onclick=submit;
-  inp.onkeydown=e=>{if(e.key==="Enter")submit();};
-  setTimeout(()=>inp.focus(),150);
+  const nameEl=document.getElementById("authName");
+  const passEl=document.getElementById("authPass");
+  const errEl=document.getElementById("authErr");
+  const btn=document.getElementById("authSubmit");
+  const submit=async()=>{
+    const username=nameEl.value.trim();
+    const password=passEl.value;
+    if(username.length<2){errEl.textContent="Имя слишком короткое";return;}
+    if(password.length<4){errEl.textContent="Пароль минимум 4 символа";return;}
+    btn.disabled=true;errEl.textContent="";
+    const email=usernameToEmail(username);
+    try{
+      if(isLogin){
+        const {data,error}=await supabase.auth.signInWithPassword({email,password});
+        if(error)throw error;
+        state.user={id:data.user.id,username};
+        state.view="home";
+        await loadFromCloud(state.user.id);
+        render();
+      }else{
+        const {data,error}=await supabase.auth.signUp({email,password,options:{data:{username}}});
+        if(error)throw error;
+        if(data.session&&data.user){
+          state.user={id:data.user.id,username};
+          state.view="home";
+          await loadFromCloud(state.user.id);
+          render();
+          toast("Аккаунт создан");
+        }else{
+          errEl.textContent="Аккаунт создан, но требуется подтверждение email. Отключите Confirm email в Supabase.";
+        }
+      }
+    }catch(e){
+      errEl.textContent=e.message||"Ошибка входа";
+    }finally{btn.disabled=false;}
+  };
+  btn.onclick=submit;
+  passEl.onkeydown=e=>{if(e.key==="Enter")submit();};
+  nameEl.onkeydown=e=>{if(e.key==="Enter")passEl.focus();};
 }
-function selectUser(name){name=name.trim().slice(0,24);if(!name)return;state.activeUser=name;if(!state.profiles.includes(name))state.profiles.push(name);saveData();state.view="home";render();}
-
-function renderProfile(){
-  const saved=state.profiles||[];
-  const ghStatus=state.gh.lastError?`<div class="status-line err">Ошибка: ${esc(state.gh.lastError)}</div>`:
-    (ghConfigured()?`<div class="status-line ok">Подключено · последняя синхронизация: ${fmtDateTime(state.gh.lastSync)}</div>`:
-    `<div class="status-line">Не настроено</div>`);
-  app.innerHTML=`
-    <div class="topbar"><button class="icon-btn" data-nav="home">←</button><div class="title">Профиль и настройки</div><div style="width:42px"></div></div>
-    <div class="card"><div style="font-size:13px;color:var(--muted);margin-bottom:8px">Сейчас тренируется</div>
-      <div style="font-size:19px;font-weight:800">👤 ${esc(state.activeUser)}</div></div>
-    <div class="section-title">Сменить или добавить человека</div>
-    <div class="card">
-      <input id="newProfName" class="input-main" type="text" placeholder="Новое имя..." maxlength="24" autocomplete="off">
-      <button id="addProfBtn" class="btn-primary" style="margin-top:10px">Войти под этим именем</button>
-      ${saved.length?`<div style="margin-top:16px;font-size:12.5px;color:var(--muted)">Профили:</div>
-        <div class="chips" style="justify-content:flex-start;margin-top:8px">
-          ${saved.map(n=>`<button class="chip" data-pick-user="${esc(n)}" style="${n===state.activeUser?'border-color:#3b82f6':''}">${n===state.activeUser?'✓ ':''}${esc(n)}</button>`).join("")}
-        </div>`:""}
-    </div>
-
-    <div class="section-title">GitHub-синхронизация</div>
-    <div class="card">
-      <div class="hint" style="margin-top:0">Данные (тренировки + профили) сохраняются в файл в вашем репозитории. Нужен fine-grained токен с доступом только к этому репо и правом <b>Contents: Read and write</b>.<br><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" style="color:#93c5fd">Создать токен →</a></div>
-      <div class="field-lbl">Токен (ghp_… / github_pat_…)</div>
-      <input id="ghToken" class="input-sm" type="password" placeholder="github_pat_..." value="${esc(state.gh.token)}" autocomplete="off">
-      <div class="field-lbl">Репозиторий (owner/repo)</div>
-      <input id="ghRepo" class="input-sm" type="text" placeholder="Sachkov98/gym" value="${esc(state.gh.repo)}" autocomplete="off">
-      <div class="field-lbl">Файл</div>
-      <input id="ghPath" class="input-sm" type="text" placeholder="gym-data.json" value="${esc(state.gh.path)}" autocomplete="off">
-      <div class="field-lbl">Ветка</div>
-      <input id="ghBranch" class="input-sm" type="text" placeholder="main" value="${esc(state.gh.branch)}" autocomplete="off">
-      ${ghStatus}
-      <button id="ghSave" class="btn-primary" style="margin-top:12px">Сохранить настройки</button>
-      <button id="ghTestBtn" class="btn-outline">Проверить доступ</button>
-      <button id="ghSyncBtn" class="btn-outline">Синхронизировать сейчас (pull + push)</button>
-      <button id="ghPullBtn" class="btn-outline">Только загрузить из GitHub</button>
-      <button id="ghPushBtn" class="btn-outline">Только выгрузить в GitHub</button>
-      <button id="ghOffBtn" class="btn-outline" style="color:#fca5a5">Отключить синхронизацию</button>
-    </div>
-
-    <div class="section-title" style="color:#fca5a5">Опасная зона</div>
-    <div class="card" style="border-color:rgba(239,68,68,.35)">
-      <div class="hint" style="margin-top:0">Удаляет все локальные тренировки, профили, черновик и настройки синхронизации. Действие необратимо.</div>
-      <button id="wipeBtn" class="btn-danger">🗑 Очистить все данные</button>
-    </div>`;
-
-  document.getElementById("addProfBtn").onclick=()=>{
-    const v=document.getElementById("newProfName").value.trim();
-    if(!v){toast("Введите имя");return;}
-    selectUser(v);toast("Профиль выбран");
-  };
-  const grab=()=>({
-    token:document.getElementById("ghToken").value.trim(),
-    repo:document.getElementById("ghRepo").value.trim(),
-    path:document.getElementById("ghPath").value.trim()||"gym-data.json",
-    branch:document.getElementById("ghBranch").value.trim()||"main"
-  });
-  document.getElementById("ghSave").onclick=()=>{
-    Object.assign(state.gh,grab());saveGh();toast("Настройки сохранены");renderProfile();
-  };
-  document.getElementById("ghTestBtn").onclick=async()=>{
-    Object.assign(state.gh,grab());saveGh();await ghTest();renderProfile();
-  };
-  document.getElementById("ghSyncBtn").onclick=async()=>{
-    Object.assign(state.gh,grab());saveGh();await ghSync({});renderProfile();
-  };
-  document.getElementById("ghPullBtn").onclick=async()=>{
-    Object.assign(state.gh,grab());saveGh();const r=await ghSync({push:false});renderProfile();
-  };
-  document.getElementById("ghPushBtn").onclick=async()=>{
-    Object.assign(state.gh,grab());saveGh();await ghSync({pull:false});renderProfile();
-  };
-  document.getElementById("ghOffBtn").onclick=()=>{
-    if(!confirm("Отключить синхронизацию? Токен будет удалён из этого браузера."))return;
-    state.gh.token="";state.gh.repo="";state.gh.lastError="";saveGh();toast("Синхронизация отключена");renderProfile();
-  };
-  document.getElementById("wipeBtn").onclick=async()=>{
-    if(!confirm("Удалить ВСЕ локальные данные (тренировки, профили, черновик, настройки)?"))return;
-    if(!confirm("Точно? Отменить это действие нельзя."))return;
-    let wipeRemote=false;
-    if(ghConfigured()){
-      wipeRemote=confirm("Также удалить данные из GitHub (перезаписать файл пустым)?");
-      if(wipeRemote){try{await ghPutRemote({profiles:[],workouts:[],updatedAt:new Date().toISOString()});}catch(e){alert("Не удалось очистить GitHub: "+e.message);wipeRemote=false;}}
-    }
-    [KEYS.workouts,KEYS.current,KEYS.user,KEYS.profiles,KEYS.ghToken,KEYS.ghRepo,KEYS.ghPath,KEYS.ghBranch,KEYS.ghLast,
-     KEYS.oldW3,KEYS.oldC3,KEYS.oldU3,KEYS.oldP3].forEach(k=>localStorage.removeItem(k));
-    state.activeUser="";state.profiles=[];state.current=null;state.history=[];state.view="welcome";
-    state.gh={token:"",repo:"",path:"gym-data.json",branch:"main",lastSync:"",lastError:"",syncing:false};
-    toast(wipeRemote?"Всё очищено (включая GitHub)":"Локальные данные очищены");
-    render();
-  };
+async function logout(){
+  if(supabase)await supabase.auth.signOut();
+  state.user=null;state.history=[];state.current=null;state.view="auth";
+  render();
 }
 
+/* ============ HOME ============ */
 function renderHome(){
-  const mine=sortByDateDesc(userWorkouts(state.activeUser));
+  const mine=sortByDateDesc(state.history);
   const last=mine[0];
   const totalVol=mine.reduce((a,w)=>a+workoutVolume(w),0);
-  const initial=(state.activeUser||"?").trim().charAt(0).toUpperCase();
+  const initial=(state.user?.username||"?").trim().charAt(0).toUpperCase();
   let continueHtml="";
   if(state.current){continueHtml=`<div class="continue-banner"><div style="font-size:26px">⏳</div>
     <div class="continue-info"><b>Незавершённая: День ${state.current.day}</b><span>${fmtDate(state.current.date)}</span></div>
@@ -440,8 +324,8 @@ function renderHome(){
   app.innerHTML=`
     <div class="topbar">
       <div class="brand"><div class="brand-logo">🏋️</div>
-        <div class="brand-text"><b>GymLog</b><span>Дневник тренировок</span></div></div>
-      <button class="profile-pill" data-nav="profile"><span class="avatar">${esc(initial)}</span><span class="pname">${esc(state.activeUser)}</span></button>
+        <div class="brand-text"><b>GymLog</b><span>${cloudText()}</span></div></div>
+      <button class="profile-pill" data-nav="profile"><span class="avatar">${esc(initial)}</span><span class="pname">${esc(state.user.username)}</span></button>
     </div>
     ${continueHtml}
     <div class="stats-row">
@@ -457,12 +341,19 @@ function renderHome(){
       <button class="quick-btn" data-nav="export">📤 Экспорт</button>
     </div>`;
 }
+function cloudText(){
+  if(state.cloudStatus==="saving")return "Сохраняется в облако…";
+  if(state.cloudStatus==="loading")return "Загрузка из облака…";
+  if(state.cloudStatus==="error")return "Ошибка облака";
+  return "Синхронизировано с облаком";
+}
 
+/* ============ WORKOUT ============ */
 function renderWorkout(){
   const w=state.current;if(!w){state.view="home";render();return;}
   let exHtml="";
   w.exercises.forEach((ex,ei)=>{
-    const prev=lastPerformance(w.user||state.activeUser,ex.name);
+    const prev=lastPerformance(ex.name);
     let hintHtml="";
     if(prev&&(prev.weight||prev.reps)){const em=prev.feel?(FEELS.find(f=>f.v===prev.feel)?.e||""):"";
       hintHtml=`<div class="ex-hint">Прошлый раз: ${prev.weight?esc(prev.weight)+" кг":"—"} × ${esc(prev.reps)||"—"} ${em}</div>`;}
@@ -494,23 +385,22 @@ function renderWorkout(){
     <div class="card" style="padding:13px"><div style="font-weight:700;font-size:14px;margin-bottom:8px">Заметка</div>
       <textarea class="note-area" id="wNote" placeholder="Сон, питание, самочувствие...">${esc(w.note||"")}</textarea></div>
     <button class="finish-btn" data-action="finish">Завершить тренировку</button>`;
-  document.getElementById("wDate").onchange=function(){w.date=this.value||todayISO();saveData();const t=document.getElementById("wTitle");if(t)t.textContent=`День ${w.day} · ${fmtDate(w.date)}`;};
-  document.getElementById("wNote").oninput=function(){w.note=this.value;saveData();};
+  document.getElementById("wDate").onchange=function(){w.date=this.value||todayISO();const t=document.getElementById("wTitle");if(t)t.textContent=`День ${w.day} · ${fmtDate(w.date)}`;};
+  document.getElementById("wNote").oninput=function(){w.note=this.value;};
 }
-function finishWorkout(){
+async function finishWorkout(){
   const w=state.current;if(!w)return;
   w.exercises.forEach(ex=>{ex.sets=ex.sets.filter(s=>String(s.weight).trim()!==""||String(s.reps).trim()!=="");});
   w.exercises=w.exercises.filter(ex=>ex.sets.length>0);
-  if(!w.exercises.length){if(confirm("Пустая. Удалить черновик?")){state.current=null;saveData();state.view="home";render();}return;}
+  if(!w.exercises.length){if(confirm("Пустая. Удалить черновик?")){state.current=null;state.view="home";render();}return;}
   state.history.push(w);state.history=sortByDateDesc(state.history);
-  state.current=null;saveData();state.view="history";render();toast("Тренировка сохранена 💪");
-  autoPush();
+  state.current=null;state.view="history";render();toast("Тренировка сохранена 💪");
+  await saveToCloud(true);
 }
 
+/* ============ HISTORY ============ */
 function renderHistory(){
-  const mine=state.historyFilter==="mine";
-  let list=mine?state.history.filter(w=>(w.user||"Без имени")===state.activeUser):state.history;
-  list=sortByDateDesc(list);
+  const list=sortByDateDesc(state.history);
   let itemsHtml="";
   if(!list.length)itemsHtml=`<div class="empty-box">Пока нет тренировок.<br>Начни первую с главного экрана 💪</div>`;
   else list.forEach(w=>{
@@ -524,7 +414,6 @@ function renderHistory(){
         <div class="h-day-badge ${w.day.toLowerCase()}">${w.day}</div>
         <div class="h-main"><div class="h-title">${DAY_TITLES[w.day]?.title||"Тренировка"} · ${fmtDate(w.date)}</div>
         <div class="h-meta">${sets} подх. · ${fmtVolume(vol)}</div></div>
-        ${(!mine)?`<span class="h-user-tag">${esc(w.user||"Без имени")}</span>`:""}
       </div></summary><div class="h-body">
         <div class="h-date-row">Дата: <input type="date" value="${w.date}" data-edit-date="${w.id}"></div>
         ${w.note?`<div class="h-note">📝 ${esc(w.note)}</div>`:""}
@@ -538,13 +427,10 @@ function renderHistory(){
       <div class="title">История</div>
       <button class="icon-btn" data-nav="export">↗</button>
     </div>
-    <div class="filter-row">
-      <button class="filter-btn ${mine?'active':''}" data-hist-filter="mine">Только ${esc(state.activeUser)}</button>
-      <button class="filter-btn ${!mine?'active':''}" data-hist-filter="all">Все (${state.history.length})</button>
-    </div>
     ${itemsHtml}`;
 }
 
+/* ============ STATS ============ */
 function weekStartDate(s){const d=new Date(s+"T00:00:00");const day=d.getDay()||7;d.setDate(d.getDate()-(day-1));return d;}
 function weekKeyOf(s){const d=weekStartDate(s),p=n=>String(n).padStart(2,"0");return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`;}
 function weekStreak(list){
@@ -601,10 +487,7 @@ function exerciseTrend(list,exName,metric){
   }).filter(Boolean);
 }
 function renderStats(){
-  const users=[...new Set([...(state.profiles||[]),...state.history.map(w=>w.user||"Без имени")])].filter(Boolean);
-  if(!state.statsUser||!users.includes(state.statsUser))state.statsUser=state.activeUser||users[0]||"";
-  const user=state.statsUser;
-  const list=[...state.history.filter(w=>(w.user||"Без имени")===user)].sort((a,b)=>String(a.date||"").localeCompare(String(b.date||""))||String(a.id||"").localeCompare(String(b.id||"")));
+  const list=[...state.history].sort((a,b)=>String(a.date||"").localeCompare(String(b.date||""))||String(a.id||"").localeCompare(String(b.id||"")));
   const total=list.length;
   const totalVol=list.reduce((a,w)=>a+workoutVolume(w),0);
   const avgVol=total?Math.round(totalVol/total):0;
@@ -633,10 +516,8 @@ function renderStats(){
   if(exData.length>=2){const f=exData[0].y,l=exData[exData.length-1].y,d=l-f;
     if(Math.abs(d)>0.01){const u=state.statsMetric==="weight"?" кг":"";exInsight=`<div class="chart-sub" style="margin-top:6px">${f.toFixed(1)}${u} → ${l.toFixed(1)}${u} (${d>0?'+':''}${d.toFixed(1)}${u})</div>`;}}
   const cntA=list.filter(w=>w.day==="A").length,cntB=list.filter(w=>w.day==="B").length,cntC=list.filter(w=>w.day==="C").length;
-  const userSwitch=users.length>1?`<div class="user-switch">${users.map(u=>`<button class="user-pill ${u===user?'active':''}" data-stats-user="${esc(u)}">${esc(u)}</button>`).join("")}</div>`:"";
   app.innerHTML=`
-    <div class="topbar"><button class="icon-btn" data-nav="home">←</button><div class="title">Статистика${users.length>1?" · "+esc(user):""}</div><div style="width:42px"></div></div>
-    ${userSwitch}
+    <div class="topbar"><button class="icon-btn" data-nav="home">←</button><div class="title">Статистика</div><div style="width:42px"></div></div>
     <div class="stats-summary">
       <div class="sum-card"><div class="val">${total}</div><div class="lbl">Тренировок</div></div>
       <div class="sum-card"><div class="val">${fmtVolume(totalVol)}</div><div class="lbl">Общий объём</div></div>
@@ -661,82 +542,122 @@ function renderStats(){
       </div></div>`;
   const s=document.getElementById("statsExSel");if(s)s.onchange=()=>{state.statsExercise=s.value;renderStats();};
 }
+
+/* ============ PROFILE ============ */
+function renderProfile(){
+  const st=state.cloudError?`<div class="status-line err">Ошибка облака: ${esc(state.cloudError)}</div>`:
+    `<div class="status-line ok">${cloudText()}</div>`;
+  app.innerHTML=`
+    <div class="topbar"><button class="icon-btn" data-nav="home">←</button><div class="title">Профиль</div><div style="width:42px"></div></div>
+    <div class="card"><div style="font-size:13px;color:var(--muted);margin-bottom:8px">Аккаунт</div>
+      <div style="font-size:19px;font-weight:800">👤 ${esc(state.user.username)}</div>
+      ${st}
+    </div>
+    <button class="btn-outline" data-action="sync">🔄 Синхронизировать сейчас</button>
+    <button class="btn-outline" data-action="logout" style="color:#fca5a5">🚪 Выйти из аккаунта</button>
+    <div class="section-title" style="color:#fca5a5">Опасная зона</div>
+    <div class="card" style="border-color:rgba(239,68,68,.35)">
+      <div class="hint" style="margin-top:0">Удаляет ВСЕ тренировки этого аккаунта в облаке и на этом устройстве. Аккаунт останется.</div>
+      <button id="wipeBtn" class="btn-danger">🗑 Очистить все тренировки</button>
+    </div>`;
+  document.getElementById("wipeBtn").onclick=async()=>{
+    if(!confirm("Удалить ВСЕ тренировки этого аккаунта?"))return;
+    if(!confirm("Точно? Отменить нельзя."))return;
+    state.history=[];state.current=null;
+    await saveToCloud(true);
+    toast("Тренировки очищены");state.view="home";render();
+  };
+}
+
+/* ============ EXPORT ============ */
 function renderExport(){
   app.innerHTML=`
     <div class="topbar"><button class="icon-btn" data-nav="home">←</button><div class="title">Экспорт / Импорт</div><div style="width:42px"></div></div>
-    <div class="card"><div style="font-weight:700;margin-bottom:6px">Выгрузить все данные</div>
-      <p style="color:var(--muted);font-size:13.5px;margin:0 0 10px">Скопируй JSON — бэкап или отправить ИИ в чат.</p>
+    <div class="card"><div style="font-weight:700;margin-bottom:6px">Выгрузить JSON</div>
       <button class="btn-outline" id="btnGenExport">📋 Показать и скопировать JSON</button></div>
-    <div class="card"><div style="font-weight:700;margin-bottom:6px">Импорт данных</div>
-      <p style="color:var(--muted);font-size:13.5px;margin:0 0 10px">Вставь ранее сохранённый JSON. Если настроена GitHub-синхронизация — после импорта данные автоматически уйдут в репозиторий.</p>
+    <div class="card"><div style="font-weight:700;margin-bottom:6px">Импорт JSON</div>
+      <p style="color:var(--muted);font-size:13.5px;margin:0 0 10px">Импортированные тренировки добавятся в аккаунт и сохранятся в облаке.</p>
       <textarea id="exportBox" class="export-box" placeholder="Вставь JSON сюда..."></textarea>
       <button class="btn-outline" id="btnImport">📥 Импортировать</button></div>`;
   document.getElementById("btnGenExport").onclick=()=>{
-    const p={exportedAt:new Date().toISOString(),profiles:state.profiles,workouts:state.history};
-    const t=JSON.stringify(p,null,2);const b=document.getElementById("exportBox");b.value=t;b.select();
-    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(()=>toast("JSON скопирован")).catch(()=>toast("JSON готов в поле"));else toast("JSON готов в поле");
+    const t=JSON.stringify({user:state.user.username,workouts:state.history},null,2);
+    const b=document.getElementById("exportBox");b.value=t;b.select();
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(()=>toast("JSON скопирован")).catch(()=>toast("JSON готов"));
+    else toast("JSON готов");
   };
-  document.getElementById("btnImport").onclick=()=>{
+  document.getElementById("btnImport").onclick=async()=>{
     const raw=document.getElementById("exportBox").value.trim();
     if(!raw){toast("Вставь JSON");return;}
     try{
-      const parsed=JSON.parse(raw);const inc=Array.isArray(parsed)?parsed:(parsed.workouts||[]);
+      const parsed=JSON.parse(raw);
+      const inc=Array.isArray(parsed)?parsed:(parsed.workouts||[]);
       if(!Array.isArray(inc))throw new Error("Не найден массив тренировок");
       const ids=new Set(state.history.map(w=>w.id));let added=0;
-      inc.forEach(w=>{if(w&&!ids.has(w.id)){if(!w.user)w.user=state.activeUser||"Без имени";
-        state.history.push(w);ids.add(w.id);added++;if(w.user&&!state.profiles.includes(w.user))state.profiles.push(w.user);}});
-      state.history=sortByDateDesc(state.history);saveData();state.view="history";render();
-      toast(`Импортировано: ${added}`);
-      if(ghConfigured())autoPush();
+      inc.forEach(w=>{if(w&&!ids.has(w.id)){state.history.push(w);ids.add(w.id);added++;}});
+      state.history=sortByDateDesc(state.history);
+      await saveToCloud(true);
+      state.view="history";render();toast(`Импортировано: ${added}`);
     }catch(e){toast("Ошибка JSON: "+e.message);}
   };
 }
-/* EVENTS */
-app.addEventListener("click",e=>{
-  const pu=e.target.closest("[data-pick-user]");if(pu){selectUser(pu.dataset.pickUser);return;}
-  const su=e.target.closest("[data-stats-user]");if(su){state.statsUser=su.dataset.statsUser;state.statsExercise="";renderStats();return;}
-  const sm=e.target.closest("[data-stats-metric]");if(sm){state.statsMetric=sm.dataset.statsMetric;renderStats();return;}
+
+/* ============ EVENTS ============ */
+app.addEventListener("click",async e=>{
+  const am=e.target.closest("[data-auth-mode]");if(am){state.authMode=am.dataset.authMode;renderAuth();return;}
   const sd=e.target.closest("[data-start-day]");if(sd){
-    if(state.current&&!confirm("Есть незавершённая. Начать новую? Черновик будет удалён."))return;
-    state.current=newWorkout(sd.dataset.startDay);saveData();state.view="workout";render();return;}
+    if(state.current&&!confirm("Есть незавершённая. Начать новую?"))return;
+    state.current=newWorkout(sd.dataset.startDay);state.view="workout";render();return;}
   const nav=e.target.closest("[data-nav]");if(nav){const d=nav.dataset.nav;
     if(d==="continue"){state.view="workout";render();}
     else if(d==="profile"){state.view="profile";render();}
     else if(d==="home"){state.view="home";render();}
     else if(d==="history"){state.view="history";render();}
-    else if(d==="stats"){state.view="stats";state.statsUser=state.activeUser;render();}
+    else if(d==="stats"){state.view="stats";render();}
     else if(d==="export"){state.view="export";render();}return;}
-  const hf=e.target.closest("[data-hist-filter]");if(hf){state.historyFilter=hf.dataset.histFilter;renderHistory();return;}
+  const sm=e.target.closest("[data-stats-metric]");if(sm){state.statsMetric=sm.dataset.statsMetric;renderStats();return;}
   const fb=e.target.closest("[data-feel]");if(fb&&state.current){const ex=+fb.dataset.ex,set=+fb.dataset.set,feel=fb.dataset.feel;
-    const s=state.current.exercises[ex].sets[set];s.feel=(s.feel===feel)?null:feel;saveData();
+    const s=state.current.exercises[ex].sets[set];s.feel=(s.feel===feel)?null:feel;
     const row=fb.closest(".feels-row");row.querySelectorAll(".feel-btn").forEach(b=>b.classList.remove("active","easy","normal","hard"));
     if(s.feel)fb.classList.add("active",s.feel);return;}
   const as=e.target.closest("[data-add-set]");if(as&&state.current){const ex=+as.dataset.addSet;const sets=state.current.exercises[ex].sets;
-    const lw=sets.length?sets[sets.length-1].weight:"";sets.push({weight:lw,reps:"",feel:null});saveData();renderWorkout();return;}
+    const lw=sets.length?sets[sets.length-1].weight:"";sets.push({weight:lw,reps:"",feel:null});renderWorkout();return;}
   const ds=e.target.closest("[data-del-set]");if(ds&&state.current){const ex=+ds.dataset.delSet;const sets=state.current.exercises[ex].sets;
-    if(sets.length>1){sets.pop();saveData();renderWorkout();}return;}
-  const ab=e.target.closest("[data-action]");if(ab){if(ab.dataset.action==="finish")finishWorkout();return;}
+    if(sets.length>1){sets.pop();renderWorkout();}return;}
+  const ab=e.target.closest("[data-action]");
+  if(ab){
+    if(ab.dataset.action==="finish")await finishWorkout();
+    else if(ab.dataset.action==="logout")await logout();
+    else if(ab.dataset.action==="sync"){await saveToCloud(true);toast("Синхронизировано");renderProfile();}
+    return;}
   const dw=e.target.closest("[data-del-workout]");if(dw){
-    if(confirm("Удалить тренировку?")){state.history=state.history.filter(w=>w.id!==dw.dataset.delWorkout);saveData();renderHistory();toast("Удалено");autoPush();}return;}
+    if(confirm("Удалить тренировку?")){state.history=state.history.filter(w=>w.id!==dw.dataset.delWorkout);renderHistory();toast("Удалено");await saveToCloud(true);}return;}
 });
 app.addEventListener("input",e=>{
   const inp=e.target.closest("input[data-field]");if(inp&&state.current){
     const ex=+inp.dataset.ex,set=+inp.dataset.set,f=inp.dataset.field;
-    state.current.exercises[ex].sets[set][f]=inp.value;saveData();}
+    state.current.exercises[ex].sets[set][f]=inp.value;}
 });
-app.addEventListener("change",e=>{
+app.addEventListener("change",async e=>{
   const ed=e.target.closest("[data-edit-date]");if(ed){
     const w=state.history.find(x=>x.id===ed.dataset.editDate);
-    if(w&&ed.value){w.date=ed.value;state.history=sortByDateDesc(state.history);saveData();renderHistory();toast("Дата изменена");autoPush();}}
+    if(w&&ed.value){w.date=ed.value;state.history=sortByDateDesc(state.history);renderHistory();toast("Дата изменена");await saveToCloud(true);}}
 });
 
-/* BOOT */
-if(state.activeUser)state.view="home";else state.view="welcome";
-render();
-if(ghConfigured()&&!state.pulledOnce){
-  state.pulledOnce=true;
-  ghSync({push:false,silent:true}).then(r=>{if(r&&r.ok&&r.added>0)render();});
+/* ============ BOOT ============ */
+async function boot(){
+  if(!CONFIGURED){render();return;}
+  try{
+    const {data:{session}}=await supabase.auth.getSession();
+    if(session&&session.user){
+      const metaName=session.user.user_metadata?.username || session.user.email?.split("@")[0] || "Пользователь";
+      state.user={id:session.user.id,username:metaName};
+      state.view="home";
+      await loadFromCloud(state.user.id);
+    }
+  }catch(e){}
+  render();
 }
+boot();
 </script>
 </body>
 </html>
