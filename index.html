@@ -55,7 +55,7 @@ input,textarea,select{font-family:inherit}
 .dinfo{flex:1;min-width:0}
 .dinfo .dt{font-size:17px;font-weight:800;margin-bottom:2px}
 .dinfo .ds{font-size:12.5px;opacity:.88;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.nav{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.nav{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:16px}
 .nav button{display:flex;align-items:center;justify-content:center;gap:6px;padding:13px 8px;border-radius:15px;background:var(--surface);border:1px solid var(--border);font-weight:600;font-size:13px}
 .datebar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:10px 12px;margin-bottom:14px;font-size:13.5px}
 .datebar input{background:var(--surface2);border:1px solid var(--border);color:var(--text);border-radius:9px;padding:5px 8px;font-size:13.5px}
@@ -104,10 +104,6 @@ input,textarea,select{font-family:inherit}
 .chart{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:14px;margin-bottom:14px}
 .ctitle{font-size:14px;font-weight:700;margin-bottom:8px;display:flex;justify-content:space-between}
 .hint{font-size:12.5px;color:var(--muted);line-height:1.45;margin-top:8px}
-.status{font-size:12.5px;margin-top:10px;padding:8px 10px;border-radius:10px;background:var(--surface2);color:var(--muted);word-break:break-word}
-.status.ok{color:#6ee7b7;background:rgba(16,185,129,.12)}
-.status.err{color:#fca5a5;background:rgba(239,68,68,.12)}
-.badge{font-size:11px;padding:2px 8px;border-radius:999px;background:rgba(59,130,246,.2);color:#93c5fd;margin-left:6px}
 .users{display:flex;gap:12px;overflow-x:auto;padding:4px 2px 8px}
 .user-chip{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:66px;padding:8px;border-radius:14px;background:var(--surface);border:1px solid var(--border);font-size:12px}
 .user-chip .ava{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#3b82f6,#8b5cf6);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px}
@@ -119,6 +115,11 @@ input,textarea,select{font-family:inherit}
 .small-btn{padding:7px 12px;border-radius:9px;font-size:12.5px;font-weight:600;background:var(--surface2);border:1px solid var(--border);color:var(--text)}
 .small-btn.active{background:rgba(59,130,246,.25);border-color:var(--blue);color:#93c5fd}
 .small-btn.danger{color:#fca5a5;border-color:rgba(239,68,68,.3)}
+.badge{font-size:11px;padding:2px 8px;border-radius:999px;background:rgba(59,130,246,.2);color:#93c5fd;margin-left:6px}
+.drag-handle{cursor:grab;color:var(--muted);font-size:18px;display:flex;align-items:center;justify-content:center;user-select:none}
+.drag-row.dragover{outline:2px dashed var(--blue);outline-offset:2px;border-radius:10px}
+.drag-row.dragging{opacity:.4}
+.iconbtn{width:34px;height:38px;border-radius:10px;background:var(--surface2);border:1px solid var(--border);color:var(--text);font-size:14px;padding:0;display:flex;align-items:center;justify-content:center}
 #toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:#1e293b;color:#fff;padding:11px 18px;border-radius:999px;font-size:14px;font-weight:600;border:1px solid rgba(255,255,255,.15);opacity:0;pointer-events:none;transition:.25s;z-index:999;max-width:90vw;text-align:center}
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 </style>
@@ -146,10 +147,10 @@ var SB_URL = "https://phaplzprwhiiqoviukqh.supabase.co";
 var SB_KEY = "sb_publishable_3UBK9wYXQjETXhnk_0LYSw_NCANRob4";
 
 var K = {
-  user: "gymlog_user_v10",
-  cache: "gymlog_cache_v10_",
-  draft: "gymlog_draft_v10_",
-  users: "gymlog_users_list_v10"
+  user: "gymlog_user_v11",
+  cache: "gymlog_cache_v11_",
+  draft: "gymlog_draft_v11_",
+  users: "gymlog_users_list_v11"
 };
 
 var STANDARD_ID = "standard";
@@ -239,16 +240,6 @@ function fshort(iso){
 }
 function num(v){ var n = parseFloat(String(v).replace(",",".")); return isFinite(n) ? n : 0; }
 function ival(v){ var n = parseInt(String(v),10); return isFinite(n) ? n : 0; }
-function vol(w){
-  var s = 0;
-  (w.exercises || []).forEach(function(ex){
-    (ex.sets || []).forEach(function(x){ s += num(x.weight) * ival(x.reps); });
-  });
-  return Math.round(s);
-}
-function fvol(kg){
-  return kg >= 1000 ? (kg/1000).toFixed(1).replace(/\.0$/,"") + " т" : kg + " кг";
-}
 function sortDesc(list){
   return list.slice().sort(function(a,b){
     return String(b.date||"").localeCompare(String(a.date||"")) ||
@@ -293,6 +284,29 @@ function getActiveProgram(){
   var found = all.find(function(p){ return p.id === id; });
   return found || all[0];
 }
+function weekKey(dstr){
+  var d = new Date(dstr + "T00:00:00");
+  var day = d.getDay() || 7;
+  d.setDate(d.getDate() - (day - 1));
+  var p = function(n){ return String(n).padStart(2,"0"); };
+  return d.getFullYear() + "-" + p(d.getMonth()+1) + "-" + p(d.getDate());
+}
+function weekStreak(workouts){
+  var list = workouts || [];
+  if(!list.length) return 0;
+  var weeks = {};
+  list.forEach(function(w){ if(w.date) weeks[weekKey(w.date)] = true; });
+  var streak = 0, cur = new Date();
+  while(true){
+    var d = new Date(cur), day = d.getDay() || 7;
+    d.setDate(d.getDate() - (day - 1));
+    var p = function(n){ return String(n).padStart(2,"0"); };
+    var k = d.getFullYear() + "-" + p(d.getMonth()+1) + "-" + p(d.getDate());
+    if(weeks[k]){ streak++; d.setDate(d.getDate() - 7); cur = d; }
+    else break;
+  }
+  return streak;
+}
 
 async function api(path, opts){
   opts = opts || {};
@@ -331,9 +345,7 @@ var state = {
   allUsers: [],
   viewUser: null,
   viewUserData: null,
-  editingProgram: null,
-  cloudStatus: "local",
-  cloudError: ""
+  editingProgram: null
 };
 
 function draftKey(name){ return K.draft + name; }
@@ -350,9 +362,6 @@ function saveLocal(){
 async function cloudSave(now){
   if(!state.userData) return;
   saveLocal();
-  if(state.cloudStatus === "saving" && !now) return;
-  state.cloudStatus = "saving";
-  state.cloudError = "";
   try {
     var payload = {
       username: state.userData.username,
@@ -366,11 +375,7 @@ async function cloudSave(now){
       headers: { "Prefer": "resolution=merge-duplicates,return=minimal" },
       body: JSON.stringify(payload)
     });
-    state.cloudStatus = "saved";
-  } catch(e){
-    state.cloudStatus = "offline";
-    state.cloudError = e.message || String(e);
-  }
+  } catch(e){}
 }
 
 var saveTimer = null;
@@ -391,38 +396,6 @@ async function loadUser(name){
   }
 }
 
-async function loginOrRegister(name){
-  state.cloudError = "";
-  state.cloudStatus = "loading";
-  var remote = await loadUser(name);
-  if(remote){
-    state.userData = remote;
-    state.cloudStatus = "saved";
-  } else {
-    var cached = lsGet(cacheKey(name), null);
-    if(cached && cached.username === name){
-      state.userData = normalizeUserData(cached);
-      state.cloudStatus = "offline";
-    } else {
-      state.userData = {
-        username: name,
-        workouts: [],
-        programs: [],
-        activeProgramId: STANDARD_ID
-      };
-      state.cloudStatus = "local";
-      try {
-        await cloudSave(true);
-        state.cloudStatus = "saved";
-      } catch(e){}
-    }
-  }
-  state.current = lsGet(draftKey(name), null);
-  state.view = "home";
-  render();
-  loadAllUsers();
-}
-
 async function loadAllUsers(){
   try {
     var data = await api("/rest/v1/gym_users?select=username&order=username.asc");
@@ -435,6 +408,50 @@ async function loadAllUsers(){
     if(Array.isArray(cached)) state.allUsers = cached;
   }
   if(state.view === "home") renderHome();
+}
+
+async function loginOrRegister(name){
+  name = name.trim();
+  var remote = await loadUser(name);
+  if(remote){
+    state.userData = remote;
+  } else {
+    var cached = lsGet(cacheKey(name), null);
+    if(cached && cached.username === name){
+      state.userData = normalizeUserData(cached);
+    } else {
+      state.userData = {
+        username: name,
+        workouts: [],
+        programs: [],
+        activeProgramId: STANDARD_ID
+      };
+      await cloudSave(true);
+    }
+  }
+  state.current = lsGet(draftKey(name), null);
+  state.view = "home";
+  render();
+  loadAllUsers();
+}
+
+async function switchUser(name){
+  name = String(name || "").trim();
+  if(name.length < 2){ toast("Имя слишком короткое"); return; }
+  if(state.userData && state.userData.username === name){ state.view = "home"; render(); return; }
+  lsSet(K.user, name);
+  var cached = lsGet(cacheKey(name), null);
+  if(cached && cached.username === name){
+    state.userData = normalizeUserData(cached);
+    state.current = lsGet(draftKey(name), null);
+    state.view = "home";
+    render();
+    var remote = await loadUser(name);
+    if(remote){ state.userData = remote; saveLocal(); render(); }
+  } else {
+    await loginOrRegister(name);
+  }
+  loadAllUsers();
 }
 
 async function openUser(name){
@@ -475,15 +492,6 @@ function newWorkout(day){
   };
 }
 
-function cloudLabel(){
-  if(!state.userData) return "";
-  if(state.cloudStatus === "loading") return "Загрузка…";
-  if(state.cloudStatus === "saving") return "Сохраняется…";
-  if(state.cloudStatus === "offline") return "Не в сети (локально)";
-  if(state.cloudStatus === "local") return "Локально";
-  return "Сохранено";
-}
-
 function render(){
   window.scrollTo(0,0);
   if(!state.userData){ renderAuth(); return; }
@@ -504,11 +512,10 @@ function renderAuth(){
     '<div class="welcome">' +
       '<div class="wlogo">🏋️</div>' +
       '<h1 class="wtitle">GymLog</h1>' +
-      '<p class="wsub">Введите имя — без пароля. Если имени нет, аккаунт создастся автоматически.</p>' +
+      '<p class="wsub">Введите имя. Если имени нет — аккаунт создастся.</p>' +
       '<input id="authName" class="inp" type="text" placeholder="Имя (например, Антон)" maxlength="24">' +
       '<button id="authBtn" class="btn">Войти</button>' +
       '<div id="authErr" class="err"></div>' +
-      '<div class="hint" style="text-align:center;margin-top:12px">Тренировки видны всем, кто знает ссылку. Не вводите чужие имена.</div>' +
     '</div>';
   var nameEl = document.getElementById("authName");
   var errEl = document.getElementById("authErr");
@@ -516,7 +523,7 @@ function renderAuth(){
   async function submit(){
     var name = nameEl.value.trim();
     if(name.length < 2){ errEl.textContent = "Имя слишком короткое"; return; }
-    btn.disabled = true; errEl.textContent = "Входим...";
+    btn.disabled = true; errEl.textContent = "";
     try {
       await loginOrRegister(name);
     } catch(e){
@@ -532,7 +539,6 @@ function renderHome(){
   var u = state.userData;
   var mine = sortDesc(u.workouts);
   var last = mine[0];
-  var total = mine.reduce(function(a,w){ return a + vol(w); }, 0);
   var init = (u.username || "?").charAt(0).toUpperCase();
   var prog = getActiveProgram();
 
@@ -563,13 +569,12 @@ function renderHome(){
 
   app.innerHTML =
     '<div class="topbar"><div class="brand"><div class="logo">🏋️</div>' +
-      '<div class="brand"><b>GymLog</b><span>' + cloudLabel() + '</span></div></div>' +
+      '<div class="brand"><b>GymLog</b><span>Дневник тренировок</span></div></div>' +
       '<button class="pill" data-nav="profile"><span class="avatar">' + esc(init) + '</span><span class="pname">' + esc(u.username) + '</span></button>' +
     '</div>' + cont +
-    '<div class="stats">' +
+    '<div class="stats" style="grid-template-columns:repeat(2,1fr)">' +
       '<div class="stat"><div class="v">' + mine.length + '</div><div class="l">Тренировок</div></div>' +
       '<div class="stat"><div class="v">' + (last ? fshort(last.date) : "—") + '</div><div class="l">Последняя</div></div>' +
-      '<div class="stat"><div class="v">' + (total ? fvol(total) : "0") + '</div><div class="l">Объём</div></div>' +
     '</div>' +
     usersHtml +
     '<div class="sec">Программа · ' + esc(prog.name) + '</div>' +
@@ -578,7 +583,6 @@ function renderHome(){
       '<button data-nav="history">📊 История</button>' +
       '<button data-nav="stats">📈 Статистика</button>' +
       '<button data-nav="programs">🏋️ Программы</button>' +
-      '<button data-nav="export">📤 Экспорт</button>' +
     '</div>';
 }
 
@@ -667,21 +671,7 @@ async function finishWorkout(){
   await cloudSave(true);
 }
 
-function renderHistory(){
-  var list = sortDesc(state.userData.workouts);
-  var html = "";
-  if(!list.length){
-    html = '<div class="empty">Пока нет тренировок</div>';
-  } else {
-    list.forEach(function(w){
-      html += workoutDetailsHtml(w, true, true);
-    });
-  }
-  app.innerHTML = '<div class="topbar"><button class="icon-btn" data-nav="home">←</button><div class="title">История</div>' +
-    '<button class="icon-btn" data-nav="export">↗</button></div>' + html;
-}
-
-function workoutDetailsHtml(w, editable, showUser){
+function workoutDetailsHtml(w, editable){
   var setsCount = (w.exercises||[]).reduce(function(a,ex){ return a + (ex.sets ? ex.sets.length : 0); }, 0);
   var linesHtml = (w.exercises||[]).map(function(ex){
     var ls = (ex.sets||[]).map(function(s,i){
@@ -694,7 +684,7 @@ function workoutDetailsHtml(w, editable, showUser){
   return '<details class="hitem"><summary><div class="htop">' +
     '<div class="hbadge ' + (w.day||"a").toLowerCase() + '">' + esc(w.day||"?") + '</div>' +
     '<div><div class="htitle">' + esc(title) + ' · ' + fdate(w.date) + '</div>' +
-    '<div class="hmeta">' + setsCount + ' подх. · ' + fvol(vol(w)) + (w.programName ? ' · ' + esc(w.programName) : '') + '</div></div></div></summary>' +
+    '<div class="hmeta">' + setsCount + ' подх.' + (w.programName ? ' · ' + esc(w.programName) : '') + '</div></div></div></summary>' +
     '<div class="hbody">' +
     (editable ? '<div class="hdate">Дата: <input type="date" value="' + w.date + '" data-editdate="' + w.id + '"></div>' : '') +
     (w.note ? '<div class="hnote">📝 ' + esc(w.note) + '</div>' : "") +
@@ -703,43 +693,103 @@ function workoutDetailsHtml(w, editable, showUser){
     '</div></details>';
 }
 
-function renderStats(){
-  var list = state.userData.workouts.slice().sort(function(a,b){ return String(a.date||"").localeCompare(String(b.date||"")); });
-  var total = list.length;
-  var totalV = list.reduce(function(a,w){ return a + vol(w); }, 0);
-  var weeks = {};
-  list.forEach(function(w){ weeks[weekKey(w.date)] = true; });
-  var streak = 0, cur = new Date();
-  while(true){
-    var d = new Date(cur), day = d.getDay() || 7;
-    d.setDate(d.getDate() - (day - 1));
-    var p = function(n){ return String(n).padStart(2,"0"); };
-    var k = d.getFullYear() + "-" + p(d.getMonth()+1) + "-" + p(d.getDate());
-    if(weeks[k]){ streak++; d.setDate(d.getDate() - 7); cur = d; }
-    else break;
+function renderHistory(){
+  var list = sortDesc(state.userData.workouts);
+  var html = "";
+  if(!list.length){
+    html = '<div class="empty">Пока нет тренировок</div>';
+  } else {
+    list.forEach(function(w){ html += workoutDetailsHtml(w, true); });
   }
+  app.innerHTML = '<div class="topbar"><button class="icon-btn" data-nav="home">←</button><div class="title">История</div>' +
+    '<div style="width:42px"></div></div>' + html;
+}
+
+function buildLineChart(data){
+  if(!data.length) return '<div class="empty" style="padding:18px">Нет данных</div>';
+  var width = 320, height = 130;
+  var pad = { l: 36, r: 10, t: 12, b: 22 };
+  var w = width - pad.l - pad.r, h = height - pad.t - pad.b;
+  var ys = data.map(function(d){ return d.y; });
+  var maxY = Math.max.apply(null, ys.concat([1]));
+  var minY = Math.min.apply(null, ys.concat([0]));
+  var range = (maxY - minY) || 1;
+  var xStep = data.length > 1 ? w / (data.length - 1) : 0;
+  var pts = data.map(function(d, i){
+    return {
+      cx: pad.l + (data.length > 1 ? i * xStep : w / 2),
+      cy: pad.t + h - ((d.y - minY) / range) * h,
+      label: d.label
+    };
+  });
+  var path = pts.map(function(p, i){ return (i === 0 ? "M" : "L") + " " + p.cx.toFixed(1) + " " + p.cy.toFixed(1); }).join(" ");
+  var grid = "";
+  [0, 0.5, 1].forEach(function(f){
+    var y = pad.t + h - f * h;
+    var val = minY + f * range;
+    grid += '<line x1="' + pad.l + '" y1="' + y + '" x2="' + (width - pad.r) + '" y2="' + y + '" stroke="rgba(255,255,255,.07)" stroke-width="1"/>' +
+      '<text x="' + (pad.l - 4) + '" y="' + (y + 3) + '" text-anchor="end" fill="#8b9bb4" font-size="9">' + Math.round(val) + '</text>';
+  });
+  var skip = Math.max(1, Math.ceil(data.length / 4));
+  var xl = pts.map(function(p, i){
+    if(i % skip !== 0 && i !== pts.length - 1) return "";
+    return '<text x="' + p.cx.toFixed(1) + '" y="' + (height - 6) + '" text-anchor="middle" fill="#8b9bb4" font-size="9">' + esc(p.label) + '</text>';
+  }).join("");
+  var dots = pts.map(function(p){
+    return '<circle cx="' + p.cx.toFixed(1) + '" cy="' + p.cy.toFixed(1) + '" r="3.2" fill="#3b82f6" stroke="#141c2b" stroke-width="1.5"/>';
+  }).join("");
+  return '<svg viewBox="0 0 ' + width + ' ' + height + '" style="width:100%;height:auto;display:block">' +
+    grid +
+    (pts.length > 1 ? '<path d="' + path + '" fill="none" stroke="#3b82f6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>' : '') +
+    dots + xl + '</svg>';
+}
+
+function renderChartsForWorkouts(workouts){
+  var list = workouts || [];
+  var namesSet = {};
+  list.forEach(function(w){
+    (w.exercises || []).forEach(function(ex){
+      if(ex && ex.name) namesSet[ex.name] = true;
+    });
+  });
+  var names = Object.keys(namesSet).sort();
+  if(!names.length) return '<div class="empty">Нет упражнений</div>';
+
+  var sorted = list.slice().sort(function(a,b){ return String(a.date||"").localeCompare(String(b.date||"")); });
+  var html = "";
+  names.forEach(function(nm){
+    var series = [];
+    sorted.forEach(function(w){
+      var ex = (w.exercises || []).find(function(e){ return e.name === nm; });
+      if(!ex || !ex.sets) return;
+      var vals = ex.sets.map(function(s){ return num(s.weight); }).filter(function(v){ return v > 0; });
+      if(!vals.length) return;
+      series.push({ label: fshort(w.date), y: Math.max.apply(null, vals) });
+    });
+    if(!series.length) return;
+    var latest = series[series.length - 1].y;
+    var first = series[0].y;
+    var diff = latest - first;
+    var delta = series.length > 1 ? ' <span style="color:' + (diff >= 0 ? '#34d399' : '#f87171') + '">' + (diff >= 0 ? '+' : '') + diff + ' кг</span>' : '';
+    html += '<div class="chart"><div class="ctitle"><span>' + esc(nm) + '</span>' +
+      '<span class="hint" style="margin:0">' + latest + ' кг' + delta + '</span></div>' +
+      buildLineChart(series) + '</div>';
+  });
+  return html || '<div class="empty">Нет данных для графиков</div>';
+}
+
+function renderStats(){
+  var list = state.userData.workouts;
+  var total = list.length;
+  var streak = weekStreak(list);
   app.innerHTML =
     '<div class="topbar"><button class="icon-btn" data-nav="home">←</button><div class="title">Статистика</div><div style="width:42px"></div></div>' +
     '<div class="ssum">' +
       '<div class="sum"><div class="v">' + total + '</div><div class="l">Тренировок</div></div>' +
-      '<div class="sum"><div class="v">' + fvol(totalV) + '</div><div class="l">Объём</div></div>' +
       '<div class="sum"><div class="v">' + streak + ' нед</div><div class="l">Streak</div></div>' +
-      '<div class="sum"><div class="v">' + (total ? Math.round(totalV/total) + ' кг' : '—') + '</div><div class="l">Средний объём</div></div>' +
     '</div>' +
-    '<div class="chart"><div class="ctitle">Последние тренировки</div>' +
-      (list.length ? list.slice(-10).map(function(w){
-        return '<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:14px">' +
-          '<span>' + fdate(w.date) + ' · День ' + (w.day||"?") + '</span><b>' + fvol(vol(w)) + '</b></div>';
-      }).join("") : '<div class="empty">Нет данных</div>') +
-    '</div>';
-}
-
-function weekKey(dstr){
-  var d = new Date(dstr + "T00:00:00");
-  var day = d.getDay() || 7;
-  d.setDate(d.getDate() - (day - 1));
-  var p = function(n){ return String(n).padStart(2,"0"); };
-  return d.getFullYear() + "-" + p(d.getMonth()+1) + "-" + p(d.getDate());
+    '<div class="sec">Графики по упражнениям</div>' +
+    renderChartsForWorkouts(list);
 }
 
 function renderPrograms(){
@@ -779,9 +829,12 @@ function renderProgramEdit(){
     html += '<div class="card"><div class="exhead"><div class="exnum">' + k + '</div>' +
       '<div style="flex:1"><input class="inp-sm" data-daytitle="' + k + '" value="' + esc(d.title) + '" placeholder="Название дня"></div></div>';
     d.exercises.forEach(function(ex, i){
-      html += '<div class="setrow" style="grid-template-columns:1fr 40px;margin-bottom:6px">' +
+      html += '<div class="setrow drag-row" data-drop="' + k + ':' + i + '" style="grid-template-columns:26px 1fr 34px 34px 34px;margin-bottom:6px">' +
+        '<span class="drag-handle" draggable="true" data-dragex="' + k + ':' + i + '">⋮⋮</span>' +
         '<input class="setinp" style="text-align:left" data-exname="' + k + ':' + i + '" value="' + esc(ex) + '" placeholder="Упражнение">' +
-        '<button class="delset" data-delex="' + k + ':' + i + '" style="padding:0;height:38px">×</button>' +
+        '<button class="iconbtn" data-moveex="' + k + ':' + i + ':up">↑</button>' +
+        '<button class="iconbtn" data-moveex="' + k + ':' + i + ':down">↓</button>' +
+        '<button class="iconbtn" style="color:#fca5a5" data-delex="' + k + ':' + i + '">×</button>' +
       '</div>';
     });
     html += '<button class="addset" data-addex="' + k + '">+ Добавить упражнение</button></div>';
@@ -791,20 +844,62 @@ function renderProgramEdit(){
   app.innerHTML = html;
 }
 
+function readProgramForm(){
+  var p = state.editingProgram;
+  if(!p) return;
+  var nameInp = document.getElementById("progNameInp");
+  if(nameInp) p.name = nameInp.value.trim() || "Программа";
+  app.querySelectorAll("input[data-daytitle]").forEach(function(inp){
+    var k = inp.getAttribute("data-daytitle");
+    if(p.days[k]) p.days[k].title = inp.value.trim() || k;
+  });
+  app.querySelectorAll("input[data-exname]").forEach(function(inp){
+    var parts = inp.getAttribute("data-exname").split(":");
+    if(p.days[parts[0]]) p.days[parts[0]].exercises[+parts[1]] = inp.value;
+  });
+}
+
 function renderProfile(){
-  var status = state.cloudError
-    ? '<div class="status err">' + esc(state.cloudError) + '</div>'
-    : '<div class="status ok">' + esc(cloudLabel()) + '</div>';
+  var u = state.userData;
+  var others = state.allUsers.filter(function(x){ return x !== u.username; });
+
+  var othersHtml = "";
+  if(others.length){
+    othersHtml = '<div class="users" style="margin-top:12px">' + others.map(function(nm){
+      var a = nm.charAt(0).toUpperCase();
+      return '<button class="user-chip" data-switchuser="' + esc(nm) + '"><span class="ava">' + esc(a) + '</span><span class="nm">' + esc(nm) + '</span></button>';
+    }).join("") + '</div>';
+  }
+
   app.innerHTML =
     '<div class="topbar"><button class="icon-btn" data-nav="home">←</button><div class="title">Профиль</div><div style="width:42px"></div></div>' +
-    '<div class="card"><div style="font-size:13px;color:var(--muted);margin-bottom:8px">Аккаунт</div>' +
-      '<div style="font-size:19px;font-weight:800">👤 ' + esc(state.userData.username) + '</div>' + status + '</div>' +
+    '<div class="card"><div style="font-size:13px;color:var(--muted);margin-bottom:8px">Текущий профиль</div>' +
+      '<div style="font-size:19px;font-weight:800">👤 ' + esc(u.username) + '</div></div>' +
+
+    '<div class="sec">Сменить профиль</div>' +
+    '<div class="card">' +
+      '<div class="hint" style="margin-top:0">Введите имя другого пользователя</div>' +
+      '<input id="switchNameInp" class="inp-sm" placeholder="Имя">' +
+      '<button id="switchBtn" class="btn" style="margin-top:6px">Войти</button>' +
+      othersHtml +
+    '</div>' +
+
     '<button class="btn-out" data-action="logout" style="color:#fca5a5">🚪 Выйти</button>' +
+
     '<div class="sec" style="color:#fca5a5">Удаление</div>' +
     '<div class="card" style="border-color:rgba(239,68,68,.35)">' +
       '<button id="wipeBtn" class="btn-danger">🗑 Очистить мои тренировки</button>' +
       '<button id="delAccBtn" class="btn-danger" style="background:rgba(239,68,68,.3)">❌ Удалить мой аккаунт</button>' +
     '</div>';
+
+  var sw = document.getElementById("switchBtn");
+  if(sw){
+    sw.onclick = function(){
+      var v = document.getElementById("switchNameInp").value.trim();
+      if(v.length < 2){ toast("Имя слишком короткое"); return; }
+      switchUser(v);
+    };
+  }
 
   document.getElementById("wipeBtn").onclick = async function(){
     if(!confirm("Удалить все ваши тренировки?")) return;
@@ -828,6 +923,7 @@ function renderProfile(){
     state.userData = null; state.current = null; state.view = "auth";
     toast("Аккаунт удалён");
     render();
+    loadAllUsers();
   };
 }
 
@@ -886,34 +982,77 @@ function renderUserView(){
   var u = state.viewUserData;
   var list = sortDesc(u.workouts);
   var total = u.workouts.length;
-  var totalV = u.workouts.reduce(function(a,w){ return a + vol(w); }, 0);
+  var streak = weekStreak(u.workouts);
   var html = '<div class="topbar"><button class="icon-btn" data-nav="home">←</button><div class="title">' + esc(u.username) + '</div><div style="width:42px"></div></div>';
   html += '<div class="ssum">' +
     '<div class="sum"><div class="v">' + total + '</div><div class="l">Тренировок</div></div>' +
-    '<div class="sum"><div class="v">' + fvol(totalV) + '</div><div class="l">Объём</div></div>' +
+    '<div class="sum"><div class="v">' + streak + ' нед</div><div class="l">Streak</div></div>' +
   '</div>';
+  html += '<div class="sec">Графики по упражнениям</div>' + renderChartsForWorkouts(u.workouts);
   html += '<div class="sec">Тренировки</div>';
   if(!list.length){
     html += '<div class="empty">Пока нет тренировок</div>';
   } else {
-    list.forEach(function(w){ html += workoutDetailsHtml(w, false, false); });
+    list.forEach(function(w){ html += workoutDetailsHtml(w, false); });
   }
   app.innerHTML = html;
 }
 
-function readProgramForm(){
-  var p = state.editingProgram;
-  var nameInp = document.getElementById("progNameInp");
-  if(nameInp) p.name = nameInp.value.trim() || "Программа";
-  ["A","B","C"].forEach(function(k){
-    var titleInp = app.querySelector('input[data-daytitle="' + k + '"]');
-    if(titleInp) p.days[k].title = titleInp.value.trim() || k;
-  });
-}
+/* Drag & drop */
+var dragState = null;
+app.addEventListener("dragstart", function(e){
+  var h = e.target.closest("[data-dragex]");
+  if(!h || !state.editingProgram) return;
+  var parts = h.getAttribute("data-dragex").split(":");
+  dragState = { day: parts[0], idx: +parts[1] };
+  e.dataTransfer.effectAllowed = "move";
+  e.dataTransfer.setData("text/plain", h.getAttribute("data-dragex"));
+  var row = h.closest(".drag-row");
+  if(row) row.classList.add("dragging");
+});
+app.addEventListener("dragend", function(e){
+  var row = e.target.closest(".drag-row");
+  if(row) row.classList.remove("dragging");
+  app.querySelectorAll(".drag-row.dragover").forEach(function(r){ r.classList.remove("dragover"); });
+  dragState = null;
+});
+app.addEventListener("dragover", function(e){
+  var row = e.target.closest("[data-drop]");
+  if(!row || !dragState) return;
+  var parts = row.getAttribute("data-drop").split(":");
+  if(parts[0] !== dragState.day) return;
+  e.preventDefault();
+  e.dataTransfer.dropEffect = "move";
+  row.classList.add("dragover");
+});
+app.addEventListener("dragleave", function(e){
+  var row = e.target.closest("[data-drop]");
+  if(row) row.classList.remove("dragover");
+});
+app.addEventListener("drop", function(e){
+  var row = e.target.closest("[data-drop]");
+  if(!row || !dragState) return;
+  var parts = row.getAttribute("data-drop").split(":");
+  if(parts[0] !== dragState.day) return;
+  e.preventDefault();
+  var targetIdx = +parts[1];
+  var day = dragState.day, from = dragState.idx;
+  row.classList.remove("dragover");
+  if(targetIdx === from){ dragState = null; return; }
+  readProgramForm();
+  var arr = state.editingProgram.days[day].exercises;
+  var item = arr.splice(from, 1)[0];
+  arr.splice(targetIdx, 0, item);
+  dragState = null;
+  renderProgramEdit();
+});
 
 app.addEventListener("click", async function(e){
   var ou = e.target.closest("[data-openuser]");
   if(ou){ openUser(ou.getAttribute("data-openuser")); return; }
+
+  var su = e.target.closest("[data-switchuser]");
+  if(su){ switchUser(su.getAttribute("data-switchuser")); return; }
 
   var sa = e.target.closest("[data-setactive]");
   if(sa){
@@ -956,11 +1095,24 @@ app.addEventListener("click", async function(e){
     return;
   }
 
+  var mv = e.target.closest("[data-moveex]");
+  if(mv && state.editingProgram){
+    var parts = mv.getAttribute("data-moveex").split(":");
+    var day = parts[0], idx = +parts[1], dir = parts[2];
+    readProgramForm();
+    var arr = state.editingProgram.days[day].exercises;
+    var to = dir === "up" ? idx - 1 : idx + 1;
+    if(to < 0 || to >= arr.length) return;
+    var tmp = arr[idx]; arr[idx] = arr[to]; arr[to] = tmp;
+    renderProgramEdit();
+    return;
+  }
+
   var dx = e.target.closest("[data-delex]");
   if(dx && state.editingProgram){
-    var parts = dx.getAttribute("data-delex").split(":");
+    var parts2 = dx.getAttribute("data-delex").split(":");
     readProgramForm();
-    state.editingProgram.days[parts[0]].exercises.splice(+parts[1], 1);
+    state.editingProgram.days[parts2[0]].exercises.splice(+parts2[1], 1);
     renderProgramEdit();
     return;
   }
@@ -1026,6 +1178,9 @@ app.addEventListener("click", async function(e){
     else if(act === "saveprogram"){
       readProgramForm();
       var p = state.editingProgram;
+      ["A","B","C"].forEach(function(k){
+        p.days[k].exercises = p.days[k].exercises.filter(function(x){ return x && x.trim(); });
+      });
       var idx = state.userData.programs.findIndex(function(x){ return x.id === p.id; });
       if(idx >= 0) state.userData.programs[idx] = clone(p);
       else state.userData.programs.push(clone(p));
