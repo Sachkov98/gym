@@ -16,6 +16,7 @@ input,textarea,select{font-family:inherit}
 #app{max-width:680px;margin:0 auto;padding:14px 14px 90px}
 .topbar{display:flex;align-items:center;gap:10px;margin-bottom:16px}
 .icon-btn{width:42px;height:42px;border-radius:13px;background:var(--surface2);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:19px;flex-shrink:0}
+.icon-btn:disabled{opacity:.3;cursor:not-allowed}
 .title{flex:1;text-align:center;font-weight:700;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .brand{display:flex;align-items:center;gap:10px;flex:1;text-align:left;padding:0;min-width:0}
 .logo{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#3b82f6,#8b5cf6);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
@@ -56,21 +57,22 @@ input,textarea,select{font-family:inherit}
 .ex{background:var(--surface);border:1px solid var(--border);border-radius:17px;padding:14px;margin-bottom:12px}
 .ex.dragover{outline:2px dashed var(--blue);outline-offset:2px}
 .ex.dragging{opacity:.4}
-.exhead{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.exhead{display:flex;align-items:center;gap:6px;margin-bottom:10px}
 .exnum{width:24px;height:24px;border-radius:8px;background:var(--surface2);color:var(--muted);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .exinfo{flex:1;min-width:0}
 .extitle{font-weight:700;font-size:15.5px}
 .exhint{font-size:11.5px;color:#7dd3fc;margin-top:2px}
-.sethdr{display:grid;grid-template-columns:26px 1fr 1fr 112px;gap:6px;padding:0 2px 5px;font-size:11px;color:var(--muted);text-transform:uppercase}
+.sethdr{display:grid;grid-template-columns:24px 1fr 1fr 104px;gap:5px;padding:0 2px 5px;font-size:11px;color:var(--muted);text-transform:uppercase}
 .sethdr span:last-child{text-align:center}
-.setrow{display:grid;grid-template-columns:26px 1fr 1fr 112px;gap:6px;align-items:center;margin-bottom:7px}
-.setidx{width:26px;height:26px;border-radius:8px;background:var(--surface2);display:flex;align-items:center;justify-content:center;font-size:12.5px;color:var(--muted);font-weight:600}
-.setinp{width:100%;padding:9px 6px;border-radius:10px;background:#0d131f;border:1px solid var(--border);color:var(--text);font-size:14px;text-align:center;outline:none}
-.wcell{display:flex;flex-direction:column;gap:4px}
-.bw-lbl{display:flex;align-items:center;gap:4px;font-size:11px;color:var(--muted);cursor:pointer;user-select:none;padding-left:2px}
-.bw-chk{accent-color:var(--blue);width:15px;height:15px;margin:0;cursor:pointer;flex-shrink:0}
+.setrow{display:grid;grid-template-columns:24px 1fr 1fr 104px;gap:5px;align-items:center;margin-bottom:7px}
+.setidx{width:24px;height:26px;border-radius:8px;background:var(--surface2);display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--muted);font-weight:600}
+.setinp{width:100%;padding:9px 4px;border-radius:10px;background:#0d131f;border:1px solid var(--border);color:var(--text);font-size:14px;text-align:center;outline:none}
+.wcell{display:flex;align-items:center;gap:5px;width:100%}
+.bw-toggle{position:relative;display:flex;align-items:center;justify-content:center;width:28px;height:36px;border-radius:10px;background:#0d131f;border:1.5px solid var(--border);color:var(--muted);font-size:14px;font-weight:800;cursor:pointer;flex-shrink:0;user-select:none;transition:border-color .15s,background .15s}
+.bw-toggle.active{background:rgba(59,130,246,.22);border-color:var(--blue);color:#93c5fd}
+.bw-toggle input{position:absolute;opacity:0;width:0;height:0;margin:0}
 .feels{display:flex;gap:4px;justify-content:center}
-.feel{width:34px;height:34px;border-radius:10px;background:#0d131f;border:1px solid var(--border);font-size:15px;padding:0;display:flex;align-items:center;justify-content:center}
+.feel{width:32px;height:34px;border-radius:10px;background:#0d131f;border:1px solid var(--border);font-size:15px;padding:0;display:flex;align-items:center;justify-content:center}
 .feel.easy{background:rgba(16,185,129,.25);border-color:#10b981}
 .feel.normal{background:rgba(245,158,11,.25);border-color:#f59e0b}
 .feel.hard{background:rgba(239,68,68,.25);border-color:#ef4444}
@@ -114,7 +116,7 @@ input,textarea,select{font-family:inherit}
 .drag-handle{cursor:grab;color:var(--muted);font-size:17px;display:flex;align-items:center;justify-content:center;user-select:none;padding:0 2px}
 .drag-row.dragover{outline:2px dashed var(--blue);outline-offset:2px;border-radius:10px}
 .drag-row.dragging{opacity:.4}
-.iconbtn{width:32px;height:32px;border-radius:9px;background:var(--surface2);border:1px solid var(--border);color:var(--text);font-size:13px;padding:0;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.iconbtn{width:30px;height:34px;border-radius:9px;background:var(--surface2);border:1px solid var(--border);color:var(--text);font-size:13px;padding:0;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .users-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px;margin-bottom:16px}
 .user-card{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 8px 12px;border-radius:16px;background:var(--surface);border:1px solid var(--border);font-size:13px;position:relative;text-align:center}
 .user-card .ava{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#3b82f6,#8b5cf6);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px}
@@ -123,6 +125,8 @@ input,textarea,select{font-family:inherit}
 .user-card .me-badge{position:absolute;top:6px;right:6px;font-size:10px;padding:1px 6px;border-radius:999px;background:rgba(59,130,246,.25);color:#93c5fd;font-weight:700}
 .status{padding:8px 10px;border-radius:10px;background:var(--surface2);color:var(--muted);font-size:12px;margin-bottom:10px;word-break:break-word}
 .status.err{color:#fca5a5;background:rgba(239,68,68,.12)}
+.weeknav{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.weeklabel{flex:1;text-align:center;font-weight:700;font-size:15px}
 #toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:#1e293b;color:#fff;padding:11px 18px;border-radius:999px;font-size:14px;font-weight:600;border:1px solid rgba(255,255,255,.15);opacity:0;pointer-events:none;transition:.25s;z-index:999;max-width:90vw;text-align:center}
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 </style>
@@ -141,7 +145,7 @@ window.addEventListener("error",function(e){
 "use strict";
 const SB_URL="https://phaplzprwhiiqoviukqh.supabase.co";
 const SB_KEY="sb_publishable_3UBK9wYXQfETXhnk_0LYSw_NCANROb4";
-const K={user:"gymlog_user_v16",cache:"gymlog_cache_v16_",draft:"gymlog_draft_v16_",users:"gymlog_users_list_v16"};
+const K={user:"gymlog_user_v19",cache:"gymlog_cache_v19_",draft:"gymlog_draft_v19_",users:"gymlog_users_list_v19"};
 const STD_ID="standard";
 const STD_DAYS={
   A:{title:"Грудь + трицепс",short:"Жим, брусья, трицепс",exercises:["Подтягивания с резинкой (разминка)","Жим штанги лёжа","Брусья с резинкой","Жим гантелей на наклонной","Трицепс в блоке","Разгибание на трицепс в тренажёре"]},
@@ -162,13 +166,17 @@ function fshort(iso){ if(!iso)return ""; const p=String(iso).split("-"); return 
 function num(v){ const n=parseFloat(String(v).replace(",",".")); return isFinite(n)?n:0; }
 function sortDesc(l){ return l.slice().sort((a,b)=>String(b.date||"").localeCompare(String(a.date||""))||String(b.id||"").localeCompare(String(a.id||""))); }
 function clone(o){ return JSON.parse(JSON.stringify(o)); }
-function isBwEx(name){ return /подтяг|подтян|отжим/i.test(String(name||"")); }
+function isBwEx(name){ return /подтяг|подтян|отжим|брус/i.test(String(name||"")); }
+function weekStartDate(dstr){ const d=new Date(dstr+"T00:00:00"),day=d.getDay()||7; d.setDate(d.getDate()-(day-1)); return d; }
+function dateISO(d){ const p=n=>String(n).padStart(2,"0"); return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate()); }
+function fmtWeekRange(startDate){ const end=new Date(startDate); end.setDate(end.getDate()+6); const p=n=>String(n).padStart(2,"0"); return p(startDate.getDate())+"."+p(startDate.getMonth()+1)+" – "+p(end.getDate())+"."+p(end.getMonth()+1); }
+function weekKey(dstr){ const d=weekStartDate(dstr); const p=n=>String(n).padStart(2,"0"); return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate()); }
 
 function normalizePrograms(list){
   if(!Array.isArray(list)) return [];
-  return list.filter(p=>p&&typeof p==="object"&&typeof p.id==="string"&&p.id&&p.id!==STD_ID).map(p=>{
+  return list.filter(p=>p&&typeof p==="object"&&typeof p.id==="string"&&p.id).map(p=>{
     const days=(p.days&&typeof p.days==="object")?p.days:{};
-    const out={id:p.id,name:String(p.name||"Программа"),days:{}};
+    const out={id:p.id,name:p.id===STD_ID?"Стандартная":String(p.name||"Программа"),days:{}};
     ["A","B","C"].forEach(k=>{
       const d=days[k]||{};
       out.days[k]={title:String(d.title||k),short:String(d.short||""),exercises:Array.isArray(d.exercises)?d.exercises.filter(x=>typeof x==="string"&&x.trim()):[]};
@@ -185,9 +193,17 @@ function normalizeUserData(u){
   });
   return {username:String(u.username),workouts:wks,programs:normalizePrograms(u.programs),activeProgramId:u.active_program_id||u.activeProgramId||STD_ID};
 }
-function allPrograms(){ return [{id:STD_ID,name:"Стандартная",days:clone(STD_DAYS)}].concat(state.userData?state.userData.programs:[]); }
+function getStdProgram(){
+  const ov=(state.userData&&state.userData.programs||[]).find(p=>p.id===STD_ID);
+  if(ov&&ov.days) return {id:STD_ID,name:"Стандартная",days:clone(ov.days)};
+  return {id:STD_ID,name:"Стандартная",days:clone(STD_DAYS)};
+}
+function allPrograms(){
+  const std=getStdProgram();
+  const customs=(state.userData?state.userData.programs:[]).filter(p=>p.id!==STD_ID);
+  return [std].concat(customs);
+}
 function getActiveProgram(){ const all=allPrograms(),id=state.userData?state.userData.activeProgramId:STD_ID; return all.find(p=>p.id===id)||all[0]; }
-function weekKey(dstr){ const d=new Date(dstr+"T00:00:00"),day=d.getDay()||7; d.setDate(d.getDate()-(day-1)); const p=n=>String(n).padStart(2,"0"); return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate()); }
 function weekStreak(workouts){
   const list=workouts||[]; if(!list.length) return 0;
   const weeks={}; list.forEach(w=>{ if(w.date) weeks[weekKey(w.date)]=true; });
@@ -207,7 +223,7 @@ async function api(path,opts){
   }catch(e){ if(e&&e.name==="AbortError") throw new Error("Таймаут сети"); throw e; }
   finally{ clearTimeout(tm); }
 }
-let state={view:"hub",userData:null,current:null,allUsers:[],viewUser:null,viewUserData:null,editingProgram:null,cloudError:"",busy:false};
+let state={view:"hub",userData:null,current:null,allUsers:[],viewUser:null,viewUserData:null,editingProgram:null,cloudError:"",busy:false,statsEx:"",viewStatsEx:"",historyOffset:0};
 function cacheKey(n){ return K.cache+n; }
 function draftKey(n){ return K.draft+n; }
 function saveLocal(){
@@ -249,7 +265,9 @@ async function loginOrRegister(name,goHome){
     const ok=await cloudSave(true);
     if(!ok) toast("Не удалось записать в базу: "+state.cloudError);
   }
-  state.current=lsGet(draftKey(name),null); saveLocal();
+  state.current=lsGet(draftKey(name),null);
+  state.statsEx=""; state.viewStatsEx=""; state.historyOffset=0;
+  saveLocal();
   state.view=goHome?"home":"hub"; render(); loadAllUsers();
 }
 async function switchUser(name){
@@ -260,12 +278,12 @@ async function switchUser(name){
 }
 async function openUser(name){
   if(state.userData&&state.userData.username===name){ state.view="home"; render(); return; }
-  state.view="user"; state.viewUser=name; state.viewUserData=null; render();
+  state.view="user"; state.viewUser=name; state.viewUserData=null; state.viewStatsEx=""; render();
   const info=await fetchUserInfo(name);
   if(info.ok&&info.user) state.viewUserData=info.user;
   if(state.view==="user") render();
 }
-function logout(){ lsDel(K.user); state.userData=null; state.current=null; state.view="hub"; render(); loadAllUsers(); }
+function logout(){ lsDel(K.user); state.userData=null; state.current=null; state.statsEx=""; state.viewStatsEx=""; state.historyOffset=0; state.view="hub"; render(); loadAllUsers(); }
 function startWorkout(day){
   const prog=getActiveProgram(),d=prog.days[day];
   if(!d||!d.exercises||!d.exercises.length){ toast("Нет упражнений в этом дне"); return; }
@@ -340,7 +358,10 @@ function renderWorkout(){
       let wHtml;
       if(bwCap){
         wHtml='<div class="wcell">'+
-          '<label class="bw-lbl"><input type="checkbox" class="bw-chk" data-bwchk="'+ei+':'+si+'" '+(s.bw?'checked':'')+'><span>без веса</span></label>'+
+          '<label class="bw-toggle '+(s.bw?'active':'')+'" title="Без веса">'+
+            '<input type="checkbox" data-bwchk="'+ei+':'+si+'" '+(s.bw?'checked':'')+'>'+
+            '<span>'+(s.bw?'✓':'')+'</span>'+
+          '</label>'+
           (!s.bw?'<input class="setinp" inputmode="decimal" placeholder="кг" value="'+esc(s.weight)+'" data-ex="'+ei+'" data-set="'+si+'" data-f="weight">':'')+
           '</div>';
       }else{
@@ -362,10 +383,22 @@ function renderWorkout(){
   });
   app.innerHTML='<div class="topbar"><button class="icon-btn" data-nav="home">←</button><div class="title" id="wTitle">День '+w.day+' · '+fdate(w.date)+'</div><button class="icon-btn" data-action="finish" style="background:rgba(16,185,129,.2)">✓</button></div>'+
     '<div class="datebar"><span>Дата:</span><input type="date" id="wDate" value="'+w.date+'"></div>'+html+
+    '<div class="card" style="padding:13px"><div style="font-weight:700;font-size:14px;margin-bottom:8px">Добавить упражнение в тренировку</div>'+
+      '<div style="display:flex;gap:6px;align-items:center"><input id="wAddExInp" class="inp-sm" style="margin:0;flex:1" placeholder="Название упражнения">'+
+      '<button id="wAddExBtn" class="btn" style="width:46px;margin:0;padding:11px 0;font-size:18px">+</button></div>'+
+      '<div class="hint" style="margin-top:6px">Добавится только в эту тренировку. Программа не изменится.</div></div>'+
     '<div class="card"><div style="font-weight:700;margin-bottom:8px">Заметка</div><textarea class="note" id="wNote" placeholder="Сон, питание, самочувствие...">'+esc(w.note||"")+'</textarea></div>'+
     '<button class="finish" data-action="finish">Завершить тренировку</button>';
   document.getElementById("wDate").onchange=function(){ w.date=this.value||today(); saveLocal(); document.getElementById("wTitle").textContent="День "+w.day+" · "+fdate(w.date); };
   document.getElementById("wNote").oninput=function(){ w.note=this.value; saveLocal(); };
+  const addInp=document.getElementById("wAddExInp"),addBtn=document.getElementById("wAddExBtn");
+  function addExNow(){
+    const nm=(addInp.value||"").trim(); if(!nm) return;
+    w.exercises.push({name:nm,sets:[0,1,2].map(()=>({weight:"",reps:"",feel:null,bw:isBwEx(nm)}))});
+    saveLocal(); renderWorkout(); setTimeout(()=>window.scrollTo(0,document.body.scrollHeight),50);
+  }
+  if(addBtn) addBtn.onclick=addExNow;
+  if(addInp) addInp.onkeydown=e=>{ if(e.key==="Enter"){ e.preventDefault(); addExNow(); } };
 }
 async function finishWorkout(){
   const w=state.current; if(!w)return;
@@ -373,7 +406,7 @@ async function finishWorkout(){
   w.exercises=w.exercises.filter(ex=>ex.sets.length>0);
   if(!w.exercises.length){ if(confirm("Пустая тренировка. Удалить?")){ state.current=null; saveLocal(); state.view="home"; render(); } return; }
   state.userData.workouts.push(w); state.userData.workouts=sortDesc(state.userData.workouts);
-  state.current=null; state.view="history"; render(); toast("Тренировка сохранена");
+  state.current=null; state.historyOffset=0; state.view="history"; render(); toast("Тренировка сохранена");
   await cloudSave(true);
 }
 function workoutDetailsHtml(w,editable){
@@ -389,8 +422,19 @@ function workoutDetailsHtml(w,editable){
   return '<details class="hitem"><summary><div class="htop"><div class="hbadge '+(w.day||"a").toLowerCase()+'">'+esc(w.day||"?")+'</div><div><div class="htitle">'+esc(w.dayTitle||"Тренировка")+' · '+fdate(w.date)+'</div><div class="hmeta">'+setsCount+' подх.'+(w.programName?' · '+esc(w.programName):'')+'</div></div></div></summary><div class="hbody">'+(editable?'<div class="hdate">Дата: <input type="date" value="'+w.date+'" data-editdate="'+w.id+'"></div>':'')+(w.note?'<div class="hnote">📝 '+esc(w.note)+'</div>':'')+lines+(editable?'<button class="hdel" data-delworkout="'+w.id+'">Удалить тренировку</button>':'')+'</div></details>';
 }
 function renderHistory(){
-  const list=sortDesc(state.userData.workouts);
-  app.innerHTML='<div class="topbar"><button class="icon-btn" data-nav="home">←</button><div class="title">История</div><div style="width:42px"></div></div>'+(list.length?list.map(w=>workoutDetailsHtml(w,true)).join(""):'<div class="empty">Пока нет тренировок</div>');
+  const list=state.userData.workouts;
+  const baseStart=weekStartDate(today());
+  baseStart.setDate(baseStart.getDate()+state.historyOffset*7);
+  const baseEnd=new Date(baseStart); baseEnd.setDate(baseEnd.getDate()+6);
+  const startISO=dateISO(baseStart),endISO=dateISO(baseEnd);
+  const weekWorkouts=sortDesc(list.filter(w=>w.date>=startISO&&w.date<=endISO));
+  const rangeLabel=fmtWeekRange(baseStart);
+  const nextDisabled=state.historyOffset>=0;
+  let html='<div class="topbar"><button class="icon-btn" data-nav="home">←</button><div class="title">История</div><div style="width:42px"></div></div>';
+  html+='<div class="weeknav"><button class="icon-btn" data-histnav="-1">←</button><div class="weeklabel">'+esc(rangeLabel)+'</div><button class="icon-btn" data-histnav="1"'+(nextDisabled?' disabled':'')+'>→</button></div>';
+  if(!weekWorkouts.length) html+='<div class="empty">На этой неделе тренировок нет</div>';
+  else weekWorkouts.forEach(w=>{ html+=workoutDetailsHtml(w,true); });
+  app.innerHTML=html;
 }
 function buildLineChart(data){
   if(!data.length) return '<div class="empty" style="padding:18px">Нет данных</div>';
@@ -405,36 +449,38 @@ function buildLineChart(data){
   const dots=pts.map(p=>'<circle cx="'+p.cx.toFixed(1)+'" cy="'+p.cy.toFixed(1)+'" r="3.2" fill="#3b82f6" stroke="#141c2b" stroke-width="1.5"/>').join("");
   return '<svg viewBox="0 0 '+width+' '+height+'" style="width:100%;height:auto;display:block">'+grid+(pts.length>1?'<path d="'+path+'" fill="none" stroke="#3b82f6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>':'')+dots+xl+'</svg>';
 }
-function renderChartsForWorkouts(workouts){
-  const list=workouts||[],namesSet={};
-  list.forEach(w=>{ (w.exercises||[]).forEach(ex=>{ if(ex&&ex.name) namesSet[ex.name]=true; }); });
-  const names=Object.keys(namesSet).sort();
-  if(!names.length) return '<div class="empty">Нет упражнений</div>';
+function renderChartForExercise(workouts,nm){
+  const list=workouts||[];
   const sorted=list.slice().sort((a,b)=>String(a.date||"").localeCompare(String(b.date||"")));
-  let html="";
-  names.forEach(nm=>{
-    const seriesWeight=[],seriesReps=[]; let anyWeight=false;
-    sorted.forEach(w=>{
-      const ex=(w.exercises||[]).find(e=>e.name===nm); if(!ex||!ex.sets) return;
-      const wVals=ex.sets.filter(s=>!s.bw&&num(s.weight)>0).map(s=>num(s.weight));
-      const rVals=ex.sets.map(s=>parseInt(String(s.reps),10)).filter(v=>isFinite(v)&&v>0);
-      if(wVals.length){ anyWeight=true; seriesWeight.push({label:fshort(w.date),y:Math.max(...wVals)}); }
-      if(rVals.length) seriesReps.push({label:fshort(w.date),y:Math.max(...rVals)});
-    });
-    const series=anyWeight?seriesWeight:seriesReps;
-    const unit=anyWeight?" кг":" повт";
-    if(!series.length) return;
-    const latest=series[series.length-1].y,first=series[0].y,diff=latest-first;
-    const delta=series.length>1?' <span style="color:'+(diff>=0?'#34d399':'#f87171')+'">'+(diff>=0?'+':'')+diff+unit+'</span>':'';
-    html+='<div class="chart"><div class="ctitle"><span>'+esc(nm)+(anyWeight?'':' <span class="badge">без веса</span>')+'</span><span class="hint" style="margin:0">'+latest+unit+delta+'</span></div>'+buildLineChart(series)+'</div>';
+  const seriesWeight=[],seriesReps=[]; let anyWeight=false;
+  sorted.forEach(w=>{
+    const ex=(w.exercises||[]).find(e=>e.name===nm); if(!ex||!ex.sets) return;
+    const wVals=ex.sets.filter(s=>!s.bw&&num(s.weight)>0).map(s=>num(s.weight));
+    const rVals=ex.sets.map(s=>parseInt(String(s.reps),10)).filter(v=>isFinite(v)&&v>0);
+    if(wVals.length){ anyWeight=true; seriesWeight.push({label:fshort(w.date),y:Math.max(...wVals)}); }
+    if(rVals.length) seriesReps.push({label:fshort(w.date),y:Math.max(...rVals)});
   });
-  return html||'<div class="empty">Нет данных для графиков</div>';
+  const series=anyWeight?seriesWeight:seriesReps;
+  const unit=anyWeight?" кг":" повт";
+  if(!series.length) return '<div class="empty">Нет данных для графика</div>';
+  const latest=series[series.length-1].y,first=series[0].y,diff=latest-first;
+  const delta=series.length>1?' <span style="color:'+(diff>=0?'#34d399':'#f87171')+'">'+(diff>=0?'+':'')+diff+unit+'</span>':'';
+  return '<div class="chart"><div class="ctitle"><span>'+esc(nm)+(anyWeight?'':' <span class="badge">без веса</span>')+'</span><span class="hint" style="margin:0">'+latest+unit+delta+'</span></div>'+buildLineChart(series)+'</div>';
 }
 function renderStats(){
   const list=state.userData.workouts;
-  app.innerHTML='<div class="topbar"><button class="icon-btn" data-nav="home">←</button><div class="title">Статистика</div><div style="width:42px"></div></div>'+
-    '<div class="ssum"><div class="sum"><div class="v">'+list.length+'</div><div class="l">Тренировок</div></div><div class="sum"><div class="v">'+weekStreak(list)+' нед</div><div class="l">Streak</div></div></div>'+
-    '<div class="sec">Графики по упражнениям</div>'+renderChartsForWorkouts(list);
+  const namesSet={};
+  list.forEach(w=>{ (w.exercises||[]).forEach(ex=>{ if(ex&&ex.name) namesSet[ex.name]=true; }); });
+  const names=Object.keys(namesSet).sort();
+  let html='<div class="topbar"><button class="icon-btn" data-nav="home">←</button><div class="title">Статистика</div><div style="width:42px"></div></div>';
+  html+='<div class="ssum"><div class="sum"><div class="v">'+list.length+'</div><div class="l">Тренировок</div></div><div class="sum"><div class="v">'+weekStreak(list)+' нед</div><div class="l">Streak</div></div></div>';
+  if(!names.length){ html+='<div class="empty">Пока нет упражнений</div>'; app.innerHTML=html; return; }
+  if(!state.statsEx||!namesSet[state.statsEx]) state.statsEx=names[0];
+  const sel=state.statsEx;
+  html+='<div class="sec">Прогресс упражнения</div>';
+  html+='<div class="card" style="padding:10px"><select id="statsExSel" class="inp-sm" style="margin:0;width:100%">'+names.map(n=>'<option value="'+esc(n)+'"'+(n===sel?' selected':'')+'>'+esc(n)+'</option>').join("")+'</select></div>';
+  html+=renderChartForExercise(list,sel);
+  app.innerHTML=html;
 }
 function renderPrograms(){
   const all=allPrograms(),activeId=state.userData.activeProgramId;
@@ -442,9 +488,11 @@ function renderPrograms(){
   html+='<button class="btn" data-action="newprogram" style="margin-bottom:14px">+ Новая программа</button>';
   all.forEach(p=>{
     const isStd=p.id===STD_ID,isActive=p.id===activeId;
+    const hasStdOv=isStd&&(state.userData.programs||[]).some(x=>x.id===STD_ID);
     html+='<div class="prog-card"><div class="prog-head"><div class="prog-name">'+esc(p.name)+(isStd?' <span class="badge">стандарт</span>':'')+'</div>'+(isActive?'<span class="badge">активна</span>':'')+'</div><div class="hlines">'+["A","B","C"].map(k=>{ const d=p.days[k]||{title:k,exercises:[]}; return '<b>'+k+':</b> '+esc(d.title||"")+' — '+(d.exercises||[]).length+' упр.'; }).join("<br>")+'</div><div class="prog-actions">'+
       (!isActive?'<button class="small-btn" data-setactive="'+esc(p.id)+'">Выбрать</button>':'')+
-      (!isStd?'<button class="small-btn" data-editprog="'+esc(p.id)+'">Редактировать</button>':'')+
+      '<button class="small-btn" data-editprog="'+esc(p.id)+'">Редактировать</button>'+
+      (hasStdOv?'<button class="small-btn danger" data-resetstd="1">Сбросить</button>':'')+
       (!isStd?'<button class="small-btn danger" data-delprog="'+esc(p.id)+'">Удалить</button>':'')+
       '</div></div>';
   });
@@ -452,18 +500,18 @@ function renderPrograms(){
 }
 function renderProgramEdit(){
   const p=state.editingProgram; if(!p){ state.view="programs"; render(); return; }
-  let html='<div class="topbar"><button class="icon-btn" data-action="cancelprogram">←</button><div class="title">Редактирование</div><div style="width:42px"></div></div>';
-  html+='<div class="card"><div class="hint" style="margin-top:0">Название программы</div><input class="inp-sm" id="progNameInp" value="'+esc(p.name)+'" placeholder="Название"></div>';
+  let html='<div class="topbar"><button class="icon-btn" data-action="cancelprogram">←</button><div class="title">'+esc(p.name)+'</div><div style="width:42px"></div></div>';
+  html+='<div class="card"><div class="hint" style="margin-top:0">Название программы'+(p.id===STD_ID?' (стандартная)':'')+'</div><input class="inp-sm" id="progNameInp" value="'+esc(p.name)+'" '+(p.id===STD_ID?'disabled':'')+' placeholder="Название"></div>';
   ["A","B","C"].forEach(k=>{
     const d=p.days[k];
     html+='<div class="card"><div class="exhead"><div class="exnum">'+k+'</div><div style="flex:1"><input class="inp-sm" data-daytitle="'+k+'" value="'+esc(d.title)+'" placeholder="Название дня"></div></div>';
     d.exercises.forEach((ex,i)=>{
-      html+='<div class="setrow drag-row" data-drop="'+k+':'+i+'" style="grid-template-columns:24px 1fr 32px 32px 32px;margin-bottom:6px">'+
+      html+='<div class="setrow drag-row" data-drop="'+k+':'+i+'" style="grid-template-columns:22px 1fr 28px 28px 28px;margin-bottom:6px">'+
         '<span class="drag-handle" draggable="true" data-dragex="'+k+':'+i+'">⋮⋮</span>'+
         '<input class="setinp" style="text-align:left" data-exname="'+k+':'+i+'" value="'+esc(ex)+'" placeholder="Упражнение">'+
-        '<button class="iconbtn" data-moveex="'+k+':'+i+':up">↑</button>'+
-        '<button class="iconbtn" data-moveex="'+k+':'+i+':down">↓</button>'+
-        '<button class="iconbtn" style="color:#fca5a5" data-delex="'+k+':'+i+'">×</button>'+
+        '<button class="iconbtn" style="width:28px" data-moveex="'+k+':'+i+':up">↑</button>'+
+        '<button class="iconbtn" style="width:28px" data-moveex="'+k+':'+i+':down">↓</button>'+
+        '<button class="iconbtn" style="width:28px;color:#fca5a5" data-delex="'+k+':'+i+'">×</button>'+
       '</div>';
     });
     html+='<button class="addset" data-addex="'+k+'">+ Добавить упражнение</button></div>';
@@ -473,7 +521,7 @@ function renderProgramEdit(){
 }
 function readProgramForm(){
   const p=state.editingProgram; if(!p)return;
-  const ni=document.getElementById("progNameInp"); if(ni) p.name=ni.value.trim()||"Программа";
+  const ni=document.getElementById("progNameInp"); if(ni&&!ni.disabled) p.name=ni.value.trim()||"Программа";
   app.querySelectorAll("input[data-daytitle]").forEach(inp=>{ const k=inp.getAttribute("data-daytitle"); if(p.days[k]) p.days[k].title=inp.value.trim()||k; });
   app.querySelectorAll("input[data-exname]").forEach(inp=>{ const parts=inp.getAttribute("data-exname").split(":"); if(p.days[parts[0]]) p.days[parts[0]].exercises[+parts[1]]=inp.value; });
 }
@@ -503,10 +551,22 @@ function renderUserView(){
   const back='<div class="topbar"><button class="icon-btn" data-nav="hub">←</button><div class="title">'+esc(state.viewUser||"")+'</div><div style="width:42px"></div></div>';
   if(!state.viewUserData){ app.innerHTML=back+'<div class="empty">Загрузка…</div>'; return; }
   const u=state.viewUserData,list=sortDesc(u.workouts);
-  app.innerHTML=back+
-    '<div class="ssum"><div class="sum"><div class="v">'+u.workouts.length+'</div><div class="l">Тренировок</div></div><div class="sum"><div class="v">'+weekStreak(u.workouts)+' нед</div><div class="l">Streak</div></div></div>'+
-    '<div class="sec">Графики по упражнениям</div>'+renderChartsForWorkouts(u.workouts)+
-    '<div class="sec">Тренировки</div>'+(list.length?list.map(w=>workoutDetailsHtml(w,false)).join(""):'<div class="empty">Пока нет тренировок</div>');
+  const namesSet={};
+  u.workouts.forEach(w=>{ (w.exercises||[]).forEach(ex=>{ if(ex&&ex.name) namesSet[ex.name]=true; }); });
+  const names=Object.keys(namesSet).sort();
+  let html=back+
+    '<div class="ssum"><div class="sum"><div class="v">'+u.workouts.length+'</div><div class="l">Тренировок</div></div><div class="sum"><div class="v">'+weekStreak(u.workouts)+' нед</div><div class="l">Streak</div></div></div>';
+  if(names.length){
+    if(!state.viewStatsEx||!namesSet[state.viewStatsEx]) state.viewStatsEx=names[0];
+    const sel=state.viewStatsEx;
+    html+='<div class="sec">Прогресс упражнения</div>';
+    html+='<div class="card" style="padding:10px"><select id="viewStatsExSel" class="inp-sm" style="margin:0;width:100%">'+names.map(n=>'<option value="'+esc(n)+'"'+(n===sel?' selected':'')+'>'+esc(n)+'</option>').join("")+'</select></div>';
+    html+=renderChartForExercise(u.workouts,sel);
+  }
+  html+='<div class="sec">Тренировки</div>';
+  if(!list.length) html+='<div class="empty">Пока нет тренировок</div>';
+  else list.forEach(w=>{ html+=workoutDetailsHtml(w,false); });
+  app.innerHTML=html;
 }
 let dragState=null;
 app.addEventListener("dragstart",e=>{
@@ -541,11 +601,13 @@ app.addEventListener("drop",e=>{
   dragState=null; renderProgramEdit();
 });
 app.addEventListener("click",async e=>{
+  const hn=e.target.closest("[data-histnav]"); if(hn){ if(hn.disabled) return; state.historyOffset+=(hn.getAttribute("data-histnav")==="1"?1:-1); renderHistory(); return; }
   const hu=e.target.closest("[data-hubuser]"); if(hu){ const nm=hu.getAttribute("data-hubuser"); if(state.userData&&state.userData.username===nm){ state.view="home"; render(); }else openUser(nm); return; }
   const sw=e.target.closest("[data-switchuser]"); if(sw){ switchUser(sw.getAttribute("data-switchuser")); return; }
   const sa=e.target.closest("[data-setactive]"); if(sa){ state.userData.activeProgramId=sa.getAttribute("data-setactive"); saveLocal(); await cloudSave(true); toast("Программа выбрана"); renderPrograms(); return; }
-  const ep=e.target.closest("[data-editprog]"); if(ep){ const id=ep.getAttribute("data-editprog"),p=state.userData.programs.find(x=>x.id===id); if(p){ state.editingProgram=clone(p); state.view="program-edit"; render(); } return; }
-  const dp=e.target.closest("[data-delprog]"); if(dp){ const id=dp.getAttribute("data-delprog"); if(!confirm("Удалить программу?")) return; state.userData.programs=state.userData.programs.filter(x=>x.id!==id); if(state.userData.activeProgramId===id) state.userData.activeProgramId=STD_ID; saveLocal(); await cloudSave(true); renderPrograms(); return; }
+  const rs=e.target.closest("[data-resetstd]"); if(rs){ if(!confirm("Сбросить стандартную программу к исходной?")) return; state.userData.programs=state.userData.programs.filter(x=>x.id!==STD_ID); saveLocal(); await cloudSave(true); renderPrograms(); return; }
+  const ep=e.target.closest("[data-editprog]"); if(ep){ const id=ep.getAttribute("data-editprog"); const p=allPrograms().find(x=>x.id===id)||(id===STD_ID?getStdProgram():state.userData.programs.find(x=>x.id===id)); if(p){ state.editingProgram=clone(p); state.view="program-edit"; render(); } return; }
+  const dp=e.target.closest("[data-delprog]"); if(dp){ const id=dp.getAttribute("data-delprog"); if(id===STD_ID) return; if(!confirm("Удалить программу?")) return; state.userData.programs=state.userData.programs.filter(x=>x.id!==id); if(state.userData.activeProgramId===id) state.userData.activeProgramId=STD_ID; saveLocal(); await cloudSave(true); renderPrograms(); return; }
   const ae=e.target.closest("[data-addex]"); if(ae&&state.editingProgram){ const k=ae.getAttribute("data-addex"); readProgramForm(); state.editingProgram.days[k].exercises.push(""); renderProgramEdit(); return; }
   const me=e.target.closest("[data-moveex]"); if(me&&state.editingProgram){ const p=me.getAttribute("data-moveex").split(":"),day=p[0],idx=+p[1],dir=p[2]; readProgramForm(); const arr=state.editingProgram.days[day].exercises,to=dir==="up"?idx-1:idx+1; if(to<0||to>=arr.length) return; const t=arr[idx]; arr[idx]=arr[to]; arr[to]=t; renderProgramEdit(); return; }
   const wme=e.target.closest("[data-wmoveex]"); if(wme&&state.current){ const p=wme.getAttribute("data-wmoveex").split(":"),idx=+p[0],dir=p[1],arr=state.current.exercises,to=dir==="up"?idx-1:idx+1; if(to<0||to>=arr.length) return; const t=arr[idx]; arr[idx]=arr[to]; arr[to]=t; saveLocal(); renderWorkout(); return; }
@@ -555,7 +617,7 @@ app.addEventListener("click",async e=>{
   const fb=e.target.closest("[data-feel]"); if(fb&&state.current){ const ex=+fb.getAttribute("data-ex"),si=+fb.getAttribute("data-set"),fv=fb.getAttribute("data-feel"),set=state.current.exercises[ex].sets[si]; set.feel=set.feel===fv?null:fv; saveLocal(); const row=fb.parentElement; row.querySelectorAll(".feel").forEach(b=>b.className="feel"); if(set.feel) fb.className="feel "+set.feel; return; }
   const as=e.target.closest("[data-addset]"); if(as&&state.current){ const idx=+as.getAttribute("data-addset"),sets=state.current.exercises[idx].sets,lw=sets.length?sets[sets.length-1].weight:""; sets.push({weight:lw,reps:"",feel:null,bw:isBwEx(state.current.exercises[idx].name)&&!lw}); saveLocal(); renderWorkout(); return; }
   const ds=e.target.closest("[data-delset]"); if(ds&&state.current){ const idx=+ds.getAttribute("data-delset"),sets=state.current.exercises[idx].sets; if(sets.length>1){ sets.pop(); saveLocal(); renderWorkout(); } return; }
-  const ab=e.target.closest("[data-action]"); if(ab){ const act=ab.getAttribute("data-action"); if(act==="finish") await finishWorkout(); else if(act==="logout") logout(); else if(act==="newprogram"){ const np={id:"p"+Date.now(),name:"Моя программа",days:clone(STD_DAYS)}; state.userData.programs.push(np); state.editingProgram=clone(np); state.view="program-edit"; render(); } else if(act==="saveprogram"){ readProgramForm(); const p=state.editingProgram; ["A","B","C"].forEach(k=>{ p.days[k].exercises=p.days[k].exercises.filter(x=>x&&x.trim()); }); const idx=state.userData.programs.findIndex(x=>x.id===p.id); if(idx>=0) state.userData.programs[idx]=clone(p); else state.userData.programs.push(clone(p)); state.editingProgram=null; saveLocal(); await cloudSave(true); toast("Программа сохранена"); state.view="programs"; render(); } else if(act==="cancelprogram"){ state.editingProgram=null; state.view="programs"; render(); } return; }
+  const ab=e.target.closest("[data-action]"); if(ab){ const act=ab.getAttribute("data-action"); if(act==="finish") await finishWorkout(); else if(act==="logout") logout(); else if(act==="newprogram"){ const np={id:"p"+Date.now(),name:"Моя программа",days:clone(getStdProgram().days)}; state.userData.programs.push(np); state.editingProgram=clone(np); state.view="program-edit"; render(); } else if(act==="saveprogram"){ readProgramForm(); const p=state.editingProgram; ["A","B","C"].forEach(k=>{ p.days[k].exercises=p.days[k].exercises.filter(x=>x&&x.trim()); }); if(p.id===STD_ID) p.name="Стандартная"; const idx=state.userData.programs.findIndex(x=>x.id===p.id); if(idx>=0) state.userData.programs[idx]=clone(p); else state.userData.programs.push(clone(p)); state.editingProgram=null; saveLocal(); await cloudSave(true); toast("Программа сохранена"); state.view="programs"; render(); } else if(act==="cancelprogram"){ state.editingProgram=null; state.view="programs"; render(); } return; }
   const dw=e.target.closest("[data-delworkout]"); if(dw){ if(confirm("Удалить тренировку?")){ const id=dw.getAttribute("data-delworkout"); state.userData.workouts=state.userData.workouts.filter(w=>w.id!==id); saveLocal(); renderHistory(); toast("Удалено"); cloudSave(true); } return; }
 });
 app.addEventListener("input",e=>{
@@ -564,6 +626,8 @@ app.addEventListener("input",e=>{
   const dt=e.target.closest("input[data-daytitle]"); if(dt&&state.editingProgram){ state.editingProgram.days[dt.getAttribute("data-daytitle")].title=dt.value; return; }
 });
 app.addEventListener("change",async e=>{
+  const sSel=e.target.closest("#statsExSel"); if(sSel){ state.statsEx=sSel.value; renderStats(); return; }
+  const vSel=e.target.closest("#viewStatsExSel"); if(vSel){ state.viewStatsEx=vSel.value; renderUserView(); return; }
   const bw=e.target.closest("[data-bwchk]"); if(bw&&state.current){ const p=bw.getAttribute("data-bwchk").split(":"),ex=+p[0],si=+p[1],s=state.current.exercises[ex].sets[si]; s.bw=bw.checked; if(s.bw) s.weight=""; saveLocal(); renderWorkout(); return; }
   const ed=e.target.closest("[data-editdate]"); if(ed){ const id=ed.getAttribute("data-editdate"),w=state.userData.workouts.find(x=>x.id===id); if(w&&ed.value){ w.date=ed.value; state.userData.workouts=sortDesc(state.userData.workouts); saveLocal(); renderHistory(); toast("Дата изменена"); cloudSave(true); } }
 });
