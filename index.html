@@ -5,1520 +5,1111 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#0b0f17">
-<title>GymLog — Дневник тренировок</title>
+<title>GymLog</title>
 <style>
-:root{--bg:#0b0f17;--surface:#141c2b;--surface2:#1c2638;--border:rgba(255,255,255,.08);--text:#f1f5f9;--muted:#8b9bb4;--blue:#3b82f6;--green:#10b981;--amber:#f59e0b;--red:#ef4444;--purple:#8b5cf6}
+:root{--bg:#0b0f17;--surface:#141c2b;--surface2:#1c2638;--border:rgba(255,255,255,.08);--text:#f1f5f9;--muted:#8b9bb4;--blue:#3b82f6;--green:#10b981;--red:#ef4444;--purple:#8b5cf6}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0;min-height:100%}
-body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif;background:radial-gradient(600px 300px at 10% -10%,rgba(59,130,246,.18),transparent 60%),radial-gradient(600px 300px at 90% 0%,rgba(139,92,246,.16),transparent 60%),var(--bg);color:var(--text);font-size:16px;line-height:1.4;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:radial-gradient(600px 300px at 10% -10%,rgba(59,130,246,.18),transparent 60%),radial-gradient(600px 300px at 90% 0%,rgba(139,92,246,.16),transparent 60%),var(--bg);color:var(--text);font-size:16px;line-height:1.4;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
 button{font-family:inherit;font-size:inherit;cursor:pointer;color:inherit;border:none;background:none}
 input,textarea,select{font-family:inherit}
 #app{max-width:680px;margin:0 auto;padding:14px 14px 90px}
 .topbar{display:flex;align-items:center;gap:10px;margin-bottom:16px}
-.topbar .icon-btn{width:42px;height:42px;border-radius:13px;background:var(--surface2);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:19px;flex-shrink:0}
-.topbar .title{flex:1;text-align:center;font-weight:700;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.icon-btn{width:42px;height:42px;border-radius:13px;background:var(--surface2);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:19px;flex-shrink:0}
+.title{flex:1;text-align:center;font-weight:700;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .brand{display:flex;align-items:center;gap:10px;flex:1}
-.brand-logo{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#3b82f6,#8b5cf6);display:flex;align-items:center;justify-content:center;font-size:20px;box-shadow:0 4px 16px rgba(59,130,246,.35)}
-.brand-text b{display:block;font-size:16px;line-height:1.1}
-.brand-text span{font-size:11px;color:var(--muted)}
-.profile-pill{display:flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;background:var(--surface2);border:1px solid var(--border);border-radius:999px;font-size:14px;font-weight:600;max-width:160px}
-.profile-pill .avatar{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#3b82f6,#8b5cf6);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex-shrink:0}
-.profile-pill .pname{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.card{background:rgba(20,28,43,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--border);border-radius:18px;padding:16px;margin-bottom:14px}
-.section-title{font-size:13px;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);margin:18px 4px 10px;font-weight:700}
-.welcome-wrap{display:flex;flex-direction:column;justify-content:center;min-height:78vh;max-width:420px;margin:0 auto}
-.welcome-logo{width:72px;height:72px;border-radius:22px;margin:0 auto 18px;background:linear-gradient(135deg,#3b82f6,#8b5cf6);display:flex;align-items:center;justify-content:center;font-size:34px;box-shadow:0 10px 30px rgba(59,130,246,.35)}
-.welcome-title{text-align:center;font-size:24px;font-weight:800;margin:0 0 6px}
-.welcome-sub{text-align:center;color:var(--muted);font-size:14px;margin:0 0 20px}
-.auth-tabs{display:flex;gap:4px;margin-bottom:14px;background:var(--surface2);padding:4px;border-radius:12px}
-.auth-tabs button{flex:1;padding:10px;border-radius:9px;font-weight:600;font-size:14px;color:var(--muted)}
-.auth-tabs button.active{background:var(--blue);color:#fff}
-.input-main{width:100%;padding:15px 16px;border-radius:14px;background:var(--surface2);border:1.5px solid var(--border);color:var(--text);font-size:16px;outline:none;margin-bottom:10px}
-.input-main:focus{border-color:var(--blue)}
-.input-sm{width:100%;padding:11px 12px;border-radius:11px;background:#0d131f;border:1px solid var(--border);color:var(--text);font-size:14px;outline:none;margin-bottom:8px}
-.btn-primary{width:100%;padding:15px;border-radius:14px;background:linear-gradient(135deg,#3b82f6,#6366f1);color:#fff;font-weight:700;font-size:16px;box-shadow:0 6px 20px rgba(59,130,246,.35);margin-bottom:8px}
-.btn-primary:disabled{opacity:.5}
-.btn-outline{width:100%;padding:13px;border-radius:13px;margin-top:8px;background:var(--surface2);border:1px solid var(--border);font-weight:600;font-size:14.5px;color:var(--text)}
+.logo{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#3b82f6,#8b5cf6);display:flex;align-items:center;justify-content:center;font-size:20px}
+.brand b{display:block;font-size:16px;line-height:1.1}
+.brand span{font-size:11px;color:var(--muted)}
+.pill{display:flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;background:var(--surface2);border:1px solid var(--border);border-radius:999px;font-size:14px;font-weight:600;max-width:160px}
+.avatar{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#3b82f6,#8b5cf6);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}
+.pname{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.card{background:rgba(20,28,43,.82);border:1px solid var(--border);border-radius:18px;padding:16px;margin-bottom:14px}
+.sec{font-size:13px;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);margin:18px 4px 10px;font-weight:700}
+.welcome{display:flex;flex-direction:column;justify-content:center;min-height:78vh;max-width:420px;margin:0 auto}
+.wlogo{width:72px;height:72px;border-radius:22px;margin:0 auto 18px;background:linear-gradient(135deg,#3b82f6,#8b5cf6);display:flex;align-items:center;justify-content:center;font-size:34px}
+.wtitle{text-align:center;font-size:24px;font-weight:800;margin:0 0 6px}
+.wsub{text-align:center;color:var(--muted);font-size:14px;margin:0 0 20px}
+.inp{width:100%;padding:15px 16px;border-radius:14px;background:var(--surface2);border:1.5px solid var(--border);color:var(--text);font-size:16px;outline:none;margin-bottom:10px}
+.inp:focus{border-color:var(--blue)}
+.inp-sm{width:100%;padding:11px 12px;border-radius:11px;background:#0d131f;border:1px solid var(--border);color:var(--text);font-size:14px;outline:none;margin-bottom:8px}
+.btn{width:100%;padding:15px;border-radius:14px;background:linear-gradient(135deg,#3b82f6,#6366f1);color:#fff;font-weight:700;font-size:16px;margin-bottom:8px}
+.btn:disabled{opacity:.5}
+.btn-out{width:100%;padding:13px;border-radius:13px;margin-top:8px;background:var(--surface2);border:1px solid var(--border);font-weight:600;font-size:14.5px;color:var(--text)}
 .btn-danger{width:100%;padding:13px;border-radius:13px;margin-top:8px;background:rgba(239,68,68,.15);border:1px solid rgba(239,68,68,.4);font-weight:700;font-size:14.5px;color:#fca5a5}
-.auth-err{color:#fca5a5;font-size:13px;margin-top:8px;text-align:center;min-height:18px;line-height:1.4}
-.continue-banner{background:linear-gradient(135deg,rgba(16,185,129,.2),rgba(6,182,212,.15));border:1px solid rgba(16,185,129,.4);border-radius:18px;padding:14px 16px;margin-bottom:16px;display:flex;align-items:center;gap:12px}
-.continue-info{flex:1;min-width:0}.continue-info b{display:block;font-size:15px}.continue-info span{font-size:12px;color:#a7f3d0}
-.btn-small{padding:10px 14px;border-radius:12px;font-weight:700;font-size:14px;background:#10b981;color:#052e16;white-space:nowrap}
-.stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}
-.stat-box{background:var(--surface);border:1px solid var(--border);border-radius:15px;padding:12px 10px;text-align:center}
-.stat-val{font-size:19px;font-weight:800;line-height:1.2}.stat-lbl{font-size:11px;color:var(--muted);margin-top:3px}
-.day-card{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:18px;border-radius:18px;margin-bottom:12px;border:1px solid rgba(255,255,255,.1)}
-.day-card.a{background:linear-gradient(135deg,#7f1d1d,#c2410c);box-shadow:0 8px 24px rgba(239,68,68,.22)}
-.day-card.b{background:linear-gradient(135deg,#065f46,#0e7490);box-shadow:0 8px 24px rgba(16,185,129,.22)}
-.day-card.c{background:linear-gradient(135deg,#4c1d95,#7e22ce);box-shadow:0 8px 24px rgba(139,92,246,.22)}
-.day-badge{width:50px;height:50px;border-radius:15px;background:rgba(255,255,255,.16);display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;font-size:11px;line-height:1.1;flex-shrink:0}
-.day-badge b{font-size:20px}
-.day-info{flex:1;min-width:0}
-.day-info .d-title{font-size:17px;font-weight:800;margin-bottom:2px}
-.day-info .d-sub{font-size:12.5px;opacity:.88;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.day-arrow{font-size:20px;opacity:.7}
-.quick-nav{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:16px}
-.quick-btn{display:flex;align-items:center;justify-content:center;gap:6px;padding:13px 8px;border-radius:15px;background:var(--surface);border:1px solid var(--border);font-weight:600;font-size:13px}
-.date-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:10px 12px;margin-bottom:14px;font-size:13.5px}
-.date-bar input[type=date]{background:var(--surface2);border:1px solid var(--border);color:var(--text);border-radius:9px;padding:5px 8px;font-size:13.5px;font-family:inherit}
-.exercise-card{background:var(--surface);border:1px solid var(--border);border-radius:17px;padding:14px;margin-bottom:12px}
-.ex-head{display:flex;align-items:flex-start;gap:10px;margin-bottom:10px}
-.ex-num{width:26px;height:26px;border-radius:8px;background:var(--surface2);color:var(--muted);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
-.ex-title-wrap{flex:1;min-width:0}
-.ex-title{font-weight:700;font-size:15.5px}
-.ex-hint{font-size:11.5px;color:#7dd3fc;margin-top:2px}
-.set-header{display:grid;grid-template-columns:26px 1fr 1fr 118px;gap:6px;padding:0 2px 5px;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
-.set-header span:last-child{text-align:center}
-.set-row{display:grid;grid-template-columns:26px 1fr 1fr 118px;gap:6px;align-items:center;margin-bottom:7px}
-.set-idx{width:26px;height:26px;border-radius:8px;background:var(--surface2);display:flex;align-items:center;justify-content:center;font-size:12.5px;color:var(--muted);font-weight:600}
-.set-inp{width:100%;padding:9px 6px;border-radius:10px;background:#0d131f;border:1px solid var(--border);color:var(--text);font-size:15px;text-align:center;outline:none;transition:border-color .15s}
-.set-inp:focus{border-color:var(--blue)}
-.feels-row{display:flex;gap:4px;justify-content:center}
-.feel-btn{width:36px;height:36px;border-radius:10px;background:#0d131f;border:1px solid var(--border);font-size:16px;padding:0;display:flex;align-items:center;justify-content:center}
-.feel-btn.active.easy{background:rgba(16,185,129,.25);border-color:#10b981}
-.feel-btn.active.normal{background:rgba(245,158,11,.25);border-color:#f59e0b}
-.feel-btn.active.hard{background:rgba(239,68,68,.25);border-color:#ef4444}
-.set-actions{display:flex;gap:8px;margin-top:8px}
-.btn-add-set{flex:1;padding:9px;border-radius:11px;background:var(--surface2);border:1px dashed rgba(255,255,255,.15);color:#93c5fd;font-size:13px;font-weight:600}
-.btn-del-set{padding:9px 12px;border-radius:11px;background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.25);color:#fca5a5;font-size:13px}
-.note-area{width:100%;min-height:66px;background:#0d131f;color:var(--text);border:1px solid var(--border);border-radius:12px;padding:11px;font-size:14.5px;resize:vertical;outline:none}
-.finish-btn{width:100%;padding:16px;border-radius:16px;margin-top:6px;background:linear-gradient(135deg,#10b981,#059669);color:#fff;font-weight:800;font-size:16.5px;box-shadow:0 8px 24px rgba(16,185,129,.3)}
-.h-item{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:14px;margin-bottom:10px}
-.h-item summary{cursor:pointer;list-style:none}
-.h-item summary::-webkit-details-marker{display:none}
-.h-top{display:flex;align-items:center;gap:10px}
-.h-day-badge{width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;flex-shrink:0}
-.h-day-badge.a{background:rgba(239,68,68,.2);color:#fca5a5}
-.h-day-badge.b{background:rgba(16,185,129,.2);color:#6ee7b7}
-.h-day-badge.c{background:rgba(139,92,246,.2);color:#c4b5fd}
-.h-main{flex:1;min-width:0}
-.h-title{font-weight:700;font-size:15px}
-.h-meta{font-size:12px;color:var(--muted);margin-top:2px}
-.h-body{margin-top:12px;padding-top:10px;border-top:1px solid var(--border);font-size:13.5px}
-.h-ex{margin-bottom:9px}
-.h-ex b{color:var(--text);display:block;margin-bottom:3px}
-.h-set-line{color:var(--muted);font-size:13px}
-.h-note{background:rgba(255,255,255,.04);border-radius:10px;padding:8px 10px;margin-bottom:10px;font-size:13px;color:#cbd5e1}
-.h-del{margin-top:10px;padding:7px 12px;border-radius:9px;background:rgba(239,68,68,.1);color:#fca5a5;font-size:12.5px;font-weight:600}
-.h-date-row{display:flex;align-items:center;gap:8px;margin-bottom:10px;font-size:13px;color:var(--muted)}
-.h-date-row input[type=date]{background:var(--surface2);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:5px 8px;font-size:13px;font-family:inherit}
-.export-box{width:100%;min-height:190px;background:#0d131f;color:#cbd5e1;border:1px solid var(--border);border-radius:13px;padding:12px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;resize:vertical}
-.empty-box{text-align:center;color:var(--muted);padding:46px 20px;font-size:15px}
-.stats-summary{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px}
-.sum-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:14px}
-.sum-card .val{font-size:22px;font-weight:800;line-height:1.1}
-.sum-card .lbl{font-size:12px;color:var(--muted);margin-top:4px}
-.trend-box{display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,rgba(59,130,246,.15),rgba(139,92,246,.12));border:1px solid rgba(59,130,246,.35);border-radius:16px;padding:14px;margin-bottom:14px}
-.trend-arrow{font-size:26px}
-.trend-box.up .trend-arrow{color:#34d399}
-.trend-box.down .trend-arrow{color:#f87171}
-.trend-main{flex:1}
-.trend-main b{font-size:16px}
-.trend-main .trend-sub{font-size:12px;color:var(--muted);margin-top:2px}
-.chart-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:14px;margin-bottom:14px}
-.chart-title{font-size:14px;font-weight:700;margin-bottom:8px;display:flex;align-items:center;justify-content:space-between;gap:8px}
-.chart-sub{font-size:12px;color:var(--muted);font-weight:400}
-.chart-controls{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
-.select-mini{background:var(--surface2);border:1px solid var(--border);color:var(--text);border-radius:10px;padding:8px 10px;font-size:13px;outline:none;max-width:100%}
-.seg{display:flex;background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:3px;gap:2px}
-.seg button{padding:6px 10px;border-radius:7px;font-size:12px;font-weight:600;color:var(--muted)}
-.seg button.active{background:var(--blue);color:#fff}
-.dist-row{display:flex;gap:10px}
-.dist-item{flex:1;text-align:center;background:var(--surface2);border-radius:12px;padding:10px 6px}
-.dist-item .num{font-size:20px;font-weight:800}
-.dist-item .day{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-top:2px}
+.err{color:#fca5a5;font-size:13px;margin-top:8px;text-align:center;min-height:18px}
+.cont{background:linear-gradient(135deg,rgba(16,185,129,.2),rgba(6,182,212,.15));border:1px solid rgba(16,185,129,.4);border-radius:18px;padding:14px 16px;margin-bottom:16px;display:flex;align-items:center;gap:12px}
+.cont b{display:block;font-size:15px}.cont span{font-size:12px;color:#a7f3d0}
+.cont-info{flex:1;min-width:0}
+.cont-btn{padding:10px 14px;border-radius:12px;font-weight:700;font-size:14px;background:#10b981;color:#052e16;white-space:nowrap}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:15px;padding:12px 10px;text-align:center}
+.stat .v{font-size:19px;font-weight:800;line-height:1.2}
+.stat .l{font-size:11px;color:var(--muted);margin-top:3px}
+.day{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:18px;border-radius:18px;margin-bottom:12px;border:1px solid rgba(255,255,255,.1)}
+.day.a{background:linear-gradient(135deg,#7f1d1d,#c2410c)}
+.day.b{background:linear-gradient(135deg,#065f46,#0e7490)}
+.day.c{background:linear-gradient(135deg,#4c1d95,#7e22ce)}
+.dbadge{width:50px;height:50px;border-radius:15px;background:rgba(255,255,255,.16);display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;font-size:11px;line-height:1.1;flex-shrink:0}
+.dbadge b{font-size:20px}
+.dinfo{flex:1;min-width:0}
+.dinfo .dt{font-size:17px;font-weight:800;margin-bottom:2px}
+.dinfo .ds{font-size:12.5px;opacity:.88;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nav{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.nav button{display:flex;align-items:center;justify-content:center;gap:6px;padding:13px 8px;border-radius:15px;background:var(--surface);border:1px solid var(--border);font-weight:600;font-size:13px}
+.datebar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:10px 12px;margin-bottom:14px;font-size:13.5px}
+.datebar input{background:var(--surface2);border:1px solid var(--border);color:var(--text);border-radius:9px;padding:5px 8px;font-size:13.5px}
+.ex{background:var(--surface);border:1px solid var(--border);border-radius:17px;padding:14px;margin-bottom:12px}
+.exhead{display:flex;align-items:flex-start;gap:10px;margin-bottom:10px}
+.exnum{width:26px;height:26px;border-radius:8px;background:var(--surface2);color:var(--muted);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.extitle{font-weight:700;font-size:15.5px}
+.exhint{font-size:11.5px;color:#7dd3fc;margin-top:2px}
+.sethdr{display:grid;grid-template-columns:26px 1fr 1fr 118px;gap:6px;padding:0 2px 5px;font-size:11px;color:var(--muted);text-transform:uppercase}
+.sethdr span:last-child{text-align:center}
+.setrow{display:grid;grid-template-columns:26px 1fr 1fr 118px;gap:6px;align-items:center;margin-bottom:7px}
+.setidx{width:26px;height:26px;border-radius:8px;background:var(--surface2);display:flex;align-items:center;justify-content:center;font-size:12.5px;color:var(--muted);font-weight:600}
+.setinp{width:100%;padding:9px 6px;border-radius:10px;background:#0d131f;border:1px solid var(--border);color:var(--text);font-size:15px;text-align:center;outline:none}
+.feels{display:flex;gap:4px;justify-content:center}
+.feel{width:36px;height:36px;border-radius:10px;background:#0d131f;border:1px solid var(--border);font-size:16px;padding:0;display:flex;align-items:center;justify-content:center}
+.feel.easy{background:rgba(16,185,129,.25);border-color:#10b981}
+.feel.normal{background:rgba(245,158,11,.25);border-color:#f59e0b}
+.feel.hard{background:rgba(239,68,68,.25);border-color:#ef4444}
+.setact{display:flex;gap:8px;margin-top:8px}
+.addset{flex:1;padding:9px;border-radius:11px;background:var(--surface2);border:1px dashed rgba(255,255,255,.15);color:#93c5fd;font-size:13px;font-weight:600}
+.delset{padding:9px 12px;border-radius:11px;background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.25);color:#fca5a5;font-size:13px}
+.note{width:100%;min-height:66px;background:#0d131f;color:var(--text);border:1px solid var(--border);border-radius:12px;padding:11px;font-size:14.5px;resize:vertical;outline:none}
+.finish{width:100%;padding:16px;border-radius:16px;margin-top:6px;background:linear-gradient(135deg,#10b981,#059669);color:#fff;font-weight:800;font-size:16.5px}
+.hitem{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:14px;margin-bottom:10px}
+.hitem summary{cursor:pointer;list-style:none}
+.hitem summary::-webkit-details-marker{display:none}
+.htop{display:flex;align-items:center;gap:10px}
+.hbadge{width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;flex-shrink:0}
+.hbadge.a{background:rgba(239,68,68,.2);color:#fca5a5}
+.hbadge.b{background:rgba(16,185,129,.2);color:#6ee7b7}
+.hbadge.c{background:rgba(139,92,246,.2);color:#c4b5fd}
+.htitle{font-weight:700;font-size:15px}
+.hmeta{font-size:12px;color:var(--muted);margin-top:2px}
+.hbody{margin-top:12px;padding-top:10px;border-top:1px solid var(--border);font-size:13.5px}
+.hex{margin-bottom:9px}.hex b{display:block;margin-bottom:3px}
+.hlines{color:var(--muted);font-size:13px}
+.hnote{background:rgba(255,255,255,.04);border-radius:10px;padding:8px 10px;margin-bottom:10px;font-size:13px}
+.hdel{margin-top:10px;padding:7px 12px;border-radius:9px;background:rgba(239,68,68,.1);color:#fca5a5;font-size:12.5px;font-weight:600}
+.hdate{display:flex;align-items:center;gap:8px;margin-bottom:10px;font-size:13px;color:var(--muted)}
+.hdate input{background:var(--surface2);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:5px 8px;font-size:13px}
+.export{width:100%;min-height:190px;background:#0d131f;color:#cbd5e1;border:1px solid var(--border);border-radius:13px;padding:12px;font-family:monospace;font-size:12px}
+.empty{text-align:center;color:var(--muted);padding:46px 20px;font-size:15px}
+.ssum{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px}
+.sum{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:14px}
+.sum .v{font-size:22px;font-weight:800}.sum .l{font-size:12px;color:var(--muted);margin-top:4px}
+.chart{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:14px;margin-bottom:14px}
+.ctitle{font-size:14px;font-weight:700;margin-bottom:8px;display:flex;justify-content:space-between}
 .hint{font-size:12.5px;color:var(--muted);line-height:1.45;margin-top:8px}
-.status-line{font-size:12.5px;margin-top:10px;padding:8px 10px;border-radius:10px;background:var(--surface2);color:var(--muted);word-break:break-word}
-.status-line.ok{color:#6ee7b7;background:rgba(16,185,129,.12)}
-.status-line.err{color:#fca5a5;background:rgba(239,68,68,.12)}
-.mode-badge{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:rgba(59,130,246,.2);color:#93c5fd;margin-left:6px;vertical-align:middle}
-#toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:#1e293b;color:#fff;padding:11px 18px;border-radius:999px;font-size:14px;font-weight:600;border:1px solid rgba(255,255,255,.15);box-shadow:0 8px 25px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:999;max-width:90vw;white-space:normal;text-align:center}
+.status{font-size:12.5px;margin-top:10px;padding:8px 10px;border-radius:10px;background:var(--surface2);color:var(--muted);word-break:break-word}
+.status.ok{color:#6ee7b7;background:rgba(16,185,129,.12)}
+.status.err{color:#fca5a5;background:rgba(239,68,68,.12)}
+.badge{font-size:11px;padding:2px 8px;border-radius:999px;background:rgba(59,130,246,.2);color:#93c5fd;margin-left:6px}
+.users{display:flex;gap:12px;overflow-x:auto;padding:4px 2px 8px}
+.user-chip{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:66px;padding:8px;border-radius:14px;background:var(--surface);border:1px solid var(--border);font-size:12px}
+.user-chip .ava{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#3b82f6,#8b5cf6);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px}
+.user-chip .nm{max-width:80px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.prog-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:14px;margin-bottom:10px}
+.prog-head{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.prog-name{font-weight:700;font-size:15px}
+.prog-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.small-btn{padding:7px 12px;border-radius:9px;font-size:12.5px;font-weight:600;background:var(--surface2);border:1px solid var(--border);color:var(--text)}
+.small-btn.active{background:rgba(59,130,246,.25);border-color:var(--blue);color:#93c5fd}
+.small-btn.danger{color:#fca5a5;border-color:rgba(239,68,68,.3)}
+#toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:#1e293b;color:#fff;padding:11px 18px;border-radius:999px;font-size:14px;font-weight:600;border:1px solid rgba(255,255,255,.15);opacity:0;pointer-events:none;transition:.25s;z-index:999;max-width:90vw;text-align:center}
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 </style>
 </head>
 <body>
-<div id="app"></div>
+<div id="app"><div style="padding:24px;color:#8b9bb4;font-family:sans-serif">Загрузка…</div></div>
 <div id="toast"></div>
+
+<script>
+window.addEventListener("error", function(e){
+  var app = document.getElementById("app");
+  if(app && (!app.innerHTML || app.innerHTML.indexOf("Загрузка") !== -1)){
+    app.innerHTML = '<div style="padding:24px;color:#fca5a5;font-family:sans-serif">' +
+      '<b>Ошибка запуска</b><br><pre style="white-space:pre-wrap;font-size:12px">' +
+      (e.message || "Неизвестная ошибка") + '</pre></div>';
+  }
+});
+</script>
+
 <script>
 (function(){
-  "use strict";
+"use strict";
 
-  const DEFAULT_URL = "https://phaplzprwhiiqoviukqh.supabase.co";
-  const DEFAULT_KEY = "sb_publishable_3UBK9wYXQjETXhnk_0LYSw_NCANRob4";
+var SB_URL = "https://phaplzprwhiiqoviukqh.supabase.co";
+var SB_KEY = "sb_publishable_3UBK9wYXQjETXhnk_0LYSw_NCANRob4";
 
-  const LS = {
-    users: "gymlog_local_users_v6",
-    session: "gymlog_session_v6",
-    sbUrl: "gymlog_sb_url_v6",
-    sbKey: "gymlog_sb_key_v6",
-    cache: "gymlog_cache_v6_",
-    current: "gymlog_current_v6_"
-  };
+var K = {
+  user: "gymlog_user_v10",
+  cache: "gymlog_cache_v10_",
+  draft: "gymlog_draft_v10_",
+  users: "gymlog_users_list_v10"
+};
 
-  const TEMPLATES = {
-    A: ["Подтягивания с резинкой (разминка)","Жим штанги лёжа","Брусья с резинкой","Жим гантелей на наклонной","Трицепс в блоке","Разгибание на трицепс в тренажёре"],
-    B: ["Подтягивания с резинкой","Тяга горизонтального блока","Тяга верхнего блока","Подъём на бицепс","Молотки"],
-    C: ["Жим ногами","Жим гантелей сидя","Разгибание ног","Махи гантелями в стороны","Сгибание ног"]
-  };
-  const DAY_TITLES = {
-    A: { title: "Грудь + трицепс", short: "Жим, брусья, трицепс" },
-    B: { title: "Спина + бицепс",  short: "Тяги, подтягивания, бицепс" },
-    C: { title: "Ноги + плечи",    short: "Жим ногами, плечи, изоляция" }
-  };
-  const FEELS = [
-    { e: "😌", v: "easy",   l: "легко" },
-    { e: "😐", v: "normal", l: "норма" },
-    { e: "😤", v: "hard",   l: "тяжело" }
-  ];
+var STANDARD_ID = "standard";
 
-  const app = document.getElementById("app");
-  const toastEl = document.getElementById("toast");
-  let toastTimer = null;
+var STANDARD_DAYS = {
+  A: {
+    title: "Грудь + трицепс",
+    short: "Жим, брусья, трицепс",
+    exercises: [
+      "Подтягивания с резинкой (разминка)",
+      "Жим штанги лёжа",
+      "Брусья с резинкой",
+      "Жим гантелей на наклонной",
+      "Трицепс в блоке",
+      "Разгибание на трицепс в тренажёре"
+    ]
+  },
+  B: {
+    title: "Спина + бицепс",
+    short: "Тяги, подтягивания, бицепс",
+    exercises: [
+      "Подтягивания с резинкой",
+      "Тяга горизонтального блока",
+      "Тяга верхнего блока",
+      "Подъём на бицепс",
+      "Молотки"
+    ]
+  },
+  C: {
+    title: "Ноги + плечи",
+    short: "Жим ногами, плечи, изоляция",
+    exercises: [
+      "Жим ногами",
+      "Жим гантелей сидя",
+      "Разгибание ног",
+      "Махи гантелями в стороны",
+      "Сгибание ног"
+    ]
+  }
+};
 
-  function toast(msg){
-    if(!toastEl) return;
-    toastEl.textContent = msg;
-    toastEl.classList.add("show");
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(()=>toastEl.classList.remove("show"), 2600);
-  }
+var FEELS = [
+  { e: "😌", v: "easy",   l: "легко" },
+  { e: "😐", v: "normal", l: "норма" },
+  { e: "😤", v: "hard",   l: "тяжело" }
+];
 
-  function lsGet(key, fallback){
-    try {
-      const raw = localStorage.getItem(key);
-      return raw === null ? fallback : JSON.parse(raw);
-    } catch(e){ return fallback; }
-  }
-  function lsSet(key, val){
-    try { localStorage.setItem(key, JSON.stringify(val)); } catch(e){}
-  }
-  function lsDel(key){
-    try { localStorage.removeItem(key); } catch(e){}
-  }
-  function esc(s){
-    return String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-  }
-  function todayISO(){
-    const d = new Date(), p = n => String(n).padStart(2, "0");
-    return d.getFullYear() + "-" + p(d.getMonth()+1) + "-" + p(d.getDate());
-  }
-  function fmtDate(iso){
-    if(!iso) return "";
-    const p = String(iso).split("-");
-    return p.length === 3 ? p[2] + "." + p[1] + "." + p[0] : iso;
-  }
-  function fmtShort(iso){
-    if(!iso) return "";
-    const p = String(iso).split("-");
-    return p.length === 3 ? p[2] + "." + p[1] : iso;
-  }
-  function num(v){
-    const n = parseFloat(String(v).replace(",", "."));
-    return isFinite(n) ? n : 0;
-  }
-  function intVal(v){
-    const n = parseInt(String(v), 10);
-    return isFinite(n) ? n : 0;
-  }
-  function setVolume(s){ return num(s.weight) * intVal(s.reps); }
-  function workoutVolume(w){
-    let sum = 0;
-    (w.exercises || []).forEach(ex => (ex.sets || []).forEach(s => sum += setVolume(s)));
-    return Math.round(sum);
-  }
-  function fmtVolume(kg){
-    if(kg >= 1000) return (kg / 1000).toFixed(1).replace(/\.0$/, "") + " т";
-    return kg + " кг";
-  }
-  function sortByDateDesc(list){
-    return [...list].sort((a,b) =>
-      String(b.date || "").localeCompare(String(a.date || "")) ||
-      String(b.id || "").localeCompare(String(a.id || ""))
-    );
-  }
-  function newWorkout(day){
-    return {
-      id: "w" + Date.now() + Math.floor(Math.random() * 1000),
-      date: todayISO(),
-      day: day,
-      note: "",
-      exercises: TEMPLATES[day].map(name => ({
-        name: name,
-        sets: Array.from({length: 3}, () => ({ weight: "", reps: "", feel: null }))
-      }))
-    };
-  }
-  function usernameToEmail(name){
-    const norm = name.trim().toLowerCase();
-    const bytes = new TextEncoder().encode(norm);
-    let hex = "";
-    for(let i = 0; i < bytes.length; i++) hex += bytes[i].toString(16).padStart(2, "0");
-    return "u" + hex + "@gymlog.app";
-  }
-  async function sha256Hex(text){
-    if(window.crypto && crypto.subtle){
-      const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
-      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
-    }
-    let h = 0;
-    for(let i = 0; i < text.length; i++) h = ((h << 5) - h + text.charCodeAt(i)) | 0;
-    return "fallback_" + Math.abs(h).toString(16);
-  }
+var app = document.getElementById("app");
+var toastEl = document.getElementById("toast");
+var toastTimer = null;
 
-  /* ================== SUPABASE API ================== */
-  function getSbUrl(){
-    return String(lsGet(LS.sbUrl, DEFAULT_URL) || DEFAULT_URL).trim().replace(/\/+$/, "").replace(/\/rest\/v1$/, "");
-  }
-  function getSbKey(){
-    return String(lsGet(LS.sbKey, DEFAULT_KEY) || DEFAULT_KEY).trim();
-  }
-  function isSbConfigured(){
-    const u = getSbUrl();
-    const k = getSbKey();
-    return /^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(u) && k.length > 20 && !k.includes("ВСТАВЬТЕ");
-  }
+function toast(m){
+  if(!toastEl) return;
+  toastEl.textContent = m;
+  toastEl.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ toastEl.classList.remove("show"); }, 2500);
+}
+function lsGet(k, def){
+  try { var v = localStorage.getItem(k); return v === null ? def : JSON.parse(v); }
+  catch(e){ return def; }
+}
+function lsSet(k, v){
+  try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){}
+}
+function lsDel(k){
+  try { localStorage.removeItem(k); } catch(e){}
+}
+function esc(s){
+  return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+  });
+}
+function today(){
+  var d = new Date(), p = function(n){ return String(n).padStart(2,"0"); };
+  return d.getFullYear() + "-" + p(d.getMonth()+1) + "-" + p(d.getDate());
+}
+function fdate(iso){
+  if(!iso) return "";
+  var p = String(iso).split("-");
+  return p.length === 3 ? p[2] + "." + p[1] + "." + p[0] : iso;
+}
+function fshort(iso){
+  if(!iso) return "";
+  var p = String(iso).split("-");
+  return p.length === 3 ? p[2] + "." + p[1] : iso;
+}
+function num(v){ var n = parseFloat(String(v).replace(",",".")); return isFinite(n) ? n : 0; }
+function ival(v){ var n = parseInt(String(v),10); return isFinite(n) ? n : 0; }
+function vol(w){
+  var s = 0;
+  (w.exercises || []).forEach(function(ex){
+    (ex.sets || []).forEach(function(x){ s += num(x.weight) * ival(x.reps); });
+  });
+  return Math.round(s);
+}
+function fvol(kg){
+  return kg >= 1000 ? (kg/1000).toFixed(1).replace(/\.0$/,"") + " т" : kg + " кг";
+}
+function sortDesc(list){
+  return list.slice().sort(function(a,b){
+    return String(b.date||"").localeCompare(String(a.date||"")) ||
+           String(b.id||"").localeCompare(String(a.id||""));
+  });
+}
+function clone(obj){ return JSON.parse(JSON.stringify(obj)); }
 
-  async function apiFetch(path, opts){
-    opts = opts || {};
-    const ctrl = new AbortController();
-    const timer = setTimeout(() => ctrl.abort(), 15000);
-    try {
-      const headers = Object.assign({
-        "apikey": getSbKey(),
-        "Content-Type": "application/json"
-      }, opts.headers || {});
-      const res = await fetch(getSbUrl() + path, Object.assign({}, opts, { headers: headers, signal: ctrl.signal }));
-      const text = await res.text();
-      let data = null;
-      try { data = text ? JSON.parse(text) : null; } catch(e){ data = text; }
-      if(!res.ok){
-        let msg = "HTTP " + res.status;
-        if(data && typeof data === "object"){
-          msg = data.msg || data.message || data.error_description || data.error || msg;
-          if(data.code === "42P01" || /relation .* does not exist/i.test(msg)){
-            msg = "Таблица user_gym_data не создана. Выполните SQL из настроек.";
-          }
-          if(/Invalid API key/i.test(msg)){
-            msg = "Неверный API-ключ Supabase. Откройте Профиль → Настройки Supabase и вставьте актуальный ключ проекта.";
-          }
-          if(/function .*delete_my_account.* does not exist/i.test(msg)){
-            msg = "Функция delete_my_account не найдена. Выполните SQL из инструкции в Supabase SQL Editor.";
-          }
-        }
-        const err = new Error(msg);
-        err.status = res.status;
-        err.data = data;
-        throw err;
-      }
-      return data;
-    } catch(e){
-      if(e && e.name === "AbortError") throw new Error("Таймаут запроса к Supabase (проверьте интернет/VPN)");
-      throw e;
-    } finally {
-      clearTimeout(timer);
-    }
-  }
-
-  async function refreshSession(sess){
-    if(!sess || !sess.refresh_token) throw new Error("Нет refresh_token");
-    const data = await apiFetch("/auth/v1/token?grant_type=refresh_token", {
-      method: "POST",
-      headers: { "Authorization": "Bearer " + getSbKey() },
-      body: JSON.stringify({ refresh_token: sess.refresh_token })
-    });
-    const userMeta = (sess.user && sess.user.user_metadata) || {};
-    const newSess = {
-      mode: "cloud",
-      access_token: data.access_token,
-      refresh_token: data.refresh_token,
-      expires_at: Date.now() + (data.expires_in || 3600) * 1000,
-      user: {
-        id: (data.user && data.user.id) || sess.user.id,
-        username: (data.user && data.user.user_metadata && data.user.user_metadata.username) || userMeta.username || sess.user.username,
-        email: (data.user && data.user.email) || sess.user.email,
-        user_metadata: (data.user && data.user.user_metadata) || userMeta
-      }
-    };
-    lsSet(LS.session, newSess);
-    return newSess;
-  }
-
-  async function ensureCloudToken(){
-    if(!state.session || state.session.mode !== "cloud" || !state.session.access_token){
-      throw new Error("Нужно войти в облачный аккаунт");
-    }
-    if(state.session.expires_at && Date.now() > state.session.expires_at - 60000){
-      state.session = await refreshSession(state.session);
-    }
-    return state.session.access_token;
-  }
-
-  async function loadCloudData(){
-    if(!state.user || state.user.mode !== "cloud") return;
-    state.cloudStatus = "loading"; state.cloudError = "";
-    try {
-      const token = await ensureCloudToken();
-      const data = await apiFetch(
-        "/rest/v1/user_gym_data?user_id=eq." + encodeURIComponent(state.user.id) + "&select=workouts,username",
-        { headers: { "Authorization": "Bearer " + token } }
-      );
-      if(Array.isArray(data) && data.length && Array.isArray(data[0].workouts)){
-        const remote = sortByDateDesc(data[0].workouts);
-        if(remote.length > 0 || state.history.length === 0){
-          state.history = remote;
-          saveLocal();
-        }
-      }
-      state.cloudStatus = "saved";
-    } catch(e){
-      state.cloudStatus = "offline";
-      state.cloudError = e.message || String(e);
-    }
-  }
-
-  async function saveCloudData(immediate){
-    if(!state.user) return;
-    saveLocal();
-    if(state.user.mode !== "cloud") return;
-    if(state.syncing && !immediate) return;
-    state.syncing = true;
-    state.cloudStatus = "saving"; state.cloudError = "";
-    try {
-      const token = await ensureCloudToken();
-      const payload = {
-        user_id: state.user.id,
-        username: state.user.username,
-        workouts: state.history,
-        updated_at: new Date().toISOString()
+function normalizePrograms(list){
+  if(!Array.isArray(list)) return [];
+  return list.filter(function(p){
+    return p && typeof p === "object" && typeof p.id === "string" && p.id && p.id !== STANDARD_ID;
+  }).map(function(p){
+    var days = (p.days && typeof p.days === "object") ? p.days : {};
+    var out = { id: p.id, name: String(p.name || "Программа"), days: {} };
+    ["A","B","C"].forEach(function(k){
+      var d = days[k] || {};
+      out.days[k] = {
+        title: String(d.title || k),
+        short: String(d.short || ""),
+        exercises: Array.isArray(d.exercises) ? d.exercises.filter(function(x){ return typeof x === "string" && x.trim(); }) : []
       };
-      await apiFetch("/rest/v1/user_gym_data?on_conflict=user_id", {
-        method: "POST",
-        headers: {
-          "Authorization": "Bearer " + token,
-          "Prefer": "resolution=merge-duplicates,return=minimal"
-        },
-        body: JSON.stringify(payload)
-      });
-      state.cloudStatus = "saved";
-    } catch(e){
-      state.cloudStatus = "offline";
-      state.cloudError = e.message || String(e);
-    } finally {
-      state.syncing = false;
-    }
-  }
-
-  let syncTimer = null;
-  function scheduleSave(){
-    saveLocal();
-    if(state.user && state.user.mode === "cloud"){
-      clearTimeout(syncTimer);
-      syncTimer = setTimeout(() => saveCloudData(false), 1000);
-    }
-  }
-
-  /* ================== LOCAL STORAGE DATA ================== */
-  function getLocalUsers(){
-    const u = lsGet(LS.users, {});
-    return (u && typeof u === "object") ? u : {};
-  }
-  function setLocalUsers(obj){ lsSet(LS.users, obj); }
-
-  function cacheKey(uid){ return LS.cache + uid; }
-  function currentKey(uid){ return LS.current + uid; }
-
-  function saveLocal(){
-    if(!state.user) return;
-    lsSet(cacheKey(state.user.id), state.history);
-    if(state.current) lsSet(currentKey(state.user.id), state.current);
-    else lsDel(currentKey(state.user.id));
-
-    if(state.user.mode === "local"){
-      const users = getLocalUsers();
-      const key = state.user.username.toLowerCase();
-      if(users[key]){
-        users[key].workouts = state.history;
-        users[key].current = state.current;
-        setLocalUsers(users);
-      }
-    }
-  }
-
-  function loadLocalForUser(user){
-    if(user.mode === "local"){
-      const users = getLocalUsers();
-      const rec = users[user.username.toLowerCase()];
-      state.history = sortByDateDesc((rec && rec.workouts) || []);
-      state.current = (rec && rec.current) || null;
-    } else {
-      state.history = sortByDateDesc(lsGet(cacheKey(user.id), []));
-      state.current = lsGet(currentKey(user.id), null);
-    }
-  }
-
-  function clearUserLocalCache(user){
-    if(!user) return;
-    lsDel(cacheKey(user.id));
-    lsDel(currentKey(user.id));
-    if(user.mode === "local"){
-      const users = getLocalUsers();
-      const key = user.username.toLowerCase();
-      if(users[key]){
-        delete users[key];
-        setLocalUsers(users);
-      }
-    }
-  }
-
-  /* ================== STATE ================== */
-  let state = {
-    view: "auth",
-    authMode: "login",
-    session: lsGet(LS.session, null),
-    user: null,
-    history: [],
-    current: null,
-    statsExercise: "",
-    statsMetric: "weight",
-    cloudStatus: "local",
-    cloudError: "",
-    syncing: false,
-    showSbSettings: false
+    });
+    return out;
+  });
+}
+function normalizeUserData(u){
+  return {
+    username: u.username,
+    workouts: sortDesc(Array.isArray(u.workouts) ? u.workouts : []),
+    programs: normalizePrograms(u.programs),
+    activeProgramId: u.active_program_id || u.activeProgramId || STANDARD_ID
   };
+}
+function allPrograms(){
+  var std = { id: STANDARD_ID, name: "Стандартная", days: clone(STANDARD_DAYS) };
+  return [std].concat(state.userData ? state.userData.programs : []);
+}
+function getActiveProgram(){
+  var id = state.userData ? state.userData.activeProgramId : STANDARD_ID;
+  var all = allPrograms();
+  var found = all.find(function(p){ return p.id === id; });
+  return found || all[0];
+}
 
-  if(state.session && state.session.user){
-    state.user = state.session.user;
-    state.user.mode = state.session.mode || "cloud";
-    loadLocalForUser(state.user);
-    state.view = "home";
-  }
-
-  /* ================== RENDER HELPERS ================== */
-  function cloudText(){
-    if(!state.user) return "";
-    if(state.user.mode === "local") return "Локальный режим";
-    if(state.cloudStatus === "saving") return "Сохраняется в облако…";
-    if(state.cloudStatus === "loading") return "Загрузка из облака…";
-    if(state.cloudStatus === "offline") return "Локально (облако недоступно)";
-    return "Синхронизировано с облаком";
-  }
-
-  function render(){
-    window.scrollTo(0, 0);
-    if(!state.user){ renderAuth(); return; }
-    if(state.view === "home") renderHome();
-    else if(state.view === "workout") renderWorkout();
-    else if(state.view === "history") renderHistory();
-    else if(state.view === "stats") renderStats();
-    else if(state.view === "profile") renderProfile();
-    else if(state.view === "export") renderExport();
-    else renderHome();
-  }
-
-  /* ================== AUTH SCREEN ================== */
-  function renderAuth(){
-    const isLogin = state.authMode === "login";
-    app.innerHTML = `
-      <div class="welcome-wrap">
-        <div class="welcome-logo">🏋️</div>
-        <h1 class="welcome-title">GymLog</h1>
-        <p class="welcome-sub">Войдите по имени и паролю. В облаке — с любого устройства, локально — на этом.</p>
-
-        <div class="auth-tabs">
-          <button class="${isLogin ? "active" : ""}" data-auth-mode="login">Вход</button>
-          <button class="${!isLogin ? "active" : ""}" data-auth-mode="signup">Регистрация</button>
-        </div>
-
-        <input id="authName" class="input-main" type="text" placeholder="Имя (например, Алексей)" maxlength="24" autocomplete="username">
-        <input id="authPass" class="input-main" type="password" placeholder="Пароль (минимум 6 символов)" autocomplete="${isLogin ? "current-password" : "new-password"}">
-
-        <button id="authSubmit" class="btn-primary">${isLogin ? "Войти через облако" : "Создать облачный аккаунт"}</button>
-        <button id="authLocal" class="btn-outline">${isLogin ? "Войти локально (на этом устройстве)" : "Создать локальный профиль"}</button>
-
-        <div id="authErr" class="auth-err"></div>
-        <div class="hint" style="text-align:center;margin-top:12px">
-          Облачный вход использует Supabase. Если ключ недействителен — войдите локально или обновите ключ в настройках после входа.
-        </div>
-      </div>
-    `;
-
-    const nameEl = document.getElementById("authName");
-    const passEl = document.getElementById("authPass");
-    const errEl  = document.getElementById("authErr");
-    const btnCloud = document.getElementById("authSubmit");
-    const btnLocal = document.getElementById("authLocal");
-
-    async function doCloud(){
-      const username = nameEl.value.trim();
-      const password = passEl.value;
-      if(username.length < 2){ errEl.textContent = "Имя слишком короткое"; return; }
-      if(password.length < 6){ errEl.textContent = "Пароль минимум 6 символов"; return; }
-      if(!isSbConfigured()){ errEl.textContent = "Supabase URL/ключ не заполнены корректно"; return; }
-      btnCloud.disabled = true; btnLocal.disabled = true; errEl.textContent = "Подключение...";
-
-      const email = usernameToEmail(username);
-      try {
-        if(isLogin){
-          const data = await apiFetch("/auth/v1/token?grant_type=password", {
-            method: "POST",
-            headers: { "Authorization": "Bearer " + getSbKey() },
-            body: JSON.stringify({ email: email, password: password })
-          });
-          if(!data.access_token) throw new Error("Не удалось получить токен");
-
-          const sess = {
-            mode: "cloud",
-            access_token: data.access_token,
-            refresh_token: data.refresh_token,
-            expires_at: Date.now() + (data.expires_in || 3600) * 1000,
-            user: {
-              id: data.user.id,
-              username: username,
-              email: data.user.email,
-              user_metadata: data.user.user_metadata || {}
-            }
-          };
-          lsSet(LS.session, sess);
-          state.session = sess;
-          state.user = sess.user;
-          state.user.mode = "cloud";
-          loadLocalForUser(state.user);
-          state.view = "home";
-          render();
-          await loadCloudData();
-          render();
-        } else {
-          const data = await apiFetch("/auth/v1/signup", {
-            method: "POST",
-            headers: { "Authorization": "Bearer " + getSbKey() },
-            body: JSON.stringify({ email: email, password: password, data: { username: username } })
-          });
-          const token = data.access_token || (data.session && data.session.access_token);
-          const userObj = data.user || (data.session && data.session.user);
-          if(!token || !userObj){
-            errEl.textContent = "Аккаунт создан, но требуется подтверждение email. Отключите Confirm email в Supabase → Authentication → Providers → Email.";
-            return;
-          }
-          const sess = {
-            mode: "cloud",
-            access_token: token,
-            refresh_token: data.refresh_token || (data.session && data.session.refresh_token),
-            expires_at: Date.now() + (data.expires_in || (data.session && data.session.expires_in) || 3600) * 1000,
-            user: {
-              id: userObj.id,
-              username: username,
-              email: userObj.email,
-              user_metadata: userObj.user_metadata || {}
-            }
-          };
-          lsSet(LS.session, sess);
-          state.session = sess;
-          state.user = sess.user;
-          state.user.mode = "cloud";
-          state.history = [];
-          state.current = null;
-          state.view = "home";
-          render();
-          await saveCloudData(true);
-          toast("Облачный аккаунт создан");
-        }
-      } catch(e){
-        let msg = e.message || String(e);
-        if(/invalid login credentials/i.test(msg)) msg = "Неверное имя или пароль";
-        else if(/already registered/i.test(msg)) msg = "Такое имя уже занято. Войдите или выберите другое.";
-        errEl.textContent = msg;
-      } finally {
-        btnCloud.disabled = false; btnLocal.disabled = false;
+async function api(path, opts){
+  opts = opts || {};
+  var ctrl = new AbortController();
+  var tm = setTimeout(function(){ ctrl.abort(); }, 15000);
+  try {
+    var headers = Object.assign({
+      "apikey": SB_KEY,
+      "Authorization": "Bearer " + SB_KEY,
+      "Content-Type": "application/json"
+    }, opts.headers || {});
+    var res = await fetch(SB_URL + path, Object.assign({}, opts, { headers: headers, signal: ctrl.signal }));
+    var txt = await res.text();
+    var data = null;
+    try { data = txt ? JSON.parse(txt) : null; } catch(e){ data = txt; }
+    if(!res.ok){
+      var msg = "HTTP " + res.status;
+      if(data && typeof data === "object"){
+        msg = data.msg || data.message || data.error_description || data.error || msg;
       }
+      throw new Error(msg);
     }
-
-    async function doLocal(){
-      const username = nameEl.value.trim();
-      const password = passEl.value;
-      if(username.length < 2){ errEl.textContent = "Имя слишком короткое"; return; }
-      if(password.length < 4){ errEl.textContent = "Пароль минимум 4 символа"; return; }
-
-      const users = getLocalUsers();
-      const key = username.toLowerCase();
-      const passHash = await sha256Hex(username.toLowerCase() + "::" + password);
-
-      if(isLogin){
-        const rec = users[key];
-        if(!rec){ errEl.textContent = "Локальный профиль не найден. Нажмите «Создать локальный профиль»."; return; }
-        if(rec.passHash !== passHash){ errEl.textContent = "Неверный пароль"; return; }
-        const sess = {
-          mode: "local",
-          user: { id: "local_" + key, username: rec.username }
-        };
-        lsSet(LS.session, sess);
-        state.session = sess;
-        state.user = sess.user;
-        state.user.mode = "local";
-        loadLocalForUser(state.user);
-        state.view = "home";
-        render();
-        toast("Вход локально");
-      } else {
-        if(users[key]){ errEl.textContent = "Локальный профиль с таким именем уже есть. Войдите."; return; }
-        users[key] = { username: username, passHash: passHash, workouts: [], current: null };
-        setLocalUsers(users);
-        const sess = {
-          mode: "local",
-          user: { id: "local_" + key, username: username }
-        };
-        lsSet(LS.session, sess);
-        state.session = sess;
-        state.user = sess.user;
-        state.user.mode = "local";
-        state.history = [];
-        state.current = null;
-        state.view = "home";
-        render();
-        toast("Локальный профиль создан");
-      }
-    }
-
-    btnCloud.onclick = doCloud;
-    btnLocal.onclick = doLocal;
-    passEl.onkeydown = e => { if(e.key === "Enter") doCloud(); };
-    nameEl.onkeydown = e => { if(e.key === "Enter") passEl.focus(); };
+    return data;
+  } catch(e){
+    if(e && e.name === "AbortError") throw new Error("Таймаут сети");
+    throw e;
+  } finally {
+    clearTimeout(tm);
   }
+}
 
-  function logout(){
-    lsDel(LS.session);
-    state.session = null;
-    state.user = null;
-    state.history = [];
-    state.current = null;
-    state.view = "auth";
-    state.authMode = "login";
-    render();
-  }
+var state = {
+  view: "auth",
+  userData: null,
+  current: null,
+  allUsers: [],
+  viewUser: null,
+  viewUserData: null,
+  editingProgram: null,
+  cloudStatus: "local",
+  cloudError: ""
+};
 
-  /* ================== HOME ================== */
-  function renderHome(){
-    const mine = sortByDateDesc(state.history);
-    const last = mine[0];
-    const totalVol = mine.reduce((a,w) => a + workoutVolume(w), 0);
-    const initial = (state.user?.username || "?").trim().charAt(0).toUpperCase();
+function draftKey(name){ return K.draft + name; }
+function cacheKey(name){ return K.cache + name; }
 
-    let continueHtml = "";
-    if(state.current){
-      continueHtml = `
-        <div class="continue-banner">
-          <div style="font-size:26px">⏳</div>
-          <div class="continue-info">
-            <b>Незавершённая: День ${state.current.day}</b>
-            <span>${fmtDate(state.current.date)}</span>
-          </div>
-          <button class="btn-small" data-nav="continue">Продолжить</button>
-        </div>`;
-    }
+function saveLocal(){
+  if(!state.userData) return;
+  lsSet(cacheKey(state.userData.username), state.userData);
+  if(state.current) lsSet(draftKey(state.userData.username), state.current);
+  else lsDel(draftKey(state.userData.username));
+  lsSet(K.user, state.userData.username);
+}
 
-    const dayCard = key => {
-      const t = DAY_TITLES[key];
-      return `
-        <button class="day-card ${key.toLowerCase()}" data-start-day="${key}">
-          <div class="day-badge"><span>ДЕНЬ</span><b>${key}</b></div>
-          <div class="day-info">
-            <div class="d-title">${t.title}</div>
-            <div class="d-sub">${TEMPLATES[key].length} упражнений · ${t.short}</div>
-          </div>
-          <div class="day-arrow">›</div>
-        </button>`;
+async function cloudSave(now){
+  if(!state.userData) return;
+  saveLocal();
+  if(state.cloudStatus === "saving" && !now) return;
+  state.cloudStatus = "saving";
+  state.cloudError = "";
+  try {
+    var payload = {
+      username: state.userData.username,
+      workouts: state.userData.workouts,
+      programs: state.userData.programs,
+      active_program_id: state.userData.activeProgramId,
+      updated_at: new Date().toISOString()
     };
-
-    app.innerHTML = `
-      <div class="topbar">
-        <div class="brand">
-          <div class="brand-logo">🏋️</div>
-          <div class="brand-text">
-            <b>GymLog</b>
-            <span>${cloudText()}</span>
-          </div>
-        </div>
-        <button class="profile-pill" data-nav="profile">
-          <span class="avatar">${esc(initial)}</span>
-          <span class="pname">${esc(state.user.username)}</span>
-        </button>
-      </div>
-
-      ${continueHtml}
-
-      <div class="stats-row">
-        <div class="stat-box"><div class="stat-val">${mine.length}</div><div class="stat-lbl">Тренировок</div></div>
-        <div class="stat-box"><div class="stat-val">${last ? fmtShort(last.date) : "—"}</div><div class="stat-lbl">Последняя</div></div>
-        <div class="stat-box"><div class="stat-val">${totalVol ? fmtVolume(totalVol) : "0"}</div><div class="stat-lbl">Объём</div></div>
-      </div>
-
-      <div class="section-title">Новая тренировка</div>
-      ${dayCard("A")}
-      ${dayCard("B")}
-      ${dayCard("C")}
-
-      <div class="quick-nav">
-        <button class="quick-btn" data-nav="history">📊 История</button>
-        <button class="quick-btn" data-nav="stats">📈 Статистика</button>
-        <button class="quick-btn" data-nav="export">📤 Экспорт</button>
-      </div>
-    `;
+    await api("/rest/v1/gym_users?on_conflict=username", {
+      method: "POST",
+      headers: { "Prefer": "resolution=merge-duplicates,return=minimal" },
+      body: JSON.stringify(payload)
+    });
+    state.cloudStatus = "saved";
+  } catch(e){
+    state.cloudStatus = "offline";
+    state.cloudError = e.message || String(e);
   }
+}
 
-  /* ================== WORKOUT ================== */
-  function lastPerformance(exName){
-    const list = sortByDateDesc(state.history);
-    for(const w of list){
-      const ex = (w.exercises || []).find(e => e.name === exName);
-      if(ex && ex.sets && ex.sets.length){
-        const valid = ex.sets.filter(s => s.weight || s.reps);
-        if(!valid.length) continue;
-        return valid.reduce((a,b) =>
-          (num(b.weight) * 1000 + intVal(b.reps)) > (num(a.weight) * 1000 + intVal(a.reps)) ? b : a
-        );
-      }
-    }
+var saveTimer = null;
+function scheduleSave(){
+  if(!state.userData) return;
+  saveLocal();
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(function(){ cloudSave(false); }, 1000);
+}
+
+async function loadUser(name){
+  try {
+    var data = await api("/rest/v1/gym_users?username=eq." + encodeURIComponent(name) + "&select=*");
+    if(Array.isArray(data) && data.length) return normalizeUserData(data[0]);
+    return null;
+  } catch(e){
     return null;
   }
+}
 
-  function renderWorkout(){
-    const w = state.current;
-    if(!w){ state.view = "home"; render(); return; }
-
-    let exHtml = "";
-    w.exercises.forEach((ex, ei) => {
-      const prev = lastPerformance(ex.name);
-      let hintHtml = "";
-      if(prev && (prev.weight || prev.reps)){
-        const em = prev.feel ? (FEELS.find(f => f.v === prev.feel)?.e || "") : "";
-        hintHtml = `<div class="ex-hint">Прошлый раз: ${prev.weight ? esc(prev.weight) + " кг" : "—"} × ${esc(prev.reps) || "—"} ${em}</div>`;
-      }
-
-      const setsHtml = ex.sets.map((s, si) => `
-        <div class="set-row">
-          <div class="set-idx">${si+1}</div>
-          <input class="set-inp" type="text" inputmode="decimal" placeholder="кг"
-                 value="${esc(s.weight)}" data-ex="${ei}" data-set="${si}" data-field="weight" onfocus="this.select()">
-          <input class="set-inp" type="text" inputmode="numeric" placeholder="повт"
-                 value="${esc(s.reps)}" data-ex="${ei}" data-set="${si}" data-field="reps" onfocus="this.select()">
-          <div class="feels-row">
-            ${FEELS.map(f => `<button class="feel-btn ${s.feel === f.v ? "active " + f.v : ""}" data-ex="${ei}" data-set="${si}" data-feel="${f.v}">${f.e}</button>`).join("")}
-          </div>
-        </div>
-      `).join("");
-
-      exHtml += `
-        <div class="exercise-card">
-          <div class="ex-head">
-            <div class="ex-num">${ei+1}</div>
-            <div class="ex-title-wrap">
-              <div class="ex-title">${esc(ex.name)}</div>
-              ${hintHtml}
-            </div>
-          </div>
-          <div class="set-header"><span>#</span><span>Вес, кг</span><span>Повт.</span><span>Самочувствие</span></div>
-          ${setsHtml}
-          <div class="set-actions">
-            <button class="btn-add-set" data-add-set="${ei}">+ Добавить подход</button>
-            ${ex.sets.length > 1 ? `<button class="btn-del-set" data-del-set="${ei}">−</button>` : ""}
-          </div>
-        </div>`;
-    });
-
-    app.innerHTML = `
-      <div class="topbar">
-        <button class="icon-btn" data-nav="home">←</button>
-        <div class="title" id="wTitle">День ${w.day} · ${fmtDate(w.date)}</div>
-        <button class="icon-btn" data-action="finish" style="background:rgba(16,185,129,.2);border-color:rgba(16,185,129,.4)">✓</button>
-      </div>
-
-      <div class="date-bar">
-        <span>Дата:</span>
-        <input type="date" value="${w.date}" id="wDate">
-      </div>
-
-      ${exHtml}
-
-      <div class="card" style="padding:13px">
-        <div style="font-weight:700;font-size:14px;margin-bottom:8px">Заметка</div>
-        <textarea class="note-area" id="wNote" placeholder="Сон, питание, самочувствие...">${esc(w.note || "")}</textarea>
-      </div>
-
-      <button class="finish-btn" data-action="finish">Завершить тренировку</button>
-    `;
-
-    document.getElementById("wDate").onchange = function(){
-      w.date = this.value || todayISO();
-      saveLocal();
-      const t = document.getElementById("wTitle");
-      if(t) t.textContent = `День ${w.day} · ${fmtDate(w.date)}`;
-    };
-    document.getElementById("wNote").oninput = function(){
-      w.note = this.value;
-      saveLocal();
-    };
-  }
-
-  async function finishWorkout(){
-    const w = state.current;
-    if(!w) return;
-    w.exercises.forEach(ex => {
-      ex.sets = ex.sets.filter(s => String(s.weight).trim() !== "" || String(s.reps).trim() !== "");
-    });
-    w.exercises = w.exercises.filter(ex => ex.sets.length > 0);
-    if(!w.exercises.length){
-      if(confirm("Пустая тренировка. Удалить черновик?")){
-        state.current = null; saveLocal(); state.view = "home"; render();
-      }
-      return;
-    }
-    state.history.push(w);
-    state.history = sortByDateDesc(state.history);
-    state.current = null;
-    state.view = "history";
-    render();
-    toast("Тренировка сохранена 💪");
-    await saveCloudData(true);
-  }
-
-  /* ================== HISTORY ================== */
-  function renderHistory(){
-    const list = sortByDateDesc(state.history);
-    let itemsHtml = "";
-    if(!list.length){
-      itemsHtml = `<div class="empty-box">Пока нет тренировок.<br>Начни первую с главного экрана 💪</div>`;
+async function loginOrRegister(name){
+  state.cloudError = "";
+  state.cloudStatus = "loading";
+  var remote = await loadUser(name);
+  if(remote){
+    state.userData = remote;
+    state.cloudStatus = "saved";
+  } else {
+    var cached = lsGet(cacheKey(name), null);
+    if(cached && cached.username === name){
+      state.userData = normalizeUserData(cached);
+      state.cloudStatus = "offline";
     } else {
-      list.forEach(w => {
-        const sets = (w.exercises || []).reduce((a,ex) => a + (ex.sets?.length || 0), 0);
-        const vol = workoutVolume(w);
-        const setsHtml = (w.exercises || []).map(ex => {
-          const lines = (ex.sets || []).map((s,i) => {
-            const em = s.feel ? (FEELS.find(f => f.v === s.feel)?.e || "") : "";
-            return `${i+1}. ${s.weight ? esc(s.weight) + " кг" : "—"} × ${esc(s.reps) || "—"} ${em}`;
-          }).join("<br>");
-          return `<div class="h-ex"><b>${esc(ex.name)}</b><div class="h-set-line">${lines}</div></div>`;
-        }).join("");
-
-        itemsHtml += `
-          <details class="h-item">
-            <summary>
-              <div class="h-top">
-                <div class="h-day-badge ${w.day.toLowerCase()}">${w.day}</div>
-                <div class="h-main">
-                  <div class="h-title">${DAY_TITLES[w.day]?.title || "Тренировка"} · ${fmtDate(w.date)}</div>
-                  <div class="h-meta">${sets} подх. · ${fmtVolume(vol)}</div>
-                </div>
-              </div>
-            </summary>
-            <div class="h-body">
-              <div class="h-date-row">Дата: <input type="date" value="${w.date}" data-edit-date="${w.id}"></div>
-              ${w.note ? `<div class="h-note">📝 ${esc(w.note)}</div>` : ""}
-              ${setsHtml}
-              <button class="h-del" data-del-workout="${w.id}">Удалить тренировку</button>
-            </div>
-          </details>`;
-      });
-    }
-
-    app.innerHTML = `
-      <div class="topbar">
-        <button class="icon-btn" data-nav="home">←</button>
-        <div class="title">История</div>
-        <button class="icon-btn" data-nav="export">↗</button>
-      </div>
-      ${itemsHtml}
-    `;
-  }
-
-  /* ================== STATS ================== */
-  function weekStartDate(s){
-    const d = new Date(s + "T00:00:00");
-    const day = d.getDay() || 7;
-    d.setDate(d.getDate() - (day - 1));
-    return d;
-  }
-  function weekKeyOf(s){
-    const d = weekStartDate(s), p = n => String(n).padStart(2, "0");
-    return d.getFullYear() + "-" + p(d.getMonth()+1) + "-" + p(d.getDate());
-  }
-  function weekStreak(list){
-    if(!list.length) return 0;
-    const weeks = new Set(list.map(x => weekKeyOf(x.date)));
-    let d = weekStartDate(todayISO());
-    let count = 0;
-    const keyOf = dt => {
-      const p = n => String(n).padStart(2, "0");
-      return dt.getFullYear() + "-" + p(dt.getMonth()+1) + "-" + p(dt.getDate());
-    };
-    if(!weeks.has(keyOf(d))) d.setDate(d.getDate() - 7);
-    while(weeks.has(keyOf(d))){ count++; d.setDate(d.getDate() - 7); }
-    return count;
-  }
-
-  function buildLineChart(data, opts){
-    opts = opts || {};
-    const width = opts.width || 340, height = opts.height || 180, color = opts.color || "#3b82f6";
-    if(!data.length) return `<div style="padding:36px 10px;text-align:center;color:var(--muted);font-size:13px">Нет данных</div>`;
-    const pad = { l: 44, r: 12, t: 14, b: 28 };
-    const w = width - pad.l - pad.r, h = height - pad.t - pad.b;
-    const ys = data.map(d => d.y);
-    const maxY = Math.max(...ys, 1), minY = Math.min(...ys, 0), range = (maxY - minY) || 1;
-    const xStep = data.length > 1 ? w / (data.length - 1) : 0;
-    const pts = data.map((d,i) => ({ cx: pad.l + i * xStep, cy: pad.t + h - ((d.y - minY) / range) * h, label: d.label }));
-    const path = pts.map((p,i) => `${i === 0 ? "M" : "L"} ${p.cx.toFixed(1)} ${p.cy.toFixed(1)}`).join(" ");
-    const area = path + ` L ${pts[pts.length-1].cx.toFixed(1)} ${pad.t + h} L ${pts[0].cx.toFixed(1)} ${pad.t + h} Z`;
-    const grid = [0, .5, 1].map(f => {
-      const y = pad.t + h - f * h, val = minY + f * range;
-      return `<line x1="${pad.l}" y1="${y}" x2="${width - pad.r}" y2="${y}" stroke="rgba(255,255,255,.07)" stroke-width="1"/>
-        <text x="${pad.l - 6}" y="${y + 4}" text-anchor="end" fill="#8b9bb4" font-size="10">${Math.round(val)}</text>`;
-    }).join("");
-    const skip = Math.max(1, Math.ceil(data.length / 5));
-    const xl = pts.map((p,i) => {
-      if(i % skip !== 0 && i !== pts.length - 1) return "";
-      return `<text x="${p.cx.toFixed(1)}" y="${height - 8}" text-anchor="middle" fill="#8b9bb4" font-size="10">${esc(p.label || "")}</text>`;
-    }).join("");
-    const dots = pts.map(p => `<circle cx="${p.cx.toFixed(1)}" cy="${p.cy.toFixed(1)}" r="3.8" fill="${color}" stroke="#141c2b" stroke-width="2"/>`).join("");
-    return `<svg viewBox="0 0 ${width} ${height}" style="width:100%;height:auto;display:block">
-      <defs><linearGradient id="lg-${color.replace('#','')}" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="${color}" stop-opacity="0.35"/>
-        <stop offset="100%" stop-color="${color}" stop-opacity="0"/>
-      </linearGradient></defs>
-      ${grid}
-      <path d="${area}" fill="url(#lg-${color.replace('#','')})"/>
-      <path d="${path}" fill="none" stroke="${color}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-      ${dots}${xl}
-    </svg>`;
-  }
-
-  function buildBarChart(data, opts){
-    opts = opts || {};
-    const width = opts.width || 340, height = opts.height || 160, color = opts.color || "#10b981";
-    if(!data.length) return `<div style="padding:30px 10px;text-align:center;color:var(--muted);font-size:13px">Нет данных</div>`;
-    const pad = { l: 40, r: 10, t: 12, b: 26 };
-    const w = width - pad.l - pad.r, h = height - pad.t - pad.b;
-    const maxY = Math.max(...data.map(d => d.y), 1);
-    const slotW = w / data.length, barW = slotW * 0.66, gap = slotW * 0.34;
-    const bars = data.map((d,i) => {
-      const bh = (d.y / maxY) * h, x = pad.l + i * slotW + gap / 2, y = pad.t + h - bh;
-      return `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${bh.toFixed(1)}" rx="3" fill="${color}" opacity="0.85"/>
-        <text x="${(x + barW / 2).toFixed(1)}" y="${height - 8}" text-anchor="middle" fill="#8b9bb4" font-size="9.5">${esc(d.label || "")}</text>`;
-    }).join("");
-    const yl = [0, .5, 1].map(f => {
-      const y = pad.t + h - f * h;
-      return `<text x="${pad.l - 5}" y="${y + 3}" text-anchor="end" fill="#8b9bb4" font-size="9.5">${Math.round(f * maxY)}</text>
-        <line x1="${pad.l}" y1="${y}" x2="${width - pad.r}" y2="${y}" stroke="rgba(255,255,255,.06)" stroke-width="1"/>`;
-    }).join("");
-    return `<svg viewBox="0 0 ${width} ${height}" style="width:100%;height:auto;display:block">${yl}${bars}</svg>`;
-  }
-
-  function exerciseTrend(list, exName, metric){
-    return list.map(w => {
-      const ex = (w.exercises || []).find(e => e.name === exName);
-      if(!ex || !ex.sets || !ex.sets.length) return null;
-      const valid = ex.sets.filter(s => num(s.weight) > 0 || intVal(s.reps) > 0);
-      if(!valid.length) return null;
-      let y;
-      if(metric === "volume") y = valid.reduce((a,s) => a + num(s.weight) * intVal(s.reps), 0);
-      else y = Math.max(...valid.map(s => num(s.weight)));
-      return { y: y, label: fmtShort(w.date), date: w.date };
-    }).filter(Boolean);
-  }
-
-  function renderStats(){
-    const list = [...state.history].sort((a,b) =>
-      String(a.date || "").localeCompare(String(b.date || "")) ||
-      String(a.id || "").localeCompare(String(b.id || ""))
-    );
-    const total = list.length;
-    const totalVol = list.reduce((a,w) => a + workoutVolume(w), 0);
-    const avgVol = total ? Math.round(totalVol / total) : 0;
-    const streak = weekStreak(list);
-
-    const now = new Date(); now.setHours(23,59,59,999);
-    const d28 = new Date(now); d28.setDate(d28.getDate() - 28);
-    const d56 = new Date(now); d56.setDate(d56.getDate() - 56);
-    const last28 = list.filter(w => { const d = new Date(w.date + "T12:00:00"); return d >= d28 && d <= now; });
-    const prev28 = list.filter(w => { const d = new Date(w.date + "T12:00:00"); return d >= d56 && d < d28; });
-    const avgLast = last28.length ? last28.reduce((a,w) => a + workoutVolume(w), 0) / last28.length : 0;
-    const avgPrev = prev28.length ? prev28.reduce((a,w) => a + workoutVolume(w), 0) / prev28.length : 0;
-
-    let trend = `<div class="trend-box"><div class="trend-arrow">📊</div><div class="trend-main"><b>Пока мало данных для тренда</b><div class="trend-sub">Нужны тренировки в двух 4-недельных периодах</div></div></div>`;
-    if(avgPrev > 0 && avgLast > 0){
-      const pct = Math.round((avgLast - avgPrev) / avgPrev * 100);
-      const up = pct >= 0;
-      trend = `<div class="trend-box ${up ? "up" : "down"}"><div class="trend-arrow">${up ? "↗" : "↘"}</div>
-        <div class="trend-main"><b>${up ? "+" : ""}${pct}% объёма на тренировку</b>
-        <div class="trend-sub">Последние 4 нед.: ${fmtVolume(Math.round(avgLast))} · до этого: ${fmtVolume(Math.round(avgPrev))}</div></div></div>`;
-    }
-
-    const volData = list.slice(-12).map(w => ({ y: workoutVolume(w), label: fmtShort(w.date) }));
-    const weekData = [];
-    const wkS = weekStartDate(todayISO());
-    for(let i = 11; i >= 0; i--){
-      const d = new Date(wkS); d.setDate(d.getDate() - i * 7);
-      const key = weekKeyOf(d.toISOString().slice(0,10));
-      const cnt = list.filter(w => weekKeyOf(w.date) === key).length;
-      const p = n => String(n).padStart(2, "0");
-      weekData.push({ y: cnt, label: `${p(d.getDate())}.${p(d.getMonth()+1)}` });
-    }
-
-    const allEx = [...new Set(list.flatMap(w => (w.exercises || []).map(e => e.name)))];
-    if(!state.statsExercise || !allEx.includes(state.statsExercise)) state.statsExercise = allEx[0] || "";
-    const exData = state.statsExercise ? exerciseTrend(list, state.statsExercise, state.statsMetric) : [];
-    let exInsight = "";
-    if(exData.length >= 2){
-      const f = exData[0].y, l = exData[exData.length-1].y, diff = l - f;
-      if(Math.abs(diff) > 0.01){
-        const u = state.statsMetric === "weight" ? " кг" : "";
-        exInsight = `<div class="chart-sub" style="margin-top:6px">${f.toFixed(1)}${u} → ${l.toFixed(1)}${u} (${diff > 0 ? "+" : ""}${diff.toFixed(1)}${u})</div>`;
-      }
-    }
-
-    const cntA = list.filter(w => w.day === "A").length;
-    const cntB = list.filter(w => w.day === "B").length;
-    const cntC = list.filter(w => w.day === "C").length;
-
-    app.innerHTML = `
-      <div class="topbar">
-        <button class="icon-btn" data-nav="home">←</button>
-        <div class="title">Статистика</div>
-        <div style="width:42px"></div>
-      </div>
-
-      <div class="stats-summary">
-        <div class="sum-card"><div class="val">${total}</div><div class="lbl">Тренировок</div></div>
-        <div class="sum-card"><div class="val">${fmtVolume(totalVol)}</div><div class="lbl">Общий объём</div></div>
-        <div class="sum-card"><div class="val">${avgVol ? fmtVolume(avgVol) : "—"}</div><div class="lbl">Средний объём</div></div>
-        <div class="sum-card"><div class="val">${streak} нед</div><div class="lbl">Streak подряд</div></div>
-      </div>
-
-      ${trend}
-
-      <div class="chart-card">
-        <div class="chart-title">Объём по тренировкам <span class="chart-sub">последние ${volData.length}</span></div>
-        ${buildBarChart(volData, { color: "#10b981" })}
-      </div>
-
-      <div class="chart-card">
-        <div class="chart-title">Прогресс упражнения</div>
-        ${allEx.length ? `
-          <div class="chart-controls">
-            <select class="select-mini" id="statsExSel" style="flex:1;min-width:150px">
-              ${allEx.map(e => `<option value="${esc(e)}" ${e === state.statsExercise ? "selected" : ""}>${esc(e)}</option>`).join("")}
-            </select>
-            <div class="seg">
-              <button class="${state.statsMetric === "weight" ? "active" : ""}" data-stats-metric="weight">Макс вес</button>
-              <button class="${state.statsMetric === "volume" ? "active" : ""}" data-stats-metric="volume">Объём</button>
-            </div>
-          </div>
-          ${buildLineChart(exData, { color: "#3b82f6" })}
-          ${exInsight}
-        ` : `<div class="empty-box">Нет упражнений</div>`}
-      </div>
-
-      <div class="chart-card">
-        <div class="chart-title">Активность по неделям <span class="chart-sub">последние 12</span></div>
-        ${buildBarChart(weekData, { color: "#8b5cf6" })}
-      </div>
-
-      <div class="chart-card">
-        <div class="chart-title">Распределение по дням</div>
-        <div class="dist-row">
-          <div class="dist-item"><div class="num">${cntA}</div><div class="day">День A</div></div>
-          <div class="dist-item"><div class="num">${cntB}</div><div class="day">День B</div></div>
-          <div class="dist-item"><div class="num">${cntC}</div><div class="day">День C</div></div>
-        </div>
-      </div>
-    `;
-
-    const s = document.getElementById("statsExSel");
-    if(s) s.onchange = function(){ state.statsExercise = this.value; renderStats(); };
-  }
-
-  /* ================== PROFILE ================== */
-  function renderProfile(){
-    const modeText = state.user.mode === "cloud" ? "Облако" : "Локально (это устройство)";
-    const st = state.cloudError
-      ? `<div class="status-line err">${esc(state.cloudError)}</div>`
-      : `<div class="status-line ${state.user.mode === "cloud" ? "ok" : ""}">${esc(cloudText())}</div>`;
-
-    let cloudConvert = "";
-    if(state.user.mode === "local"){
-      cloudConvert = `
-        <button class="btn-outline" data-action="convert-cloud" style="color:#93c5fd">
-          ☁️ Перенести этот профиль в облако
-        </button>`;
-    }
-
-    app.innerHTML = `
-      <div class="topbar">
-        <button class="icon-btn" data-nav="home">←</button>
-        <div class="title">Профиль и настройки</div>
-        <div style="width:42px"></div>
-      </div>
-
-      <div class="card">
-        <div style="font-size:13px;color:var(--muted);margin-bottom:8px">Аккаунт</div>
-        <div style="font-size:19px;font-weight:800">
-          👤 ${esc(state.user.username)}
-          <span class="mode-badge">${modeText}</span>
-        </div>
-        ${st}
-      </div>
-
-      ${cloudConvert}
-
-      <button class="btn-outline" data-action="sync">🔄 Синхронизировать сейчас</button>
-      <button class="btn-outline" data-action="toggle-sb" style="color:#93c5fd">
-        ⚙️ Настройки Supabase (URL и ключ)
-      </button>
-      <button class="btn-outline" data-action="logout" style="color:#fca5a5">🚪 Выйти</button>
-
-      ${state.showSbSettings ? `
-        <div class="section-title">Настройки Supabase</div>
-        <div class="card">
-          <div class="hint" style="margin-top:0">
-            Скопируйте <b>Project URL</b> и <b>Publishable key</b> (или Legacy anon key) из Supabase → Project Settings → API Keys.
-          </div>
-          <div class="field-lbl" style="font-size:12px;color:var(--muted);margin-top:10px;margin-bottom:4px">Project URL</div>
-          <input id="sbUrlInp" class="input-sm" type="text" value="${esc(getSbUrl())}" placeholder="https://xxxx.supabase.co">
-
-          <div class="field-lbl" style="font-size:12px;color:var(--muted);margin-top:10px;margin-bottom:4px">API Key (Publishable / anon)</div>
-          <input id="sbKeyInp" class="input-sm" type="text" value="${esc(getSbKey())}" placeholder="sb_publishable_... или eyJ...">
-
-          <button id="sbSaveBtn" class="btn-primary" style="margin-top:6px">Сохранить ключи</button>
-
-          <div class="hint" style="margin-top:12px">
-            Если Supabase пишет <code>relation "user_gym_data" does not exist</code>, выполните SQL в Supabase → SQL Editor:
-          </div>
-          <textarea class="export-box" style="min-height:150px;margin-top:6px" readonly>create table if not exists public.user_gym_data (
-  user_id uuid primary key references auth.users(id) on delete cascade,
-  username text not null,
-  workouts jsonb not null default '[]'::jsonb,
-  updated_at timestamptz default now()
-);
-
-alter table public.user_gym_data enable row level security;
-
-drop policy if exists "Users manage own data" on public.user_gym_data;
-
-create policy "Users manage own data"
-  on public.user_gym_data
-  for all
-  to authenticated
-  using (auth.uid() = user_id)
-  with check (auth.uid() = user_id);
-
-create or replace function public.delete_my_account()
-returns void
-language plpgsql
-security definer
-set search_path = ''
-as $$
-begin
-  if auth.uid() is null then
-    raise exception 'Not authenticated';
-  end if;
-  delete from auth.users where id = auth.uid();
-end;
-$$;
-
-revoke all on function public.delete_my_account() from public;
-grant execute on function public.delete_my_account() to authenticated;</textarea>
-
-          <div class="hint" style="margin-top:10px">
-            Также выключите <b>Confirm email</b> в Supabase → Authentication → Providers → Email, иначе регистрация не даст сразу войти.
-          </div>
-        </div>
-      ` : ""}
-
-      <div class="section-title" style="color:#fca5a5">Опасная зона</div>
-      <div class="card" style="border-color:rgba(239,68,68,.35)">
-        <div class="hint" style="margin-top:0">
-          Очистка тренировок удаляет только ваши записи. Удаление аккаунта удаляет вашу учётную запись и все ваши данные безвозвратно. Действия затрагивают только ваш аккаунт.
-        </div>
-        <button id="wipeBtn" class="btn-danger">🗑 Очистить мои тренировки</button>
-        <button id="deleteAccountBtn" class="btn-danger" style="background:rgba(239,68,68,.28)">❌ Удалить мой аккаунт и все данные</button>
-      </div>
-    `;
-
-    const sbSave = document.getElementById("sbSaveBtn");
-    if(sbSave){
-      sbSave.onclick = function(){
-        const u = document.getElementById("sbUrlInp").value.trim().replace(/\/+$/, "").replace(/\/rest\/v1$/, "");
-        const k = document.getElementById("sbKeyInp").value.trim();
-        lsSet(LS.sbUrl, u);
-        lsSet(LS.sbKey, k);
-        state.cloudError = "";
-        toast("Ключи сохранены");
-        renderProfile();
+      state.userData = {
+        username: name,
+        workouts: [],
+        programs: [],
+        activeProgramId: STANDARD_ID
       };
-    }
-
-    document.getElementById("wipeBtn").onclick = async function(){
-      if(!confirm("Очистить все ВАШИ тренировки? Аккаунт останется.")) return;
-      if(!confirm("Точно? Отменить нельзя.")) return;
-      state.history = []; state.current = null;
-      saveLocal();
-      await saveCloudData(true);
-      toast("Ваши тренировки очищены");
-      state.view = "home";
-      render();
-    };
-
-    document.getElementById("deleteAccountBtn").onclick = async function(){
-      if(!confirm("Удалить ВАШ аккаунт и ВСЕ ваши тренировки безвозвратно?")) return;
-      const word = prompt("Для подтверждения введите слово УДАЛИТЬ (заглавными):");
-      if(!word || word.trim().toUpperCase() !== "УДАЛИТЬ"){ toast("Отменено"); return; }
-
+      state.cloudStatus = "local";
       try {
-        if(state.user.mode === "cloud"){
-          const token = await ensureCloudToken();
-          await apiFetch("/rest/v1/rpc/delete_my_account", {
-            method: "POST",
-            headers: { "Authorization": "Bearer " + token },
-            body: "{}"
-          });
-        }
-        clearUserLocalCache(state.user);
-        lsDel(LS.session);
-        state.session = null;
-        state.user = null;
-        state.history = [];
-        state.current = null;
-        state.view = "auth";
-        state.authMode = "login";
-        toast("Аккаунт и данные удалены");
-        render();
-      } catch(e){
-        toast("Ошибка удаления: " + (e.message || e));
-      }
-    };
+        await cloudSave(true);
+        state.cloudStatus = "saved";
+      } catch(e){}
+    }
   }
+  state.current = lsGet(draftKey(name), null);
+  state.view = "home";
+  render();
+  loadAllUsers();
+}
 
-  /* ================== EXPORT / IMPORT ================== */
-  function renderExport(){
-    app.innerHTML = `
-      <div class="topbar">
-        <button class="icon-btn" data-nav="home">←</button>
-        <div class="title">Экспорт / Импорт</div>
-        <div style="width:42px"></div>
-      </div>
-
-      <div class="card">
-        <div style="font-weight:700;margin-bottom:6px">Выгрузить JSON</div>
-        <button class="btn-outline" id="btnGenExport">📋 Показать и скопировать JSON</button>
-      </div>
-
-      <div class="card">
-        <div style="font-weight:700;margin-bottom:6px">Импорт JSON</div>
-        <p style="color:var(--muted);font-size:13.5px;margin:0 0 10px">Импортированные тренировки добавятся в текущий аккаунт.</p>
-        <textarea id="exportBox" class="export-box" placeholder="Вставь JSON сюда..."></textarea>
-        <button class="btn-outline" id="btnImport">📥 Импортировать</button>
-      </div>
-    `;
-
-    document.getElementById("btnGenExport").onclick = function(){
-      const t = JSON.stringify({ user: state.user.username, workouts: state.history }, null, 2);
-      const b = document.getElementById("exportBox"); b.value = t; b.select();
-      if(navigator.clipboard && navigator.clipboard.writeText){
-        navigator.clipboard.writeText(t).then(() => toast("JSON скопирован")).catch(() => toast("JSON готов"));
-      } else toast("JSON готов");
-    };
-
-    document.getElementById("btnImport").onclick = async function(){
-      const raw = document.getElementById("exportBox").value.trim();
-      if(!raw){ toast("Вставь JSON"); return; }
-      try {
-        const parsed = JSON.parse(raw);
-        const inc = Array.isArray(parsed) ? parsed : (parsed.workouts || []);
-        if(!Array.isArray(inc)) throw new Error("Не найден массив тренировок");
-        const ids = new Set(state.history.map(w => w.id));
-        let added = 0;
-        inc.forEach(w => {
-          if(w && !ids.has(w.id)){ state.history.push(w); ids.add(w.id); added++; }
-        });
-        state.history = sortByDateDesc(state.history);
-        saveLocal();
-        await saveCloudData(true);
-        state.view = "history";
-        render();
-        toast("Импортировано: " + added);
-      } catch(e){ toast("Ошибка JSON: " + e.message); }
-    };
-  }
-
-  /* ================== EVENTS ================== */
-  app.addEventListener("click", async function(e){
-    const am = e.target.closest("[data-auth-mode]");
-    if(am){ state.authMode = am.dataset.authMode; renderAuth(); return; }
-
-    const sd = e.target.closest("[data-start-day]");
-    if(sd){
-      if(state.current && !confirm("Есть незавершённая. Начать новую?")) return;
-      state.current = newWorkout(sd.dataset.startDay);
-      saveLocal();
-      state.view = "workout";
-      render();
-      return;
-    }
-
-    const nav = e.target.closest("[data-nav]");
-    if(nav){
-      const d = nav.dataset.nav;
-      if(d === "continue"){ state.view = "workout"; render(); }
-      else if(d === "profile"){ state.view = "profile"; render(); }
-      else if(d === "home"){ state.view = "home"; render(); }
-      else if(d === "history"){ state.view = "history"; render(); }
-      else if(d === "stats"){ state.view = "stats"; render(); }
-      else if(d === "export"){ state.view = "export"; render(); }
-      return;
-    }
-
-    const sm = e.target.closest("[data-stats-metric]");
-    if(sm){ state.statsMetric = sm.dataset.statsMetric; renderStats(); return; }
-
-    const fb = e.target.closest("[data-feel]");
-    if(fb && state.current){
-      const ex = +fb.dataset.ex, set = +fb.dataset.set, feel = fb.dataset.feel;
-      const s = state.current.exercises[ex].sets[set];
-      s.feel = (s.feel === feel) ? null : feel;
-      saveLocal();
-      const row = fb.closest(".feels-row");
-      row.querySelectorAll(".feel-btn").forEach(b => b.classList.remove("active", "easy", "normal", "hard"));
-      if(s.feel) fb.classList.add("active", s.feel);
-      return;
-    }
-
-    const as = e.target.closest("[data-add-set]");
-    if(as && state.current){
-      const ex = +as.dataset.addSet;
-      const sets = state.current.exercises[ex].sets;
-      const lw = sets.length ? sets[sets.length-1].weight : "";
-      sets.push({ weight: lw, reps: "", feel: null });
-      saveLocal();
-      renderWorkout();
-      return;
-    }
-
-    const ds = e.target.closest("[data-del-set]");
-    if(ds && state.current){
-      const ex = +ds.dataset.delSet;
-      const sets = state.current.exercises[ex].sets;
-      if(sets.length > 1){ sets.pop(); saveLocal(); renderWorkout(); }
-      return;
-    }
-
-    const ab = e.target.closest("[data-action]");
-    if(ab){
-      const act = ab.dataset.action;
-      if(act === "finish") await finishWorkout();
-      else if(act === "logout") logout();
-      else if(act === "toggle-sb"){ state.showSbSettings = !state.showSbSettings; renderProfile(); }
-      else if(act === "sync"){
-        state.cloudError = "";
-        if(state.user.mode === "cloud"){
-          await loadCloudData();
-          await saveCloudData(true);
-          toast("Синхронизировано");
-        } else {
-          toast("Локальный режим: облако не используется");
-        }
-        renderProfile();
-      }
-      else if(act === "convert-cloud"){
-        const password = prompt("Придумайте пароль для облачного аккаунта (минимум 6 символов):");
-        if(!password || password.length < 6){ toast("Пароль минимум 6 символов"); return; }
-        const username = state.user.username;
-        const email = usernameToEmail(username);
-        try {
-          toast("Создаём облачный аккаунт...");
-          const data = await apiFetch("/auth/v1/signup", {
-            method: "POST",
-            headers: { "Authorization": "Bearer " + getSbKey() },
-            body: JSON.stringify({ email: email, password: password, data: { username: username } })
-          });
-          const token = data.access_token || (data.session && data.session.access_token);
-          const userObj = data.user || (data.session && data.session.user);
-          if(!token || !userObj){
-            alert("Аккаунт создан, но нужно подтвердить email. Отключите Confirm email в Supabase и попробуйте снова.");
-            return;
-          }
-          const sess = {
-            mode: "cloud",
-            access_token: token,
-            refresh_token: data.refresh_token || (data.session && data.session.refresh_token),
-            expires_at: Date.now() + (data.expires_in || (data.session && data.session.expires_in) || 3600) * 1000,
-            user: {
-              id: userObj.id,
-              username: username,
-              email: userObj.email,
-              user_metadata: userObj.user_metadata || {}
-            }
-          };
-          lsSet(LS.session, sess);
-          state.session = sess;
-          state.user = sess.user;
-          state.user.mode = "cloud";
-          await saveCloudData(true);
-          toast("Профиль перенесён в облако");
-          renderProfile();
-        } catch(err){
-          toast("Ошибка: " + (err.message || err));
-        }
-      }
-      return;
-    }
-
-    const dw = e.target.closest("[data-del-workout]");
-    if(dw){
-      if(confirm("Удалить тренировку?")){
-        state.history = state.history.filter(w => w.id !== dw.dataset.delWorkout);
-        saveLocal();
-        renderHistory();
-        toast("Удалено");
-        saveCloudData(true);
-      }
-      return;
-    }
-  });
-
-  app.addEventListener("input", function(e){
-    const inp = e.target.closest("input[data-field]");
-    if(inp && state.current){
-      const ex = +inp.dataset.ex, set = +inp.dataset.set, f = inp.dataset.field;
-      state.current.exercises[ex].sets[set][f] = inp.value;
-      saveLocal();
-    }
-  });
-
-  app.addEventListener("change", async function(e){
-    const ed = e.target.closest("[data-edit-date]");
-    if(ed){
-      const w = state.history.find(x => x.id === ed.dataset.editDate);
-      if(w && ed.value){
-        w.date = ed.value;
-        state.history = sortByDateDesc(state.history);
-        saveLocal();
-        renderHistory();
-        toast("Дата изменена");
-        saveCloudData(true);
-      }
-    }
-  });
-
-  /* ================== BOOT ================== */
+async function loadAllUsers(){
   try {
-    render();
-    if(state.user && state.user.mode === "cloud"){
-      loadCloudData().then(() => { if(state.user) render(); });
+    var data = await api("/rest/v1/gym_users?select=username&order=username.asc");
+    if(Array.isArray(data)){
+      state.allUsers = data.map(function(x){ return x.username; }).filter(Boolean);
+      lsSet(K.users, state.allUsers);
     }
-  } catch(err) {
-    if(app){
-      app.innerHTML = `<div style="padding:24px;color:#fca5a5;font-family:sans-serif">
-        <b>Ошибка запуска</b><br><pre style="white-space:pre-wrap">${esc(err && err.message || err)}</pre>
-      </div>`;
+  } catch(e){
+    var cached = lsGet(K.users, []);
+    if(Array.isArray(cached)) state.allUsers = cached;
+  }
+  if(state.view === "home") renderHome();
+}
+
+async function openUser(name){
+  state.view = "user";
+  state.viewUser = name;
+  state.viewUserData = null;
+  render();
+  var remote = await loadUser(name);
+  if(remote) state.viewUserData = remote;
+  render();
+}
+
+function logout(){
+  lsDel(K.user);
+  state.userData = null;
+  state.current = null;
+  state.view = "auth";
+  state.viewUser = null;
+  state.viewUserData = null;
+  render();
+}
+
+function newWorkout(day){
+  var prog = getActiveProgram();
+  var d = prog.days[day];
+  if(!d) return null;
+  return {
+    id: "w" + Date.now() + Math.floor(Math.random()*1000),
+    date: today(),
+    day: day,
+    dayTitle: d.title,
+    dayShort: d.short,
+    programName: prog.name,
+    note: "",
+    exercises: d.exercises.map(function(name){
+      return { name: name, sets: [{weight:"",reps:"",feel:null},{weight:"",reps:"",feel:null},{weight:"",reps:"",feel:null}] };
+    })
+  };
+}
+
+function cloudLabel(){
+  if(!state.userData) return "";
+  if(state.cloudStatus === "loading") return "Загрузка…";
+  if(state.cloudStatus === "saving") return "Сохраняется…";
+  if(state.cloudStatus === "offline") return "Не в сети (локально)";
+  if(state.cloudStatus === "local") return "Локально";
+  return "Сохранено";
+}
+
+function render(){
+  window.scrollTo(0,0);
+  if(!state.userData){ renderAuth(); return; }
+  if(state.view === "home") renderHome();
+  else if(state.view === "workout") renderWorkout();
+  else if(state.view === "history") renderHistory();
+  else if(state.view === "stats") renderStats();
+  else if(state.view === "programs") renderPrograms();
+  else if(state.view === "program-edit") renderProgramEdit();
+  else if(state.view === "profile") renderProfile();
+  else if(state.view === "export") renderExport();
+  else if(state.view === "user") renderUserView();
+  else renderHome();
+}
+
+function renderAuth(){
+  app.innerHTML =
+    '<div class="welcome">' +
+      '<div class="wlogo">🏋️</div>' +
+      '<h1 class="wtitle">GymLog</h1>' +
+      '<p class="wsub">Введите имя — без пароля. Если имени нет, аккаунт создастся автоматически.</p>' +
+      '<input id="authName" class="inp" type="text" placeholder="Имя (например, Антон)" maxlength="24">' +
+      '<button id="authBtn" class="btn">Войти</button>' +
+      '<div id="authErr" class="err"></div>' +
+      '<div class="hint" style="text-align:center;margin-top:12px">Тренировки видны всем, кто знает ссылку. Не вводите чужие имена.</div>' +
+    '</div>';
+  var nameEl = document.getElementById("authName");
+  var errEl = document.getElementById("authErr");
+  var btn = document.getElementById("authBtn");
+  async function submit(){
+    var name = nameEl.value.trim();
+    if(name.length < 2){ errEl.textContent = "Имя слишком короткое"; return; }
+    btn.disabled = true; errEl.textContent = "Входим...";
+    try {
+      await loginOrRegister(name);
+    } catch(e){
+      errEl.textContent = e.message || String(e);
+    } finally { btn.disabled = false; }
+  }
+  btn.onclick = submit;
+  nameEl.onkeydown = function(e){ if(e.key === "Enter") submit(); };
+  setTimeout(function(){ nameEl.focus(); }, 150);
+}
+
+function renderHome(){
+  var u = state.userData;
+  var mine = sortDesc(u.workouts);
+  var last = mine[0];
+  var total = mine.reduce(function(a,w){ return a + vol(w); }, 0);
+  var init = (u.username || "?").charAt(0).toUpperCase();
+  var prog = getActiveProgram();
+
+  var cont = "";
+  if(state.current){
+    cont = '<div class="cont"><div style="font-size:26px">⏳</div>' +
+      '<div class="cont-info"><b>Незавершённая: День ' + state.current.day + '</b><span>' + fdate(state.current.date) + '</span></div>' +
+      '<button class="cont-btn" data-nav="continue">Продолжить</button></div>';
+  }
+
+  var usersHtml = "";
+  var others = state.allUsers.filter(function(x){ return x !== u.username; });
+  if(others.length){
+    usersHtml = '<div class="sec">Другие пользователи</div><div class="users">' + others.map(function(nm){
+      var a = nm.charAt(0).toUpperCase();
+      return '<button class="user-chip" data-openuser="' + esc(nm) + '"><span class="ava">' + esc(a) + '</span><span class="nm">' + esc(nm) + '</span></button>';
+    }).join("") + '</div>';
+  }
+
+  function dayBtn(k){
+    var d = prog.days[k];
+    if(!d) return "";
+    return '<button class="day ' + k.toLowerCase() + '" data-start="' + k + '">' +
+      '<div class="dbadge"><span>ДЕНЬ</span><b>' + k + '</b></div>' +
+      '<div class="dinfo"><div class="dt">' + esc(d.title) + '</div><div class="ds">' + d.exercises.length + ' упр. · ' + esc(d.short||"") + '</div></div>' +
+      '<div style="font-size:20px;opacity:.7">›</div></button>';
+  }
+
+  app.innerHTML =
+    '<div class="topbar"><div class="brand"><div class="logo">🏋️</div>' +
+      '<div class="brand"><b>GymLog</b><span>' + cloudLabel() + '</span></div></div>' +
+      '<button class="pill" data-nav="profile"><span class="avatar">' + esc(init) + '</span><span class="pname">' + esc(u.username) + '</span></button>' +
+    '</div>' + cont +
+    '<div class="stats">' +
+      '<div class="stat"><div class="v">' + mine.length + '</div><div class="l">Тренировок</div></div>' +
+      '<div class="stat"><div class="v">' + (last ? fshort(last.date) : "—") + '</div><div class="l">Последняя</div></div>' +
+      '<div class="stat"><div class="v">' + (total ? fvol(total) : "0") + '</div><div class="l">Объём</div></div>' +
+    '</div>' +
+    usersHtml +
+    '<div class="sec">Программа · ' + esc(prog.name) + '</div>' +
+    dayBtn("A") + dayBtn("B") + dayBtn("C") +
+    '<div class="nav">' +
+      '<button data-nav="history">📊 История</button>' +
+      '<button data-nav="stats">📈 Статистика</button>' +
+      '<button data-nav="programs">🏋️ Программы</button>' +
+      '<button data-nav="export">📤 Экспорт</button>' +
+    '</div>';
+}
+
+function lastPerf(name){
+  var list = sortDesc(state.userData.workouts);
+  for(var i=0;i<list.length;i++){
+    var ex = (list[i].exercises || []).find(function(e){ return e.name === name; });
+    if(ex && ex.sets && ex.sets.length){
+      var valid = ex.sets.filter(function(s){ return s.weight || s.reps; });
+      if(valid.length) return valid[0];
     }
   }
+  return null;
+}
+
+function renderWorkout(){
+  var w = state.current;
+  if(!w){ state.view = "home"; render(); return; }
+  var html = "";
+  w.exercises.forEach(function(ex, ei){
+    var prev = lastPerf(ex.name);
+    var hint = "";
+    if(prev && (prev.weight || prev.reps)){
+      hint = '<div class="exhint">Прошлый раз: ' + (prev.weight ? esc(prev.weight)+" кг" : "—") +
+             ' × ' + (esc(prev.reps) || "—") + '</div>';
+    }
+    var sets = ex.sets.map(function(s, si){
+      return '<div class="setrow">' +
+        '<div class="setidx">' + (si+1) + '</div>' +
+        '<input class="setinp" type="text" inputmode="decimal" placeholder="кг" value="' + esc(s.weight) + '" data-ex="' + ei + '" data-set="' + si + '" data-f="weight">' +
+        '<input class="setinp" type="text" inputmode="numeric" placeholder="повт" value="' + esc(s.reps) + '" data-ex="' + ei + '" data-set="' + si + '" data-f="reps">' +
+        '<div class="feels">' + FEELS.map(function(f){
+          return '<button class="feel ' + (s.feel===f.v?f.v:'') + '" data-ex="' + ei + '" data-set="' + si + '" data-feel="' + f.v + '">' + f.e + '</button>';
+        }).join("") + '</div></div>';
+    }).join("");
+
+    html += '<div class="ex"><div class="exhead"><div class="exnum">' + (ei+1) + '</div>' +
+      '<div><div class="extitle">' + esc(ex.name) + '</div>' + hint + '</div></div>' +
+      '<div class="sethdr"><span>#</span><span>Вес</span><span>Повт</span><span>Самочувствие</span></div>' +
+      sets +
+      '<div class="setact"><button class="addset" data-addset="' + ei + '">+ подход</button>' +
+      (ex.sets.length > 1 ? '<button class="delset" data-delset="' + ei + '">−</button>' : "") +
+      '</div></div>';
+  });
+
+  app.innerHTML =
+    '<div class="topbar"><button class="icon-btn" data-nav="home">←</button>' +
+      '<div class="title" id="wTitle">День ' + w.day + ' · ' + fdate(w.date) + '</div>' +
+      '<button class="icon-btn" data-action="finish" style="background:rgba(16,185,129,.2)">✓</button>' +
+    '</div>' +
+    '<div class="datebar"><span>Дата:</span><input type="date" id="wDate" value="' + w.date + '"></div>' +
+    html +
+    '<div class="card"><div style="font-weight:700;margin-bottom:8px">Заметка</div>' +
+      '<textarea class="note" id="wNote" placeholder="Сон, питание, самочувствие...">' + esc(w.note||"") + '</textarea></div>' +
+    '<button class="finish" data-action="finish">Завершить тренировку</button>';
+
+  document.getElementById("wDate").onchange = function(){
+    w.date = this.value || today();
+    saveLocal();
+    document.getElementById("wTitle").textContent = "День " + w.day + " · " + fdate(w.date);
+  };
+  document.getElementById("wNote").oninput = function(){
+    w.note = this.value; saveLocal();
+  };
+}
+
+async function finishWorkout(){
+  var w = state.current;
+  if(!w) return;
+  w.exercises.forEach(function(ex){
+    ex.sets = ex.sets.filter(function(s){ return String(s.weight).trim() !== "" || String(s.reps).trim() !== ""; });
+  });
+  w.exercises = w.exercises.filter(function(ex){ return ex.sets.length > 0; });
+  if(!w.exercises.length){
+    if(confirm("Пустая тренировка. Удалить?")){
+      state.current = null; saveLocal(); state.view = "home"; render();
+    }
+    return;
+  }
+  state.userData.workouts.push(w);
+  state.userData.workouts = sortDesc(state.userData.workouts);
+  state.current = null;
+  state.view = "history";
+  render();
+  toast("Тренировка сохранена");
+  await cloudSave(true);
+}
+
+function renderHistory(){
+  var list = sortDesc(state.userData.workouts);
+  var html = "";
+  if(!list.length){
+    html = '<div class="empty">Пока нет тренировок</div>';
+  } else {
+    list.forEach(function(w){
+      html += workoutDetailsHtml(w, true, true);
+    });
+  }
+  app.innerHTML = '<div class="topbar"><button class="icon-btn" data-nav="home">←</button><div class="title">История</div>' +
+    '<button class="icon-btn" data-nav="export">↗</button></div>' + html;
+}
+
+function workoutDetailsHtml(w, editable, showUser){
+  var setsCount = (w.exercises||[]).reduce(function(a,ex){ return a + (ex.sets ? ex.sets.length : 0); }, 0);
+  var linesHtml = (w.exercises||[]).map(function(ex){
+    var ls = (ex.sets||[]).map(function(s,i){
+      var em = s.feel ? (FEELS.find(function(f){ return f.v===s.feel; }) || {}).e : "";
+      return (i+1) + ". " + (s.weight ? esc(s.weight)+" кг" : "—") + " × " + (esc(s.reps)||"—") + " " + (em||"");
+    }).join("<br>");
+    return '<div class="hex"><b>' + esc(ex.name) + '</b><div class="hlines">' + ls + '</div></div>';
+  }).join("");
+  var title = w.dayTitle || "Тренировка";
+  return '<details class="hitem"><summary><div class="htop">' +
+    '<div class="hbadge ' + (w.day||"a").toLowerCase() + '">' + esc(w.day||"?") + '</div>' +
+    '<div><div class="htitle">' + esc(title) + ' · ' + fdate(w.date) + '</div>' +
+    '<div class="hmeta">' + setsCount + ' подх. · ' + fvol(vol(w)) + (w.programName ? ' · ' + esc(w.programName) : '') + '</div></div></div></summary>' +
+    '<div class="hbody">' +
+    (editable ? '<div class="hdate">Дата: <input type="date" value="' + w.date + '" data-editdate="' + w.id + '"></div>' : '') +
+    (w.note ? '<div class="hnote">📝 ' + esc(w.note) + '</div>' : "") +
+    linesHtml +
+    (editable ? '<button class="hdel" data-delworkout="' + w.id + '">Удалить тренировку</button>' : '') +
+    '</div></details>';
+}
+
+function renderStats(){
+  var list = state.userData.workouts.slice().sort(function(a,b){ return String(a.date||"").localeCompare(String(b.date||"")); });
+  var total = list.length;
+  var totalV = list.reduce(function(a,w){ return a + vol(w); }, 0);
+  var weeks = {};
+  list.forEach(function(w){ weeks[weekKey(w.date)] = true; });
+  var streak = 0, cur = new Date();
+  while(true){
+    var d = new Date(cur), day = d.getDay() || 7;
+    d.setDate(d.getDate() - (day - 1));
+    var p = function(n){ return String(n).padStart(2,"0"); };
+    var k = d.getFullYear() + "-" + p(d.getMonth()+1) + "-" + p(d.getDate());
+    if(weeks[k]){ streak++; d.setDate(d.getDate() - 7); cur = d; }
+    else break;
+  }
+  app.innerHTML =
+    '<div class="topbar"><button class="icon-btn" data-nav="home">←</button><div class="title">Статистика</div><div style="width:42px"></div></div>' +
+    '<div class="ssum">' +
+      '<div class="sum"><div class="v">' + total + '</div><div class="l">Тренировок</div></div>' +
+      '<div class="sum"><div class="v">' + fvol(totalV) + '</div><div class="l">Объём</div></div>' +
+      '<div class="sum"><div class="v">' + streak + ' нед</div><div class="l">Streak</div></div>' +
+      '<div class="sum"><div class="v">' + (total ? Math.round(totalV/total) + ' кг' : '—') + '</div><div class="l">Средний объём</div></div>' +
+    '</div>' +
+    '<div class="chart"><div class="ctitle">Последние тренировки</div>' +
+      (list.length ? list.slice(-10).map(function(w){
+        return '<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:14px">' +
+          '<span>' + fdate(w.date) + ' · День ' + (w.day||"?") + '</span><b>' + fvol(vol(w)) + '</b></div>';
+      }).join("") : '<div class="empty">Нет данных</div>') +
+    '</div>';
+}
+
+function weekKey(dstr){
+  var d = new Date(dstr + "T00:00:00");
+  var day = d.getDay() || 7;
+  d.setDate(d.getDate() - (day - 1));
+  var p = function(n){ return String(n).padStart(2,"0"); };
+  return d.getFullYear() + "-" + p(d.getMonth()+1) + "-" + p(d.getDate());
+}
+
+function renderPrograms(){
+  var all = allPrograms();
+  var activeId = state.userData.activeProgramId;
+  var html = '<div class="topbar"><button class="icon-btn" data-nav="home">←</button><div class="title">Программы</div><div style="width:42px"></div></div>';
+  html += '<button class="btn" data-action="newprogram" style="margin-bottom:14px">+ Новая программа</button>';
+  all.forEach(function(p){
+    var isStd = p.id === STANDARD_ID;
+    var isActive = p.id === activeId;
+    html += '<div class="prog-card">' +
+      '<div class="prog-head"><div class="prog-name">' + esc(p.name) + (isStd ? ' <span class="badge">стандарт</span>' : '') + '</div>' +
+      (isActive ? '<span class="badge">активна</span>' : '') + '</div>' +
+      '<div class="hlines">' + ["A","B","C"].map(function(k){
+        var d = p.days[k] || {title:k, exercises:[]};
+        return '<b>' + k + ':</b> ' + esc(d.title || "") + ' — ' + (d.exercises||[]).length + ' упр.';
+      }).join('<br>') + '</div>' +
+      '<div class="prog-actions">' +
+        (!isActive ? '<button class="small-btn" data-setactive="' + esc(p.id) + '">Выбрать</button>' : '') +
+        (!isStd ? '<button class="small-btn" data-editprog="' + esc(p.id) + '">Редактировать</button>' : '') +
+        (!isStd ? '<button class="small-btn danger" data-delprog="' + esc(p.id) + '">Удалить</button>' : '') +
+      '</div></div>';
+  });
+  app.innerHTML = html;
+}
+
+function renderProgramEdit(){
+  var p = state.editingProgram;
+  if(!p){ state.view = "programs"; render(); return; }
+  var html = '<div class="topbar"><button class="icon-btn" data-action="cancelprogram">←</button>' +
+    '<div class="title">Редактирование</div><div style="width:42px"></div></div>';
+  html += '<div class="card"><div class="hint" style="margin-top:0">Название программы</div>' +
+    '<input class="inp-sm" id="progNameInp" value="' + esc(p.name) + '" placeholder="Название"></div>';
+
+  ["A","B","C"].forEach(function(k){
+    var d = p.days[k];
+    html += '<div class="card"><div class="exhead"><div class="exnum">' + k + '</div>' +
+      '<div style="flex:1"><input class="inp-sm" data-daytitle="' + k + '" value="' + esc(d.title) + '" placeholder="Название дня"></div></div>';
+    d.exercises.forEach(function(ex, i){
+      html += '<div class="setrow" style="grid-template-columns:1fr 40px;margin-bottom:6px">' +
+        '<input class="setinp" style="text-align:left" data-exname="' + k + ':' + i + '" value="' + esc(ex) + '" placeholder="Упражнение">' +
+        '<button class="delset" data-delex="' + k + ':' + i + '" style="padding:0;height:38px">×</button>' +
+      '</div>';
+    });
+    html += '<button class="addset" data-addex="' + k + '">+ Добавить упражнение</button></div>';
+  });
+  html += '<button class="btn" data-action="saveprogram">Сохранить</button>';
+  html += '<button class="btn-out" data-action="cancelprogram" style="color:#fca5a5">Отмена</button>';
+  app.innerHTML = html;
+}
+
+function renderProfile(){
+  var status = state.cloudError
+    ? '<div class="status err">' + esc(state.cloudError) + '</div>'
+    : '<div class="status ok">' + esc(cloudLabel()) + '</div>';
+  app.innerHTML =
+    '<div class="topbar"><button class="icon-btn" data-nav="home">←</button><div class="title">Профиль</div><div style="width:42px"></div></div>' +
+    '<div class="card"><div style="font-size:13px;color:var(--muted);margin-bottom:8px">Аккаунт</div>' +
+      '<div style="font-size:19px;font-weight:800">👤 ' + esc(state.userData.username) + '</div>' + status + '</div>' +
+    '<button class="btn-out" data-action="logout" style="color:#fca5a5">🚪 Выйти</button>' +
+    '<div class="sec" style="color:#fca5a5">Удаление</div>' +
+    '<div class="card" style="border-color:rgba(239,68,68,.35)">' +
+      '<button id="wipeBtn" class="btn-danger">🗑 Очистить мои тренировки</button>' +
+      '<button id="delAccBtn" class="btn-danger" style="background:rgba(239,68,68,.3)">❌ Удалить мой аккаунт</button>' +
+    '</div>';
+
+  document.getElementById("wipeBtn").onclick = async function(){
+    if(!confirm("Удалить все ваши тренировки?")) return;
+    state.userData.workouts = []; state.current = null;
+    saveLocal();
+    await cloudSave(true);
+    toast("Тренировки очищены");
+    state.view = "home"; render();
+  };
+
+  document.getElementById("delAccBtn").onclick = async function(){
+    if(!confirm("Удалить ваш аккаунт и все данные?")) return;
+    var w = prompt("Введите УДАЛИТЬ для подтверждения:");
+    if(!w || w.trim().toUpperCase() !== "УДАЛИТЬ"){ toast("Отменено"); return; }
+    try {
+      await api("/rest/v1/gym_users?username=eq." + encodeURIComponent(state.userData.username), { method: "DELETE" });
+    } catch(e){}
+    lsDel(cacheKey(state.userData.username));
+    lsDel(draftKey(state.userData.username));
+    lsDel(K.user);
+    state.userData = null; state.current = null; state.view = "auth";
+    toast("Аккаунт удалён");
+    render();
+  };
+}
+
+function renderExport(){
+  app.innerHTML =
+    '<div class="topbar"><button class="icon-btn" data-nav="home">←</button><div class="title">Экспорт / Импорт</div><div style="width:42px"></div></div>' +
+    '<div class="card"><div style="font-weight:700;margin-bottom:8px">Экспорт JSON</div>' +
+      '<button class="btn-out" id="expBtn">📋 Показать JSON</button></div>' +
+    '<div class="card"><div style="font-weight:700;margin-bottom:8px">Импорт JSON</div>' +
+      '<textarea class="export" id="impBox" placeholder="Вставьте JSON..."></textarea>' +
+      '<button class="btn-out" id="impBtn">📥 Импортировать</button></div>';
+
+  document.getElementById("expBtn").onclick = function(){
+    var t = JSON.stringify({
+      user: state.userData.username,
+      workouts: state.userData.workouts,
+      programs: state.userData.programs,
+      activeProgramId: state.userData.activeProgramId
+    }, null, 2);
+    document.getElementById("impBox").value = t;
+    if(navigator.clipboard) navigator.clipboard.writeText(t).catch(function(){});
+    toast("JSON готов");
+  };
+  document.getElementById("impBtn").onclick = async function(){
+    try {
+      var raw = document.getElementById("impBox").value.trim();
+      var parsed = JSON.parse(raw);
+      var inc = Array.isArray(parsed) ? parsed : (parsed.workouts || []);
+      var ids = {};
+      state.userData.workouts.forEach(function(w){ ids[w.id] = true; });
+      var added = 0;
+      inc.forEach(function(w){
+        if(w && w.id && !ids[w.id]){ state.userData.workouts.push(w); ids[w.id] = true; added++; }
+      });
+      state.userData.workouts = sortDesc(state.userData.workouts);
+      if(parsed && Array.isArray(parsed.programs)){
+        state.userData.programs = normalizePrograms(parsed.programs);
+      }
+      if(parsed && parsed.activeProgramId){
+        state.userData.activeProgramId = parsed.activeProgramId;
+      }
+      saveLocal();
+      await cloudSave(true);
+      toast("Импортировано: " + added);
+      state.view = "history"; render();
+    } catch(e){ toast("Ошибка JSON"); }
+  };
+}
+
+function renderUserView(){
+  if(!state.viewUserData){
+    app.innerHTML = '<div class="topbar"><button class="icon-btn" data-nav="home">←</button><div class="title">' + esc(state.viewUser||"") + '</div><div style="width:42px"></div></div>' +
+      '<div class="empty">Загрузка…</div>';
+    return;
+  }
+  var u = state.viewUserData;
+  var list = sortDesc(u.workouts);
+  var total = u.workouts.length;
+  var totalV = u.workouts.reduce(function(a,w){ return a + vol(w); }, 0);
+  var html = '<div class="topbar"><button class="icon-btn" data-nav="home">←</button><div class="title">' + esc(u.username) + '</div><div style="width:42px"></div></div>';
+  html += '<div class="ssum">' +
+    '<div class="sum"><div class="v">' + total + '</div><div class="l">Тренировок</div></div>' +
+    '<div class="sum"><div class="v">' + fvol(totalV) + '</div><div class="l">Объём</div></div>' +
+  '</div>';
+  html += '<div class="sec">Тренировки</div>';
+  if(!list.length){
+    html += '<div class="empty">Пока нет тренировок</div>';
+  } else {
+    list.forEach(function(w){ html += workoutDetailsHtml(w, false, false); });
+  }
+  app.innerHTML = html;
+}
+
+function readProgramForm(){
+  var p = state.editingProgram;
+  var nameInp = document.getElementById("progNameInp");
+  if(nameInp) p.name = nameInp.value.trim() || "Программа";
+  ["A","B","C"].forEach(function(k){
+    var titleInp = app.querySelector('input[data-daytitle="' + k + '"]');
+    if(titleInp) p.days[k].title = titleInp.value.trim() || k;
+  });
+}
+
+app.addEventListener("click", async function(e){
+  var ou = e.target.closest("[data-openuser]");
+  if(ou){ openUser(ou.getAttribute("data-openuser")); return; }
+
+  var sa = e.target.closest("[data-setactive]");
+  if(sa){
+    state.userData.activeProgramId = sa.getAttribute("data-setactive");
+    saveLocal(); await cloudSave(true);
+    toast("Программа выбрана");
+    renderPrograms();
+    return;
+  }
+
+  var ep = e.target.closest("[data-editprog]");
+  if(ep){
+    var id = ep.getAttribute("data-editprog");
+    var prog = state.userData.programs.find(function(x){ return x.id === id; });
+    if(prog){
+      state.editingProgram = clone(prog);
+      state.view = "program-edit";
+      render();
+    }
+    return;
+  }
+
+  var dp = e.target.closest("[data-delprog]");
+  if(dp){
+    var id2 = dp.getAttribute("data-delprog");
+    if(!confirm("Удалить программу?")) return;
+    state.userData.programs = state.userData.programs.filter(function(x){ return x.id !== id2; });
+    if(state.userData.activeProgramId === id2) state.userData.activeProgramId = STANDARD_ID;
+    saveLocal(); await cloudSave(true);
+    renderPrograms();
+    return;
+  }
+
+  var ad = e.target.closest("[data-addex]");
+  if(ad && state.editingProgram){
+    var k = ad.getAttribute("data-addex");
+    readProgramForm();
+    state.editingProgram.days[k].exercises.push("");
+    renderProgramEdit();
+    return;
+  }
+
+  var dx = e.target.closest("[data-delex]");
+  if(dx && state.editingProgram){
+    var parts = dx.getAttribute("data-delex").split(":");
+    readProgramForm();
+    state.editingProgram.days[parts[0]].exercises.splice(+parts[1], 1);
+    renderProgramEdit();
+    return;
+  }
+
+  var st = e.target.closest("[data-start]");
+  if(st){
+    var dayKey = st.getAttribute("data-start");
+    if(state.current && !confirm("Начать новую? Черновик будет удалён.")) return;
+    state.current = newWorkout(dayKey);
+    if(!state.current){ toast("Нет упражнений в этом дне"); return; }
+    saveLocal(); state.view = "workout"; render(); return;
+  }
+
+  var nv = e.target.closest("[data-nav]");
+  if(nv){
+    var d = nv.getAttribute("data-nav");
+    state.view = d === "continue" ? "workout" : d;
+    render(); return;
+  }
+
+  var fb = e.target.closest("[data-feel]");
+  if(fb && state.current){
+    var ex = +fb.getAttribute("data-ex"), si = +fb.getAttribute("data-set");
+    var fv = fb.getAttribute("data-feel");
+    var set = state.current.exercises[ex].sets[si];
+    set.feel = set.feel === fv ? null : fv;
+    saveLocal();
+    var row = fb.parentElement;
+    row.querySelectorAll(".feel").forEach(function(b){ b.className = "feel"; });
+    if(set.feel) fb.className = "feel " + set.feel;
+    return;
+  }
+
+  var as = e.target.closest("[data-addset]");
+  if(as && state.current){
+    var idx2 = +as.getAttribute("data-addset");
+    var sets = state.current.exercises[idx2].sets;
+    sets.push({ weight: sets.length ? sets[sets.length-1].weight : "", reps: "", feel: null });
+    saveLocal(); renderWorkout(); return;
+  }
+
+  var dl = e.target.closest("[data-delset]");
+  if(dl && state.current){
+    var idx3 = +dl.getAttribute("data-delset");
+    var sets2 = state.current.exercises[idx3].sets;
+    if(sets2.length > 1){ sets2.pop(); saveLocal(); renderWorkout(); }
+    return;
+  }
+
+  var ac = e.target.closest("[data-action]");
+  if(ac){
+    var act = ac.getAttribute("data-action");
+    if(act === "finish") await finishWorkout();
+    else if(act === "logout") logout();
+    else if(act === "newprogram"){
+      var newId = "p" + Date.now();
+      var np = { id: newId, name: "Моя программа", days: clone(STANDARD_DAYS) };
+      state.userData.programs.push(np);
+      state.editingProgram = clone(np);
+      state.view = "program-edit";
+      render();
+    }
+    else if(act === "saveprogram"){
+      readProgramForm();
+      var p = state.editingProgram;
+      var idx = state.userData.programs.findIndex(function(x){ return x.id === p.id; });
+      if(idx >= 0) state.userData.programs[idx] = clone(p);
+      else state.userData.programs.push(clone(p));
+      state.editingProgram = null;
+      saveLocal(); await cloudSave(true);
+      toast("Программа сохранена");
+      state.view = "programs"; render();
+    }
+    else if(act === "cancelprogram"){
+      state.editingProgram = null;
+      state.view = "programs"; render();
+    }
+    return;
+  }
+
+  var dw = e.target.closest("[data-delworkout]");
+  if(dw){
+    if(confirm("Удалить тренировку?")){
+      var idw = dw.getAttribute("data-delworkout");
+      state.userData.workouts = state.userData.workouts.filter(function(w){ return w.id !== idw; });
+      saveLocal(); renderHistory(); toast("Удалено"); cloudSave(true);
+    }
+    return;
+  }
+});
+
+app.addEventListener("input", function(e){
+  var inp = e.target.closest("input[data-f]");
+  if(inp && state.current){
+    var ex = +inp.getAttribute("data-ex"), si = +inp.getAttribute("data-set");
+    var f = inp.getAttribute("data-f");
+    state.current.exercises[ex].sets[si][f] = inp.value;
+    saveLocal();
+    return;
+  }
+  var en = e.target.closest("input[data-exname]");
+  if(en && state.editingProgram){
+    var parts = en.getAttribute("data-exname").split(":");
+    state.editingProgram.days[parts[0]].exercises[+parts[1]] = en.value;
+    return;
+  }
+  var dt = e.target.closest("input[data-daytitle]");
+  if(dt && state.editingProgram){
+    state.editingProgram.days[dt.getAttribute("data-daytitle")].title = dt.value;
+    return;
+  }
+});
+
+app.addEventListener("change", async function(e){
+  var ed = e.target.closest("[data-editdate]");
+  if(ed){
+    var id = ed.getAttribute("data-editdate");
+    var w = state.userData.workouts.find(function(x){ return x.id === id; });
+    if(w && ed.value){
+      w.date = ed.value;
+      state.userData.workouts = sortDesc(state.userData.workouts);
+      saveLocal(); renderHistory(); toast("Дата изменена"); cloudSave(true);
+    }
+  }
+});
+
+/* Start */
+var savedName = lsGet(K.user, null);
+if(savedName && typeof savedName === "string" && savedName.trim()){
+  var cached = lsGet(cacheKey(savedName), null);
+  if(cached && cached.username === savedName){
+    state.userData = normalizeUserData(cached);
+    state.current = lsGet(draftKey(savedName), null);
+    state.view = "home";
+    render();
+    loadUser(savedName).then(function(remote){
+      if(remote){
+        state.userData = remote;
+        saveLocal();
+        if(state.view === "home" || state.view === "history" || state.view === "programs") render();
+      }
+    });
+    loadAllUsers();
+  } else {
+    loginOrRegister(savedName);
+  }
+} else {
+  render();
+}
 })();
 </script>
 </body>
