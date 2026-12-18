@@ -139,10 +139,10 @@ const SB_URL = "https://phaplzprwhiiqoviukqh.supabase.co";
 const SB_KEY = "sb_publishable_3UBK9wYXQjETXhnk_0LYSw_NCANRob4";
 
 const K = {
-  user:"gymlog_user_v13",
-  cache:"gymlog_cache_v13_",
-  draft:"gymlog_draft_v13_",
-  users:"gymlog_users_list_v13"
+  user:"gymlog_user_v14",
+  cache:"gymlog_cache_v14_",
+  draft:"gymlog_draft_v14_",
+  users:"gymlog_users_list_v14"
 };
 const STANDARD_ID = "standard";
 const STANDARD_DAYS = {
@@ -163,7 +163,6 @@ function today(){ const d=new Date(),p=n=>String(n).padStart(2,"0"); return d.ge
 function fdate(iso){ if(!iso)return ""; const p=String(iso).split("-"); return p.length===3?p[2]+"."+p[1]+"."+p[0]:iso; }
 function fshort(iso){ if(!iso)return ""; const p=String(iso).split("-"); return p.length===3?p[2]+"."+p[1]:iso; }
 function num(v){ const n=parseFloat(String(v).replace(",",".")); return isFinite(n)?n:0; }
-function ival(v){ const n=parseInt(String(v),10); return isFinite(n)?n:0; }
 function sortDesc(list){ return list.slice().sort((a,b)=>String(b.date||"").localeCompare(String(a.date||""))||String(b.id||"").localeCompare(String(a.id||""))); }
 function clone(o){ return JSON.parse(JSON.stringify(o)); }
 
@@ -197,7 +196,10 @@ async function api(path, opts){
   opts=opts||{};
   const ctrl=new AbortController(); const tm=setTimeout(()=>ctrl.abort(),15000);
   try{
-    const headers=Object.assign({"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"},opts.headers||{});
+    const headers=Object.assign({
+      "apikey":SB_KEY,
+      "Content-Type":"application/json"
+    },opts.headers||{});
     const res=await fetch(SB_URL+path,Object.assign({},opts,{headers,signal:ctrl.signal}));
     const txt=await res.text(); let data=null; try{ data=txt?JSON.parse(txt):null; }catch(e){ data=txt; }
     if(!res.ok){ let msg="HTTP "+res.status; if(data&&typeof data==="object") msg=data.msg||data.message||data.error_description||data.error||msg; throw new Error(msg); }
@@ -576,7 +578,13 @@ async function init(){
   const saved=lsGet(K.user,null);
   if(saved && typeof saved==="string" && saved.trim()){
     const cached=lsGet(cacheKey(saved),null);
-    if(cached && cached.username===saved){ state.userData=normalizeUserData(cached); state.current=lsGet(draftKey(saved),null); render(); const info=await fetchUserInfo(saved); if(info.ok&&info.user){ state.userData=info.user; saveLocal(); if(state.view==="hub"||state.view==="home") render(); } }
+    if(cached && cached.username===saved){
+      state.userData=normalizeUserData(cached);
+      state.current=lsGet(draftKey(saved),null);
+      render();
+      const info=await fetchUserInfo(saved);
+      if(info.ok&&info.user){ state.userData=info.user; saveLocal(); if(state.view==="hub"||state.view==="home") render(); }
+    }
   }
   await loadAllUsers();
 }
