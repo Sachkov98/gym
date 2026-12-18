@@ -17,11 +17,11 @@ input,textarea,select{font-family:inherit}
 .topbar{display:flex;align-items:center;gap:10px;margin-bottom:16px}
 .icon-btn{width:42px;height:42px;border-radius:13px;background:var(--surface2);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:19px;flex-shrink:0}
 .title{flex:1;text-align:center;font-weight:700;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.brand{display:flex;align-items:center;gap:10px;flex:1}
-.logo{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#3b82f6,#8b5cf6);display:flex;align-items:center;justify-content:center;font-size:20px}
+.brand{display:flex;align-items:center;gap:10px;flex:1;text-align:left;padding:0;min-width:0}
+.logo{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#3b82f6,#8b5cf6);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
 .brand b{display:block;font-size:16px;line-height:1.1}
-.brand span{font-size:11px;color:var(--muted)}
-.pill{display:flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;background:var(--surface2);border:1px solid var(--border);border-radius:999px;font-size:14px;font-weight:600;max-width:160px}
+.brand span{font-size:11px;color:var(--muted);display:block}
+.pill{display:flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;background:var(--surface2);border:1px solid var(--border);border-radius:999px;font-size:14px;font-weight:600;max-width:160px;flex-shrink:0}
 .avatar{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#3b82f6,#8b5cf6);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}
 .pname{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .card{background:rgba(20,28,43,.82);border:1px solid var(--border);border-radius:18px;padding:16px;margin-bottom:14px}
@@ -42,7 +42,7 @@ input,textarea,select{font-family:inherit}
 .cont b{display:block;font-size:15px}.cont span{font-size:12px;color:#a7f3d0}
 .cont-info{flex:1;min-width:0}
 .cont-btn{padding:10px 14px;border-radius:12px;font-weight:700;font-size:14px;background:#10b981;color:#052e16;white-space:nowrap}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:18px}
 .stat{background:var(--surface);border:1px solid var(--border);border-radius:15px;padding:12px 10px;text-align:center}
 .stat .v{font-size:19px;font-weight:800;line-height:1.2}
 .stat .l{font-size:11px;color:var(--muted);margin-top:3px}
@@ -104,10 +104,6 @@ input,textarea,select{font-family:inherit}
 .chart{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:14px;margin-bottom:14px}
 .ctitle{font-size:14px;font-weight:700;margin-bottom:8px;display:flex;justify-content:space-between}
 .hint{font-size:12.5px;color:var(--muted);line-height:1.45;margin-top:8px}
-.users{display:flex;gap:12px;overflow-x:auto;padding:4px 2px 8px}
-.user-chip{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:66px;padding:8px;border-radius:14px;background:var(--surface);border:1px solid var(--border);font-size:12px}
-.user-chip .ava{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#3b82f6,#8b5cf6);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px}
-.user-chip .nm{max-width:80px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .prog-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:14px;margin-bottom:10px}
 .prog-head{display:flex;align-items:center;gap:10px;margin-bottom:8px}
 .prog-name{font-weight:700;font-size:15px}
@@ -120,6 +116,12 @@ input,textarea,select{font-family:inherit}
 .drag-row.dragover{outline:2px dashed var(--blue);outline-offset:2px;border-radius:10px}
 .drag-row.dragging{opacity:.4}
 .iconbtn{width:34px;height:38px;border-radius:10px;background:var(--surface2);border:1px solid var(--border);color:var(--text);font-size:14px;padding:0;display:flex;align-items:center;justify-content:center}
+.users-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px;margin-bottom:16px}
+.user-card{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 8px 12px;border-radius:16px;background:var(--surface);border:1px solid var(--border);font-size:13px;position:relative;text-align:center}
+.user-card .ava{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#3b82f6,#8b5cf6);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px}
+.user-card .nm{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.user-card.me{border-color:rgba(59,130,246,.6);background:rgba(59,130,246,.08)}
+.user-card .me-badge{position:absolute;top:6px;right:6px;font-size:10px;padding:1px 6px;border-radius:999px;background:rgba(59,130,246,.25);color:#93c5fd;font-weight:700}
 #toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:#1e293b;color:#fff;padding:11px 18px;border-radius:999px;font-size:14px;font-weight:600;border:1px solid rgba(255,255,255,.15);opacity:0;pointer-events:none;transition:.25s;z-index:999;max-width:90vw;text-align:center}
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 </style>
@@ -147,10 +149,10 @@ var SB_URL = "https://phaplzprwhiiqoviukqh.supabase.co";
 var SB_KEY = "sb_publishable_3UBK9wYXQjETXhnk_0LYSw_NCANRob4";
 
 var K = {
-  user: "gymlog_user_v11",
-  cache: "gymlog_cache_v11_",
-  draft: "gymlog_draft_v11_",
-  users: "gymlog_users_list_v11"
+  user: "gymlog_user_v12",
+  cache: "gymlog_cache_v12_",
+  draft: "gymlog_draft_v12_",
+  users: "gymlog_users_list_v12"
 };
 
 var STANDARD_ID = "standard";
@@ -339,7 +341,7 @@ async function api(path, opts){
 }
 
 var state = {
-  view: "auth",
+  view: "hub",
   userData: null,
   current: null,
   allUsers: [],
@@ -407,11 +409,11 @@ async function loadAllUsers(){
     var cached = lsGet(K.users, []);
     if(Array.isArray(cached)) state.allUsers = cached;
   }
-  if(state.view === "home") renderHome();
+  if(state.view === "hub") renderHub();
 }
 
-async function loginOrRegister(name){
-  name = name.trim();
+async function loginOrRegister(name, goHome){
+  name = String(name || "").trim();
   var remote = await loadUser(name);
   if(remote){
     state.userData = remote;
@@ -430,7 +432,7 @@ async function loginOrRegister(name){
     }
   }
   state.current = lsGet(draftKey(name), null);
-  state.view = "home";
+  if(goHome) state.view = "home";
   render();
   loadAllUsers();
 }
@@ -439,6 +441,7 @@ async function switchUser(name){
   name = String(name || "").trim();
   if(name.length < 2){ toast("Имя слишком короткое"); return; }
   if(state.userData && state.userData.username === name){ state.view = "home"; render(); return; }
+  await cloudSave(true);
   lsSet(K.user, name);
   var cached = lsGet(cacheKey(name), null);
   if(cached && cached.username === name){
@@ -447,9 +450,9 @@ async function switchUser(name){
     state.view = "home";
     render();
     var remote = await loadUser(name);
-    if(remote){ state.userData = remote; saveLocal(); render(); }
+    if(remote){ state.userData = remote; saveLocal(); if(state.view === "home" || state.view === "history" || state.view === "programs") render(); }
   } else {
-    await loginOrRegister(name);
+    await loginOrRegister(name, true);
   }
   loadAllUsers();
 }
@@ -461,17 +464,18 @@ async function openUser(name){
   render();
   var remote = await loadUser(name);
   if(remote) state.viewUserData = remote;
-  render();
+  if(state.view === "user") renderUserView();
 }
 
 function logout(){
   lsDel(K.user);
   state.userData = null;
   state.current = null;
-  state.view = "auth";
+  state.view = "hub";
   state.viewUser = null;
   state.viewUserData = null;
   render();
+  loadAllUsers();
 }
 
 function newWorkout(day){
@@ -494,7 +498,9 @@ function newWorkout(day){
 
 function render(){
   window.scrollTo(0,0);
-  if(!state.userData){ renderAuth(); return; }
+  if(state.view === "hub"){ renderHub(); return; }
+  if(state.view === "user"){ renderUserView(); return; }
+  if(!state.userData){ state.view = "hub"; renderHub(); return; }
   if(state.view === "home") renderHome();
   else if(state.view === "workout") renderWorkout();
   else if(state.view === "history") renderHistory();
@@ -503,38 +509,58 @@ function render(){
   else if(state.view === "program-edit") renderProgramEdit();
   else if(state.view === "profile") renderProfile();
   else if(state.view === "export") renderExport();
-  else if(state.view === "user") renderUserView();
-  else renderHome();
+  else renderHub();
 }
 
-function renderAuth(){
-  app.innerHTML =
-    '<div class="welcome">' +
-      '<div class="wlogo">🏋️</div>' +
-      '<h1 class="wtitle">GymLog</h1>' +
-      '<p class="wsub">Введите имя. Если имени нет — аккаунт создастся.</p>' +
-      '<input id="authName" class="inp" type="text" placeholder="Имя (например, Антон)" maxlength="24">' +
-      '<button id="authBtn" class="btn">Войти</button>' +
-      '<div id="authErr" class="err"></div>' +
+/* ---------- HUB (главная GymLog) ---------- */
+function renderHub(){
+  var me = state.userData ? state.userData.username : null;
+  var users = state.allUsers.slice();
+  if(me && users.indexOf(me) === -1) users.push(me);
+  users.sort(function(a,b){
+    if(a === me) return -1;
+    if(b === me) return 1;
+    return a.localeCompare(b, "ru");
+  });
+
+  var topRight = me
+    ? '<button class="pill" data-nav="profile"><span class="avatar">' + esc(me.charAt(0).toUpperCase()) + '</span><span class="pname">' + esc(me) + '</span></button>'
+    : '';
+
+  var loginCard = "";
+  if(!me){
+    loginCard = '<div class="card" style="margin-bottom:16px">' +
+      '<div style="font-weight:700;font-size:16px;margin-bottom:6px">Войти или создать профиль</div>' +
+      '<div class="hint" style="margin-top:0;margin-bottom:10px">Введите имя. Если такого пользователя ещё нет — он создастся автоматически.</div>' +
+      '<input id="hubNameInp" class="inp-sm" placeholder="Имя" maxlength="24">' +
+      '<button id="hubLoginBtn" class="btn" style="margin-top:6px;margin-bottom:0">Войти</button>' +
     '</div>';
-  var nameEl = document.getElementById("authName");
-  var errEl = document.getElementById("authErr");
-  var btn = document.getElementById("authBtn");
-  async function submit(){
-    var name = nameEl.value.trim();
-    if(name.length < 2){ errEl.textContent = "Имя слишком короткое"; return; }
-    btn.disabled = true; errEl.textContent = "";
-    try {
-      await loginOrRegister(name);
-    } catch(e){
-      errEl.textContent = e.message || String(e);
-    } finally { btn.disabled = false; }
   }
-  btn.onclick = submit;
-  nameEl.onkeydown = function(e){ if(e.key === "Enter") submit(); };
-  setTimeout(function(){ nameEl.focus(); }, 150);
+
+  var grid = users.length
+    ? '<div class="users-grid">' + users.map(function(nm){
+        var a = nm.charAt(0).toUpperCase();
+        var isMe = nm === me;
+        return '<button class="user-card' + (isMe ? ' me' : '') + '" data-hubuser="' + esc(nm) + '">' +
+          '<span class="ava">' + esc(a) + '</span>' +
+          '<span class="nm">' + esc(nm) + '</span>' +
+          (isMe ? '<span class="me-badge">вы</span>' : '') +
+        '</button>';
+      }).join("") + '</div>'
+    : '<div class="empty" style="padding:20px 12px">Пока никого нет. Введите имя выше, чтобы создать профиль.</div>';
+
+  app.innerHTML =
+    '<div class="topbar">' +
+      '<div class="brand"><div class="logo">🏋️</div>' +
+        '<div><b>GymLog</b><span>Дневник тренировок</span></div></div>' +
+      topRight +
+    '</div>' +
+    loginCard +
+    '<div class="sec">Пользователи (' + users.length + ')</div>' +
+    grid;
 }
 
+/* ---------- DASHBOARD ---------- */
 function renderHome(){
   var u = state.userData;
   var mine = sortDesc(u.workouts);
@@ -549,15 +575,6 @@ function renderHome(){
       '<button class="cont-btn" data-nav="continue">Продолжить</button></div>';
   }
 
-  var usersHtml = "";
-  var others = state.allUsers.filter(function(x){ return x !== u.username; });
-  if(others.length){
-    usersHtml = '<div class="sec">Другие пользователи</div><div class="users">' + others.map(function(nm){
-      var a = nm.charAt(0).toUpperCase();
-      return '<button class="user-chip" data-openuser="' + esc(nm) + '"><span class="ava">' + esc(a) + '</span><span class="nm">' + esc(nm) + '</span></button>';
-    }).join("") + '</div>';
-  }
-
   function dayBtn(k){
     var d = prog.days[k];
     if(!d) return "";
@@ -568,15 +585,15 @@ function renderHome(){
   }
 
   app.innerHTML =
-    '<div class="topbar"><div class="brand"><div class="logo">🏋️</div>' +
-      '<div class="brand"><b>GymLog</b><span>Дневник тренировок</span></div></div>' +
+    '<div class="topbar">' +
+      '<button class="brand" data-nav="hub"><div class="logo">🏋️</div>' +
+        '<div><b>GymLog</b><span>Дневник тренировок</span></div></button>' +
       '<button class="pill" data-nav="profile"><span class="avatar">' + esc(init) + '</span><span class="pname">' + esc(u.username) + '</span></button>' +
     '</div>' + cont +
-    '<div class="stats" style="grid-template-columns:repeat(2,1fr)">' +
+    '<div class="stats">' +
       '<div class="stat"><div class="v">' + mine.length + '</div><div class="l">Тренировок</div></div>' +
       '<div class="stat"><div class="v">' + (last ? fshort(last.date) : "—") + '</div><div class="l">Последняя</div></div>' +
     '</div>' +
-    usersHtml +
     '<div class="sec">Программа · ' + esc(prog.name) + '</div>' +
     dayBtn("A") + dayBtn("B") + dayBtn("C") +
     '<div class="nav">' +
@@ -865,9 +882,10 @@ function renderProfile(){
 
   var othersHtml = "";
   if(others.length){
-    othersHtml = '<div class="users" style="margin-top:12px">' + others.map(function(nm){
+    othersHtml = '<div class="users-grid" style="margin-top:12px">' + others.map(function(nm){
       var a = nm.charAt(0).toUpperCase();
-      return '<button class="user-chip" data-switchuser="' + esc(nm) + '"><span class="ava">' + esc(a) + '</span><span class="nm">' + esc(nm) + '</span></button>';
+      return '<button class="user-card" data-switchuser="' + esc(nm) + '">' +
+        '<span class="ava">' + esc(a) + '</span><span class="nm">' + esc(nm) + '</span></button>';
     }).join("") + '</div>';
   }
 
@@ -884,7 +902,8 @@ function renderProfile(){
       othersHtml +
     '</div>' +
 
-    '<button class="btn-out" data-action="logout" style="color:#fca5a5">🚪 Выйти</button>' +
+    '<button class="btn-out" data-nav="export">📤 Экспорт / Импорт</button>' +
+    '<button class="btn-out" data-action="logout" style="color:#fca5a5">🚪 Выйти на главную</button>' +
 
     '<div class="sec" style="color:#fca5a5">Удаление</div>' +
     '<div class="card" style="border-color:rgba(239,68,68,.35)">' +
@@ -920,352 +939,7 @@ function renderProfile(){
     lsDel(cacheKey(state.userData.username));
     lsDel(draftKey(state.userData.username));
     lsDel(K.user);
-    state.userData = null; state.current = null; state.view = "auth";
+    state.userData = null; state.current = null; state.view = "hub";
     toast("Аккаунт удалён");
     render();
-    loadAllUsers();
-  };
-}
-
-function renderExport(){
-  app.innerHTML =
-    '<div class="topbar"><button class="icon-btn" data-nav="home">←</button><div class="title">Экспорт / Импорт</div><div style="width:42px"></div></div>' +
-    '<div class="card"><div style="font-weight:700;margin-bottom:8px">Экспорт JSON</div>' +
-      '<button class="btn-out" id="expBtn">📋 Показать JSON</button></div>' +
-    '<div class="card"><div style="font-weight:700;margin-bottom:8px">Импорт JSON</div>' +
-      '<textarea class="export" id="impBox" placeholder="Вставьте JSON..."></textarea>' +
-      '<button class="btn-out" id="impBtn">📥 Импортировать</button></div>';
-
-  document.getElementById("expBtn").onclick = function(){
-    var t = JSON.stringify({
-      user: state.userData.username,
-      workouts: state.userData.workouts,
-      programs: state.userData.programs,
-      activeProgramId: state.userData.activeProgramId
-    }, null, 2);
-    document.getElementById("impBox").value = t;
-    if(navigator.clipboard) navigator.clipboard.writeText(t).catch(function(){});
-    toast("JSON готов");
-  };
-  document.getElementById("impBtn").onclick = async function(){
-    try {
-      var raw = document.getElementById("impBox").value.trim();
-      var parsed = JSON.parse(raw);
-      var inc = Array.isArray(parsed) ? parsed : (parsed.workouts || []);
-      var ids = {};
-      state.userData.workouts.forEach(function(w){ ids[w.id] = true; });
-      var added = 0;
-      inc.forEach(function(w){
-        if(w && w.id && !ids[w.id]){ state.userData.workouts.push(w); ids[w.id] = true; added++; }
-      });
-      state.userData.workouts = sortDesc(state.userData.workouts);
-      if(parsed && Array.isArray(parsed.programs)){
-        state.userData.programs = normalizePrograms(parsed.programs);
-      }
-      if(parsed && parsed.activeProgramId){
-        state.userData.activeProgramId = parsed.activeProgramId;
-      }
-      saveLocal();
-      await cloudSave(true);
-      toast("Импортировано: " + added);
-      state.view = "history"; render();
-    } catch(e){ toast("Ошибка JSON"); }
-  };
-}
-
-function renderUserView(){
-  if(!state.viewUserData){
-    app.innerHTML = '<div class="topbar"><button class="icon-btn" data-nav="home">←</button><div class="title">' + esc(state.viewUser||"") + '</div><div style="width:42px"></div></div>' +
-      '<div class="empty">Загрузка…</div>';
-    return;
-  }
-  var u = state.viewUserData;
-  var list = sortDesc(u.workouts);
-  var total = u.workouts.length;
-  var streak = weekStreak(u.workouts);
-  var html = '<div class="topbar"><button class="icon-btn" data-nav="home">←</button><div class="title">' + esc(u.username) + '</div><div style="width:42px"></div></div>';
-  html += '<div class="ssum">' +
-    '<div class="sum"><div class="v">' + total + '</div><div class="l">Тренировок</div></div>' +
-    '<div class="sum"><div class="v">' + streak + ' нед</div><div class="l">Streak</div></div>' +
-  '</div>';
-  html += '<div class="sec">Графики по упражнениям</div>' + renderChartsForWorkouts(u.workouts);
-  html += '<div class="sec">Тренировки</div>';
-  if(!list.length){
-    html += '<div class="empty">Пока нет тренировок</div>';
-  } else {
-    list.forEach(function(w){ html += workoutDetailsHtml(w, false); });
-  }
-  app.innerHTML = html;
-}
-
-/* Drag & drop */
-var dragState = null;
-app.addEventListener("dragstart", function(e){
-  var h = e.target.closest("[data-dragex]");
-  if(!h || !state.editingProgram) return;
-  var parts = h.getAttribute("data-dragex").split(":");
-  dragState = { day: parts[0], idx: +parts[1] };
-  e.dataTransfer.effectAllowed = "move";
-  e.dataTransfer.setData("text/plain", h.getAttribute("data-dragex"));
-  var row = h.closest(".drag-row");
-  if(row) row.classList.add("dragging");
-});
-app.addEventListener("dragend", function(e){
-  var row = e.target.closest(".drag-row");
-  if(row) row.classList.remove("dragging");
-  app.querySelectorAll(".drag-row.dragover").forEach(function(r){ r.classList.remove("dragover"); });
-  dragState = null;
-});
-app.addEventListener("dragover", function(e){
-  var row = e.target.closest("[data-drop]");
-  if(!row || !dragState) return;
-  var parts = row.getAttribute("data-drop").split(":");
-  if(parts[0] !== dragState.day) return;
-  e.preventDefault();
-  e.dataTransfer.dropEffect = "move";
-  row.classList.add("dragover");
-});
-app.addEventListener("dragleave", function(e){
-  var row = e.target.closest("[data-drop]");
-  if(row) row.classList.remove("dragover");
-});
-app.addEventListener("drop", function(e){
-  var row = e.target.closest("[data-drop]");
-  if(!row || !dragState) return;
-  var parts = row.getAttribute("data-drop").split(":");
-  if(parts[0] !== dragState.day) return;
-  e.preventDefault();
-  var targetIdx = +parts[1];
-  var day = dragState.day, from = dragState.idx;
-  row.classList.remove("dragover");
-  if(targetIdx === from){ dragState = null; return; }
-  readProgramForm();
-  var arr = state.editingProgram.days[day].exercises;
-  var item = arr.splice(from, 1)[0];
-  arr.splice(targetIdx, 0, item);
-  dragState = null;
-  renderProgramEdit();
-});
-
-app.addEventListener("click", async function(e){
-  var ou = e.target.closest("[data-openuser]");
-  if(ou){ openUser(ou.getAttribute("data-openuser")); return; }
-
-  var su = e.target.closest("[data-switchuser]");
-  if(su){ switchUser(su.getAttribute("data-switchuser")); return; }
-
-  var sa = e.target.closest("[data-setactive]");
-  if(sa){
-    state.userData.activeProgramId = sa.getAttribute("data-setactive");
-    saveLocal(); await cloudSave(true);
-    toast("Программа выбрана");
-    renderPrograms();
-    return;
-  }
-
-  var ep = e.target.closest("[data-editprog]");
-  if(ep){
-    var id = ep.getAttribute("data-editprog");
-    var prog = state.userData.programs.find(function(x){ return x.id === id; });
-    if(prog){
-      state.editingProgram = clone(prog);
-      state.view = "program-edit";
-      render();
-    }
-    return;
-  }
-
-  var dp = e.target.closest("[data-delprog]");
-  if(dp){
-    var id2 = dp.getAttribute("data-delprog");
-    if(!confirm("Удалить программу?")) return;
-    state.userData.programs = state.userData.programs.filter(function(x){ return x.id !== id2; });
-    if(state.userData.activeProgramId === id2) state.userData.activeProgramId = STANDARD_ID;
-    saveLocal(); await cloudSave(true);
-    renderPrograms();
-    return;
-  }
-
-  var ad = e.target.closest("[data-addex]");
-  if(ad && state.editingProgram){
-    var k = ad.getAttribute("data-addex");
-    readProgramForm();
-    state.editingProgram.days[k].exercises.push("");
-    renderProgramEdit();
-    return;
-  }
-
-  var mv = e.target.closest("[data-moveex]");
-  if(mv && state.editingProgram){
-    var parts = mv.getAttribute("data-moveex").split(":");
-    var day = parts[0], idx = +parts[1], dir = parts[2];
-    readProgramForm();
-    var arr = state.editingProgram.days[day].exercises;
-    var to = dir === "up" ? idx - 1 : idx + 1;
-    if(to < 0 || to >= arr.length) return;
-    var tmp = arr[idx]; arr[idx] = arr[to]; arr[to] = tmp;
-    renderProgramEdit();
-    return;
-  }
-
-  var dx = e.target.closest("[data-delex]");
-  if(dx && state.editingProgram){
-    var parts2 = dx.getAttribute("data-delex").split(":");
-    readProgramForm();
-    state.editingProgram.days[parts2[0]].exercises.splice(+parts2[1], 1);
-    renderProgramEdit();
-    return;
-  }
-
-  var st = e.target.closest("[data-start]");
-  if(st){
-    var dayKey = st.getAttribute("data-start");
-    if(state.current && !confirm("Начать новую? Черновик будет удалён.")) return;
-    state.current = newWorkout(dayKey);
-    if(!state.current){ toast("Нет упражнений в этом дне"); return; }
-    saveLocal(); state.view = "workout"; render(); return;
-  }
-
-  var nv = e.target.closest("[data-nav]");
-  if(nv){
-    var d = nv.getAttribute("data-nav");
-    state.view = d === "continue" ? "workout" : d;
-    render(); return;
-  }
-
-  var fb = e.target.closest("[data-feel]");
-  if(fb && state.current){
-    var ex = +fb.getAttribute("data-ex"), si = +fb.getAttribute("data-set");
-    var fv = fb.getAttribute("data-feel");
-    var set = state.current.exercises[ex].sets[si];
-    set.feel = set.feel === fv ? null : fv;
-    saveLocal();
-    var row = fb.parentElement;
-    row.querySelectorAll(".feel").forEach(function(b){ b.className = "feel"; });
-    if(set.feel) fb.className = "feel " + set.feel;
-    return;
-  }
-
-  var as = e.target.closest("[data-addset]");
-  if(as && state.current){
-    var idx2 = +as.getAttribute("data-addset");
-    var sets = state.current.exercises[idx2].sets;
-    sets.push({ weight: sets.length ? sets[sets.length-1].weight : "", reps: "", feel: null });
-    saveLocal(); renderWorkout(); return;
-  }
-
-  var dl = e.target.closest("[data-delset]");
-  if(dl && state.current){
-    var idx3 = +dl.getAttribute("data-delset");
-    var sets2 = state.current.exercises[idx3].sets;
-    if(sets2.length > 1){ sets2.pop(); saveLocal(); renderWorkout(); }
-    return;
-  }
-
-  var ac = e.target.closest("[data-action]");
-  if(ac){
-    var act = ac.getAttribute("data-action");
-    if(act === "finish") await finishWorkout();
-    else if(act === "logout") logout();
-    else if(act === "newprogram"){
-      var newId = "p" + Date.now();
-      var np = { id: newId, name: "Моя программа", days: clone(STANDARD_DAYS) };
-      state.userData.programs.push(np);
-      state.editingProgram = clone(np);
-      state.view = "program-edit";
-      render();
-    }
-    else if(act === "saveprogram"){
-      readProgramForm();
-      var p = state.editingProgram;
-      ["A","B","C"].forEach(function(k){
-        p.days[k].exercises = p.days[k].exercises.filter(function(x){ return x && x.trim(); });
-      });
-      var idx = state.userData.programs.findIndex(function(x){ return x.id === p.id; });
-      if(idx >= 0) state.userData.programs[idx] = clone(p);
-      else state.userData.programs.push(clone(p));
-      state.editingProgram = null;
-      saveLocal(); await cloudSave(true);
-      toast("Программа сохранена");
-      state.view = "programs"; render();
-    }
-    else if(act === "cancelprogram"){
-      state.editingProgram = null;
-      state.view = "programs"; render();
-    }
-    return;
-  }
-
-  var dw = e.target.closest("[data-delworkout]");
-  if(dw){
-    if(confirm("Удалить тренировку?")){
-      var idw = dw.getAttribute("data-delworkout");
-      state.userData.workouts = state.userData.workouts.filter(function(w){ return w.id !== idw; });
-      saveLocal(); renderHistory(); toast("Удалено"); cloudSave(true);
-    }
-    return;
-  }
-});
-
-app.addEventListener("input", function(e){
-  var inp = e.target.closest("input[data-f]");
-  if(inp && state.current){
-    var ex = +inp.getAttribute("data-ex"), si = +inp.getAttribute("data-set");
-    var f = inp.getAttribute("data-f");
-    state.current.exercises[ex].sets[si][f] = inp.value;
-    saveLocal();
-    return;
-  }
-  var en = e.target.closest("input[data-exname]");
-  if(en && state.editingProgram){
-    var parts = en.getAttribute("data-exname").split(":");
-    state.editingProgram.days[parts[0]].exercises[+parts[1]] = en.value;
-    return;
-  }
-  var dt = e.target.closest("input[data-daytitle]");
-  if(dt && state.editingProgram){
-    state.editingProgram.days[dt.getAttribute("data-daytitle")].title = dt.value;
-    return;
-  }
-});
-
-app.addEventListener("change", async function(e){
-  var ed = e.target.closest("[data-editdate]");
-  if(ed){
-    var id = ed.getAttribute("data-editdate");
-    var w = state.userData.workouts.find(function(x){ return x.id === id; });
-    if(w && ed.value){
-      w.date = ed.value;
-      state.userData.workouts = sortDesc(state.userData.workouts);
-      saveLocal(); renderHistory(); toast("Дата изменена"); cloudSave(true);
-    }
-  }
-});
-
-/* Start */
-var savedName = lsGet(K.user, null);
-if(savedName && typeof savedName === "string" && savedName.trim()){
-  var cached = lsGet(cacheKey(savedName), null);
-  if(cached && cached.username === savedName){
-    state.userData = normalizeUserData(cached);
-    state.current = lsGet(draftKey(savedName), null);
-    state.view = "home";
-    render();
-    loadUser(savedName).then(function(remote){
-      if(remote){
-        state.userData = remote;
-        saveLocal();
-        if(state.view === "home" || state.view === "history" || state.view === "programs") render();
-      }
-    });
-    loadAllUsers();
-  } else {
-    loginOrRegister(savedName);
-  }
-} else {
-  render();
-}
-})();
-</script>
-</body>
-</html>
+   
